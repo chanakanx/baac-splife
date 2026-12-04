@@ -264,7 +264,7 @@ function renderBeneficiaries() {
             <input type="text" class="qt-control" value="${b.lastName}" data-field="lastName" placeholder="กรุณากรอก" />
           </div>
           <div class="qt-field">
-            <label class="qt-label">เลขประจำตัวประชาชน /หนังสือเดินทาง<span class="req">*</span></label>
+            <label class="qt-label">เลขประจำตัวประชาชน /หนังสือเดินทาง</label>
             <input type="text" class="qt-control" value="${b.idCard}" data-field="idCard" placeholder="กรุณากรอก" />
           </div>
           <div class="qt-field">
@@ -445,14 +445,12 @@ function validateApplicationForm() {
     const num = idx + 1;
     const fName = card.querySelector('[data-field="firstName"]');
     const lName = card.querySelector('[data-field="lastName"]');
-    const idNo = card.querySelector('[data-field="idCard"]');
     const pct = card.querySelector('[data-field="percent"]');
     const age = card.querySelector('[data-field="age"]');
     const rel = card.querySelector('[data-field="relation"]');
 
     checkRequired(fName, `ชื่อผู้รับผลประโยชน์ที่ ${num}`);
     checkRequired(lName, `นามสกุลผู้รับผลประโยชน์ที่ ${num}`);
-    checkRequired(idNo, `เลขบัตร/หนังสือเดินทาง ผู้รับผลประโยชน์ที่ ${num}`);
     checkRequired(pct, `ร้อยละของผลประโยชน์ที่ ${num}`, (v) => Number(v.replace(/[^\d.]/g, "")) > 0);
     checkRequired(age, `อายุผู้รับผลประโยชน์ที่ ${num}`, (v) => Number(v) > 0);
     checkRequired(rel, `ความสัมพันธ์ผู้รับผลประโยชน์ที่ ${num}`);
