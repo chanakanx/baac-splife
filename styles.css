@@ -1236,7 +1236,9 @@ select.qt-control {
   --stepper-green: #016646;
   --stepper-green-light: #e2fce0;
   --stepper-inactive: #cad6d2;
-  --stepper-error: #e50000;
+  --stepper-error: #c81e24;
+  --stepper-error-bg: #fdecec;
+  --stepper-error-border: #f7c7c7;
   --stepper-arrow-gray: #c8c8c8;
   --stepper-text-dark: #1f2924;
   --stepper-white: #ffffff;
@@ -1245,9 +1247,16 @@ select.qt-control {
   --stepper-pad: 8px;
 }
 
+/* กันระยะด้านขวาในหน้า application.html เพื่อไม่ให้ Floating Stepper บังฟิลด์และปุ่มลบ */
+@media (min-width: 769px) {
+  body:has(.floating-stepper) .page-main {
+    padding-right: clamp(92px, 7.5vw, 112px);
+  }
+}
+
 .floating-stepper {
   position: fixed;
-  right: 24px;
+  right: 20px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 50;
@@ -1320,6 +1329,12 @@ select.qt-control {
   transform: translateY(-50%) scaleX(1);
 }
 
+/* เมื่อผู้ใช้คลิกกรอกข้อมูลในฟอร์ม ให้ยุบแคปซูล Error ชั่วคราว (Hover ที่ ! เพื่อดูซ้ำได้) */
+.stepper-pill.is-pill-muted .stepper-btn.is-error.is-expanded:not(:hover) .stepper-label-pill {
+  opacity: 0;
+  transform: translateY(-50%) scaleX(0.92);
+}
+
 /* เมื่อชี้เมาส์ที่หมวดอื่น ให้ซ่อนแคปซูล Error ชั่วคราวเพื่อแสดง Tooltip ของหมวดที่ชี้ */
 .stepper-pill:has(.stepper-btn:hover) .stepper-btn.is-error.is-expanded:not(:hover) .stepper-label-pill {
   opacity: 0;
@@ -1331,7 +1346,31 @@ select.qt-control {
 }
 
 .stepper-btn.is-error .stepper-label-pill {
+  background: var(--stepper-error-bg);
+  border: 1px solid var(--stepper-error-border);
+  border-radius: 16px;
+  height: auto;
+  min-height: calc(var(--stepper-node-size) + var(--stepper-pad) * 2);
+  padding: 8px calc(var(--stepper-node-size) + var(--stepper-pad) + 14px) 8px 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  text-align: left;
+  line-height: 1.3;
   color: var(--stepper-error);
+}
+
+.stepper-err-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.stepper-err-sub {
+  font-size: 13px;
+  font-weight: 500;
+  color: #dc2626;
 }
 
 .stepper-circle {
@@ -1350,9 +1389,19 @@ select.qt-control {
   transition: background-color 200ms ease, border-color 200ms ease;
 }
 
-.stepper-btn.is-active .stepper-circle,
-.stepper-btn.is-error .stepper-circle {
+.stepper-btn.is-active .stepper-circle {
   background: var(--stepper-green);
+}
+
+.stepper-btn.is-error .stepper-circle {
+  background: var(--stepper-error);
+  color: var(--stepper-white);
+}
+
+.stepper-exclam {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .stepper-btn.is-completed .stepper-circle {

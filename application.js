@@ -14,11 +14,11 @@ function showToast(msg) {
 // 1. Floating Stepper (4 States: inactive, active, completed, error)
 const stepperPillEl = document.getElementById("floating-stepper-pill");
 const stepperSteps = [
-  { id: "sec-insured", label: "1. ข้อมูลผู้เอาประกัน", status: "active" },
-  { id: "sec-occupation", label: "2. รายละเอียดอาชีพ", status: "inactive" },
-  { id: "sec-address", label: "3. ที่อยู่ตามทะเบียนบ้าน", status: "inactive" },
-  { id: "sec-beneficiary", label: "4. ผู้รับผลประโยชน์", status: "inactive" },
-  { id: "sec-health", label: "5. คำถามสุขภาพ", status: "inactive" },
+  { id: "sec-insured", label: "1. ข้อมูลผู้เอาประกัน", shortLabel: "ข้อมูลผู้เอาประกัน", status: "active" },
+  { id: "sec-occupation", label: "2. รายละเอียดอาชีพ", shortLabel: "รายละเอียดอาชีพ", status: "inactive" },
+  { id: "sec-address", label: "3. ที่อยู่ตามทะเบียนบ้าน", shortLabel: "ที่อยู่ตามทะเบียนบ้าน", status: "inactive" },
+  { id: "sec-beneficiary", label: "4. ผู้รับผลประโยชน์", shortLabel: "ผู้รับผลประโยชน์", status: "inactive" },
+  { id: "sec-health", label: "5. คำถามสุขภาพ", shortLabel: "คำถามสุขภาพ", status: "inactive" },
 ];
 
 function renderFloatingStepper(progress = 0.52) {
@@ -37,9 +37,10 @@ function renderFloatingStepper(progress = 0.52) {
       const isLast = index === stepperSteps.length - 1;
       const isExpanded = step.id === expandedId;
       const showConnector = isExpanded && !isLast;
-      const displayLabel =
+      const labelInnerHtml =
         step.status === "error"
-          ? step.errorMessage || "กรุณากรอกข้อมูลให้ครบถ้วน"
+          ? `<span class="stepper-err-title">${step.shortLabel}</span>
+             <span class="stepper-err-sub">${step.errorMessage || "กรุณากรอกข้อมูลให้ครบถ้วน"}</span>`
           : step.label;
 
       const stateClass =
@@ -56,6 +57,8 @@ function renderFloatingStepper(progress = 0.52) {
           ? `<svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true">
                <path d="M1.5 6L6 10.5L14.5 1.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
              </svg>`
+          : step.status === "error"
+          ? `<span class="stepper-exclam" aria-hidden="true">!</span>`
           : String(index + 1);
 
       const connectorHtml = showConnector
@@ -76,7 +79,7 @@ function renderFloatingStepper(progress = 0.52) {
             data-target="${step.id}"
             ${step.status === "active" ? 'aria-current="step"' : ""}
           >
-            <span class="stepper-label-pill">${displayLabel}</span>
+            <span class="stepper-label-pill">${labelInnerHtml}</span>
             <span class="stepper-circle">${circleContent}</span>
           </button>
           ${connectorHtml}
@@ -92,9 +95,13 @@ let scrollClickTimer = null;
 
 function setActiveStep(sectionId, progress = 0.52) {
   currentActiveSectionId = sectionId;
+  // ระหว่างที่มี Error ค้างอยู่ ให้คงสถานะของ Stepper ไว้จนกว่าจะแก้ Error ครบ
+  if (stepperSteps.some((s) => s.status === "error")) {
+    renderFloatingStepper(progress);
+    return;
+  }
   const activeIdx = stepperSteps.findIndex((s) => s.id === sectionId);
   stepperSteps.forEach((step, idx) => {
-    if (step.status === "error") return;
     if (idx < activeIdx) step.status = "completed";
     else if (idx === activeIdx) step.status = "active";
     else step.status = "inactive";
@@ -351,12 +358,25 @@ function syncStepperWarnings() {
       step.status = "completed";
     }
   });
-  if (!stepperSteps.some((s) => s.status === "error" || s.status === "active")) {
+  const firstErrIdx = stepperSteps.findIndex((s) => s.status === "error");
+  if (firstErrIdx !== -1) {
+    stepperSteps.forEach((step, idx) => {
+      if (step.status === "error") return;
+      step.status = idx < firstErrIdx ? "completed" : "inactive";
+    });
+  } else if (!stepperSteps.some((s) => s.status === "active")) {
     const next = stepperSteps.find((s) => s.status !== "completed");
     if (next) next.status = "active";
   }
   renderFloatingStepper();
 }
+
+// ยุบแคปซูลแจ้งเตือน Error ชั่วคราวเมื่อผู้ใช้คลิกกรอกข้อมูลในฟอร์ม เพื่อไม่ให้บังช่องกรอก
+document.querySelector(".app-sections")?.addEventListener("pointerdown", () => {
+  if (stepperPillEl?.querySelector(".stepper-btn.is-error")) {
+    stepperPillEl.classList.add("is-pill-muted");
+  }
+});
 
 function addFieldError(el, msg) {
   if (!el) return;
@@ -457,9 +477,13 @@ function validateApplicationForm() {
   }
 
   if (missingSections.size > 0) {
-    stepperSteps.forEach((step) => {
-      step.status = missingSections.has(step.id) ? "error" : "completed";
+    const firstErrIdx = stepperSteps.findIndex((s) => missingSections.has(s.id));
+    stepperSteps.forEach((step, idx) => {
+      if (missingSections.has(step.id)) step.status = "error";
+      else if (idx < firstErrIdx) step.status = "completed";
+      else step.status = "inactive";
     });
+    stepperPillEl?.classList.remove("is-pill-muted");
     renderFloatingStepper();
 
     showToast("กรุณากรอกข้อมูลให้ครบถ้วน");
