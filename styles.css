@@ -899,6 +899,17 @@ select.qt-control {
   gap: 12px 24px;
 }
 
+.qt-project-grid {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 14px 28px;
+  align-items: center;
+}
+
+.qt-project-grid .radio-label {
+  white-space: nowrap;
+}
+
 .qt-grid-3-calc {
   display: grid;
   grid-template-columns: 1fr 1fr 138px;
@@ -1222,8 +1233,13 @@ select.qt-control {
   .qt-info-grid-3,
   .qt-broker-grid,
   .qt-option-cards,
-  .qt-spin-grid {
+  .qt-spin-grid,
+  .qt-project-grid {
     grid-template-columns: 1fr;
+  }
+
+  .qt-project-grid .radio-label {
+    white-space: normal;
   }
 }
 
