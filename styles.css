@@ -1439,9 +1439,6 @@ select.qt-control {
 }
 
 .app-summary-strip {
-  position: sticky;
-  top: 78px;
-  z-index: 15;
   background: var(--white);
   border-radius: 10px;
   box-shadow: var(--card-shadow);
@@ -1640,6 +1637,13 @@ select.qt-control {
   margin-top: 14px;
   padding-top: 14px;
   border-top: 1px dashed #dddddd;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-extra-addr[hidden] {
+  display: none;
 }
 
 /* Beneficiaries */

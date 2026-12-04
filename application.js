@@ -214,6 +214,11 @@ function setupPillGroup(groupName, extraBoxId) {
       });
       if (extraBox) {
         extraBox.hidden = radio.value !== "new";
+        if (extraBox.hidden) {
+          extraBox.querySelectorAll(".qt-control.is-invalid").forEach(restoreInvalidControl);
+          extraBox.querySelectorAll(".field-error").forEach((el) => el.remove());
+          syncStepperWarnings();
+        }
       }
     });
   });
@@ -461,13 +466,25 @@ function validateApplicationForm() {
   }
   checkRequired(document.getElementById("occupation-select"), "อาชีพ");
 
+  const validateNewAddr = (prefix, labelPrefix) => {
+    checkRequired(document.getElementById(`${prefix}-province`), `จังหวัด (${labelPrefix})`);
+    checkRequired(document.getElementById(`${prefix}-district`), `เขต / อำเภอ (${labelPrefix})`);
+    checkRequired(document.getElementById(`${prefix}-subdistrict`), `แขวง / ตำบล (${labelPrefix})`);
+    checkRequired(
+      document.getElementById(`${prefix}-zipcode`),
+      `รหัสไปรษณีย์ (${labelPrefix})`,
+      (v) => /^\d{5}$/.test(v.trim())
+    );
+    checkRequired(document.getElementById(`${prefix}-house-no`), `บ้านเลขที่ (${labelPrefix})`);
+  };
+
   const currMode = document.querySelector('input[name="currentAddrMode"]:checked')?.value;
   if (currMode === "new") {
-    checkRequired(document.getElementById("curr-addr-detail"), "ที่อยู่ปัจจุบัน");
+    validateNewAddr("curr", "ที่อยู่ปัจจุบัน");
   }
   const workMode = document.querySelector('input[name="workAddrMode"]:checked')?.value;
   if (workMode === "new") {
-    checkRequired(document.getElementById("work-addr-detail"), "ที่อยู่สถานที่ทำงาน");
+    validateNewAddr("work", "ที่อยู่สถานที่ทำงาน");
   }
 
   // Validate all beneficiary cards

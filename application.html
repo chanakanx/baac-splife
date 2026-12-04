@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261204i" />
+  <link rel="stylesheet" href="./styles.css?v=20261204k" />
 </head>
 <body>
   <!-- Top Navigation Header -->
@@ -319,10 +319,44 @@
                 </div>
               </div>
               <div id="current-addr-extra" class="app-extra-addr" hidden>
-                <div class="app-grid-2">
+                <div class="app-grid-4">
                   <div class="qt-field">
-                    <label for="curr-addr-detail" class="qt-label">ที่อยู่ปัจจุบัน (บ้านเลขที่ / ถนน / แขวง / เขต / จังหวัด / รหัสไปรษณีย์)</label>
-                    <input type="text" id="curr-addr-detail" class="qt-control" placeholder="กรุณากรอกที่อยู่ปัจจุบัน" />
+                    <label for="curr-province" class="qt-label">จังหวัด<span class="req">*</span></label>
+                    <input type="text" id="curr-province" class="qt-control" placeholder="กรุณากรอก" />
+                  </div>
+                  <div class="qt-field">
+                    <label for="curr-district" class="qt-label">เขต / อำเภอ<span class="req">*</span></label>
+                    <input type="text" id="curr-district" class="qt-control" placeholder="กรุณากรอก" />
+                  </div>
+                  <div class="qt-field">
+                    <label for="curr-subdistrict" class="qt-label">แขวง / ตำบล<span class="req">*</span></label>
+                    <input type="text" id="curr-subdistrict" class="qt-control" placeholder="กรุณากรอก" />
+                  </div>
+                  <div class="qt-field">
+                    <label for="curr-zipcode" class="qt-label">รหัสไปรษณีย์<span class="req">*</span></label>
+                    <input type="text" id="curr-zipcode" class="qt-control" maxlength="5" inputmode="numeric" placeholder="กรุณากรอก" />
+                  </div>
+                </div>
+                <div class="app-addr-line2">
+                  <div class="qt-field">
+                    <label for="curr-house-no" class="qt-label">บ้านเลขที่<span class="req">*</span></label>
+                    <input type="text" id="curr-house-no" class="qt-control" placeholder="กรุณากรอก" />
+                  </div>
+                  <div class="qt-field">
+                    <label for="curr-moo" class="qt-label">หมู่</label>
+                    <input type="text" id="curr-moo" class="qt-control" placeholder="-" />
+                  </div>
+                  <div class="qt-field">
+                    <label for="curr-village" class="qt-label">ชื่อหมู่บ้าน / อาคาร</label>
+                    <input type="text" id="curr-village" class="qt-control" placeholder="-" />
+                  </div>
+                  <div class="qt-field">
+                    <label for="curr-soi" class="qt-label">ตรอก / ซอย</label>
+                    <input type="text" id="curr-soi" class="qt-control" placeholder="-" />
+                  </div>
+                  <div class="qt-field">
+                    <label for="curr-road" class="qt-label">ถนน</label>
+                    <input type="text" id="curr-road" class="qt-control" placeholder="กรุณากรอก" />
                   </div>
                 </div>
               </div>
@@ -353,10 +387,44 @@
                 </div>
               </div>
               <div id="work-addr-extra" class="app-extra-addr" hidden>
-                <div class="app-grid-2">
+                <div class="app-grid-4">
                   <div class="qt-field">
-                    <label for="work-addr-detail" class="qt-label">ที่อยู่สถานที่ทำงาน</label>
-                    <input type="text" id="work-addr-detail" class="qt-control" placeholder="กรุณากรอกที่อยู่สถานที่ทำงาน" />
+                    <label for="work-province" class="qt-label">จังหวัด<span class="req">*</span></label>
+                    <input type="text" id="work-province" class="qt-control" placeholder="กรุณากรอก" />
+                  </div>
+                  <div class="qt-field">
+                    <label for="work-district" class="qt-label">เขต / อำเภอ<span class="req">*</span></label>
+                    <input type="text" id="work-district" class="qt-control" placeholder="กรุณากรอก" />
+                  </div>
+                  <div class="qt-field">
+                    <label for="work-subdistrict" class="qt-label">แขวง / ตำบล<span class="req">*</span></label>
+                    <input type="text" id="work-subdistrict" class="qt-control" placeholder="กรุณากรอก" />
+                  </div>
+                  <div class="qt-field">
+                    <label for="work-zipcode" class="qt-label">รหัสไปรษณีย์<span class="req">*</span></label>
+                    <input type="text" id="work-zipcode" class="qt-control" maxlength="5" inputmode="numeric" placeholder="กรุณากรอก" />
+                  </div>
+                </div>
+                <div class="app-addr-line2">
+                  <div class="qt-field">
+                    <label for="work-house-no" class="qt-label">บ้านเลขที่<span class="req">*</span></label>
+                    <input type="text" id="work-house-no" class="qt-control" placeholder="กรุณากรอก" />
+                  </div>
+                  <div class="qt-field">
+                    <label for="work-moo" class="qt-label">หมู่</label>
+                    <input type="text" id="work-moo" class="qt-control" placeholder="-" />
+                  </div>
+                  <div class="qt-field">
+                    <label for="work-village" class="qt-label">ชื่อหมู่บ้าน / อาคาร</label>
+                    <input type="text" id="work-village" class="qt-control" placeholder="-" />
+                  </div>
+                  <div class="qt-field">
+                    <label for="work-soi" class="qt-label">ตรอก / ซอย</label>
+                    <input type="text" id="work-soi" class="qt-control" placeholder="-" />
+                  </div>
+                  <div class="qt-field">
+                    <label for="work-road" class="qt-label">ถนน</label>
+                    <input type="text" id="work-road" class="qt-control" placeholder="กรุณากรอก" />
                   </div>
                 </div>
               </div>
@@ -591,6 +659,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./application.js?v=20261204i"></script>
+  <script src="./application.js?v=20261204k"></script>
 </body>
 </html>
