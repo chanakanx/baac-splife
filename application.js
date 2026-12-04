@@ -258,39 +258,45 @@ function renderBeneficiaries() {
           </button>
         </div>
 
-        <div class="app-grid-4 app-align-start">
-          <div class="qt-field">
-            <label class="qt-label">ชื่อผู้รับผลประโยชน์<span class="req">*</span></label>
-            <input type="text" class="qt-control" value="${b.firstName}" data-field="firstName" placeholder="กรุณากรอก" />
-            <span class="app-ben-helper">ระบุคำนำหน้า (หากมากกว่า 1 คน ระบุ ญ.)</span>
+        <div class="app-ben-split">
+          <div class="app-ben-pair">
+            <div class="qt-field">
+              <label class="qt-label">ชื่อผู้รับผลประโยชน์<span class="req">*</span></label>
+              <input type="text" class="qt-control" value="${b.firstName}" data-field="firstName" placeholder="กรุณากรอก" />
+              <span class="app-ben-helper">ระบุคำนำหน้า (หากมากกว่า 1 คน ระบุ ญ.)</span>
+            </div>
+            <div class="qt-field">
+              <label class="qt-label">นามสกุลผู้รับผลประโยชน์<span class="req">*</span></label>
+              <input type="text" class="qt-control" value="${b.lastName}" data-field="lastName" placeholder="กรุณากรอก" />
+            </div>
           </div>
-          <div class="qt-field">
-            <label class="qt-label">นามสกุลผู้รับผลประโยชน์<span class="req">*</span></label>
-            <input type="text" class="qt-control" value="${b.lastName}" data-field="lastName" placeholder="กรุณากรอก" />
-          </div>
-          <div class="qt-field">
-            <label class="qt-label">เลขประจำตัวประชาชน /หนังสือเดินทาง</label>
-            <input type="text" class="qt-control" value="${b.idCard}" data-field="idCard" placeholder="กรุณากรอก" />
-          </div>
-          <div class="qt-field">
-            <label class="qt-label">ร้อยละของผลประโยชน์<span class="req">*</span></label>
-            <input type="text" class="qt-control" value="${b.percent}" data-field="percent" placeholder="เช่น 50 %" />
+          <div class="app-ben-pair">
+            <div class="qt-field">
+              <label class="qt-label">เลขประจำตัวประชาชน /หนังสือเดินทาง</label>
+              <input type="text" class="qt-control" value="${b.idCard}" data-field="idCard" placeholder="กรุณากรอก" />
+            </div>
+            <div class="qt-field">
+              <label class="qt-label">ร้อยละของผลประโยชน์<span class="req">*</span></label>
+              <input type="text" class="qt-control" value="${b.percent}" data-field="percent" placeholder="เช่น 50 %" />
+            </div>
           </div>
         </div>
 
         <div class="app-ben-row2">
-          <div class="qt-field">
-            <label class="qt-label">อายุ (ปี)<span class="req">*</span></label>
-            <input type="text" class="qt-control" value="${b.age}" data-field="age" placeholder="กรุณากรอก" />
-          </div>
-          <div class="qt-field">
-            <label class="qt-label">ความสัมพันธ์<span class="req">*</span></label>
-            <select class="qt-control" data-field="relation">
-              <option value="มารดา" ${b.relation === "มารดา" ? "selected" : ""}>มารดา</option>
-              <option value="บิดา" ${b.relation === "บิดา" ? "selected" : ""}>บิดา</option>
-              <option value="คู่สมรส" ${b.relation === "คู่สมรส" ? "selected" : ""}>คู่สมรส</option>
-              <option value="บุตร" ${b.relation === "บุตร" ? "selected" : ""}>บุตร</option>
-            </select>
+          <div class="app-ben-pair">
+            <div class="qt-field">
+              <label class="qt-label">อายุ (ปี)<span class="req">*</span></label>
+              <input type="text" class="qt-control" value="${b.age}" data-field="age" placeholder="กรุณากรอก" />
+            </div>
+            <div class="qt-field">
+              <label class="qt-label">ความสัมพันธ์<span class="req">*</span></label>
+              <select class="qt-control" data-field="relation">
+                <option value="มารดา" ${b.relation === "มารดา" ? "selected" : ""}>มารดา</option>
+                <option value="บิดา" ${b.relation === "บิดา" ? "selected" : ""}>บิดา</option>
+                <option value="คู่สมรส" ${b.relation === "คู่สมรส" ? "selected" : ""}>คู่สมรส</option>
+                <option value="บุตร" ${b.relation === "บุตร" ? "selected" : ""}>บุตร</option>
+              </select>
+            </div>
           </div>
           <div class="qt-field">
             <label class="qt-label">ที่อยู่</label>

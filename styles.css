@@ -842,7 +842,7 @@ body::before {
   padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 
 .qt-field {
@@ -977,7 +977,7 @@ select.qt-control {
   font-size: 18px;
   font-weight: 500;
   color: var(--text-main);
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .qt-info-value {
@@ -1508,8 +1508,43 @@ select.qt-control {
   gap: 16px 20px;
 }
 
+.app-occ-row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 620px;
+  max-width: 100%;
+}
+
+.app-loan-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.app-loan-grid .qt-field {
+  gap: 15px;
+}
+
+.app-loan-grid .qt-field:has(.qt-control) {
+  gap: 8px;
+}
+
+.app-loan-grid .qt-radio-row {
+  gap: 12px 20px;
+}
+
+.app-loan-grid .radio-label {
+  gap: 10px;
+}
+
 .app-align-start {
   align-items: start;
+}
+
+.qt-field:has(.app-label-inline) {
+  gap: 4px;
 }
 
 .app-label-inline {
@@ -1523,15 +1558,16 @@ select.qt-control {
 .app-check-label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 15px;
+  gap: 5px;
+  font-size: 18px;
   color: var(--text-main);
   cursor: pointer;
 }
 
 .app-check-label input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
   accent-color: var(--green-dark);
   margin: 0;
 }
@@ -1557,14 +1593,14 @@ select.qt-control {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 6px;
+  padding-top: 20px;
+  border-top: 1px solid #eeeeee;
 }
 
 .app-addr-subcard {
-  border: 1px solid #eeeeee;
-  border-radius: 8px;
-  padding: 12px 16px;
-  background: #fafafa;
+  border-radius: 10px;
+  padding: 10px 20px;
+  background: #f9f9f9;
 }
 
 .app-subcard-row {
@@ -1578,15 +1614,15 @@ select.qt-control {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-width: 220px;
-  font-size: 18px;
+  min-width: 254px;
+  font-size: 20px;
   font-weight: 500;
   color: var(--green-dark);
 }
 
 .app-subcard-icon {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: var(--green-dark);
   display: inline-flex;
@@ -1597,7 +1633,7 @@ select.qt-control {
 
 .app-subcard-sep {
   width: 1px;
-  height: 28px;
+  height: 16px;
   background: #dddddd;
 }
 
@@ -1605,16 +1641,16 @@ select.qt-control {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 18px;
+  gap: 12px 40px;
 }
 
 .app-pill-radio {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-size: 16px;
+  gap: 5px;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 18px;
   color: var(--text-main);
   cursor: pointer;
   transition: background-color 0.15s ease;
@@ -1622,8 +1658,8 @@ select.qt-control {
 
 .app-pill-radio input[type="radio"] {
   accent-color: var(--green-dark);
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   margin: 0;
 }
 
@@ -1685,28 +1721,40 @@ select.qt-control {
   justify-content: center;
 }
 
+.app-ben-split,
 .app-ben-row2 {
   display: grid;
-  grid-template-columns: 1fr 1fr 2fr;
-  gap: 16px 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.app-ben-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
 }
 
 .app-ben-helper {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-muted);
+  line-height: 1.3;
 }
 
 .app-add-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   background: transparent;
   border: 0;
   padding: 4px 0;
   color: var(--green-dark);
   font: inherit;
-  font-size: 17px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
   align-self: flex-start;
 }
@@ -1717,12 +1765,25 @@ select.qt-control {
 
 /* Health Questions */
 .app-health-body {
-  gap: 22px;
+  gap: 20px;
 }
 
 .app-q-item {
   display: flex;
   flex-direction: column;
+  gap: 20px;
+}
+
+.app-q-item + .app-q-item {
+  padding-top: 20px;
+  border-top: 1px dashed #dddddd;
+}
+
+.app-health-body .qt-radio-row {
+  gap: 12px 20px;
+}
+
+.app-health-body .radio-label {
   gap: 10px;
 }
 
@@ -1735,11 +1796,11 @@ select.qt-control {
 }
 
 .app-disease-grid {
-  margin: 4px 0 6px;
+  margin: 0;
   padding-left: 22px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px 20px;
+  gap: 5px 40px;
   font-size: 16px;
   color: var(--text-main);
 }
@@ -1766,10 +1827,15 @@ select.qt-control {
 
 @media (max-width: 960px) {
   .app-grid-4,
+  .app-loan-grid,
   .app-addr-line2,
-  .app-ben-row2,
   .app-disease-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-ben-split,
+  .app-ben-row2 {
+    grid-template-columns: 1fr;
   }
 
   .app-sum-sep {
@@ -1780,7 +1846,11 @@ select.qt-control {
 @media (max-width: 640px) {
   .app-grid-4,
   .app-grid-2,
+  .app-occ-row2,
+  .app-loan-grid,
   .app-addr-line2,
+  .app-ben-split,
+  .app-ben-pair,
   .app-ben-row2,
   .app-disease-grid {
     grid-template-columns: 1fr;
