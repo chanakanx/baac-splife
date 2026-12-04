@@ -51,6 +51,14 @@ let computedAge = null;
 function clearFieldError(el) {
   if (!el) return;
   el.classList.remove("is-invalid");
+  if (el.dataset.origPlaceholder !== undefined) {
+    el.placeholder = el.dataset.origPlaceholder;
+    delete el.dataset.origPlaceholder;
+  }
+  if (el.tagName === "SELECT" && el.options[0]?.dataset.origText !== undefined) {
+    el.options[0].textContent = el.options[0].dataset.origText;
+    delete el.options[0].dataset.origText;
+  }
   const container = el.closest(".qt-field") || el.parentElement;
   const err = container?.querySelector(".field-error");
   if (err) err.remove();
@@ -59,6 +67,25 @@ function clearFieldError(el) {
 function setFieldError(el, msg) {
   if (!el) return;
   el.classList.add("is-invalid");
+  const isTextEmpty = (el.tagName === "INPUT" || el.tagName === "TEXTAREA") && !el.value.trim();
+  const isSelectEmpty = el.tagName === "SELECT" && !el.value;
+  if (isTextEmpty) {
+    if (el.dataset.origPlaceholder === undefined) {
+      el.dataset.origPlaceholder = el.getAttribute("placeholder") || "";
+    }
+    el.placeholder = "กรุณากรอก";
+    return;
+  }
+  if (isSelectEmpty) {
+    const emptyOpt = el.options[0];
+    if (emptyOpt && emptyOpt.value === "") {
+      if (emptyOpt.dataset.origText === undefined) {
+        emptyOpt.dataset.origText = emptyOpt.textContent;
+      }
+      emptyOpt.textContent = "กรุณากรอก";
+      return;
+    }
+  }
   const container = el.closest(".qt-field") || el.parentElement;
   if (!container) return;
   let err = container.querySelector(".field-error");

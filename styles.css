@@ -1788,9 +1788,19 @@ select.qt-control {
    Form Validation & Warning Banner
    ============================================================================ */
 .qt-control.is-invalid {
-  border-color: #ed1a3b !important;
-  background: #fff5f6 !important;
-  box-shadow: 0 0 0 3px rgba(237, 26, 59, 0.14);
+  border-color: #b91c1c !important;
+  border-width: 1.5px;
+  background-color: #fde8ea !important;
+  box-shadow: none;
+}
+
+.qt-control.is-invalid::placeholder {
+  color: #ed1a3b;
+  opacity: 1;
+}
+
+select.qt-control.is-invalid {
+  color: #ed1a3b;
 }
 
 .field-error {

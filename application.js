@@ -338,8 +338,20 @@ addBenBtn.addEventListener("click", () => {
 renderBeneficiaries();
 
 // 5. Validation & Stepper Warning Pill
+function restoreInvalidControl(el) {
+  el.classList.remove("is-invalid");
+  if (el.dataset.origPlaceholder !== undefined) {
+    el.placeholder = el.dataset.origPlaceholder;
+    delete el.dataset.origPlaceholder;
+  }
+  if (el.tagName === "SELECT" && el.options[0]?.dataset.origText !== undefined) {
+    el.options[0].textContent = el.options[0].dataset.origText;
+    delete el.options[0].dataset.origText;
+  }
+}
+
 function clearValidationErrors() {
-  document.querySelectorAll(".qt-control.is-invalid").forEach((el) => el.classList.remove("is-invalid"));
+  document.querySelectorAll(".qt-control.is-invalid").forEach(restoreInvalidControl);
   document.querySelectorAll(".field-error").forEach((el) => el.remove());
   stepperSteps.forEach((step, idx) => {
     if (step.status === "error") {
@@ -381,6 +393,25 @@ document.querySelector(".app-sections")?.addEventListener("pointerdown", () => {
 function addFieldError(el, msg) {
   if (!el) return;
   el.classList.add("is-invalid");
+  const isTextEmpty = (el.tagName === "INPUT" || el.tagName === "TEXTAREA") && !el.value.trim();
+  const isSelectEmpty = el.tagName === "SELECT" && !el.value;
+  if (isTextEmpty) {
+    if (el.dataset.origPlaceholder === undefined) {
+      el.dataset.origPlaceholder = el.getAttribute("placeholder") || "";
+    }
+    el.placeholder = "กรุณากรอก";
+    return;
+  }
+  if (isSelectEmpty) {
+    const emptyOpt = el.options[0];
+    if (emptyOpt && emptyOpt.value === "") {
+      if (emptyOpt.dataset.origText === undefined) {
+        emptyOpt.dataset.origText = emptyOpt.textContent;
+      }
+      emptyOpt.textContent = "กรุณากรอก";
+      return;
+    }
+  }
   const container = el.closest(".qt-field") || el.parentElement;
   if (container && !container.querySelector(".field-error")) {
     const err = document.createElement("span");
@@ -392,7 +423,7 @@ function addFieldError(el, msg) {
 
 document.addEventListener("input", (e) => {
   if (e.target.classList.contains("is-invalid")) {
-    e.target.classList.remove("is-invalid");
+    restoreInvalidControl(e.target);
     const err = (e.target.closest(".qt-field") || e.target.parentElement)?.querySelector(".field-error");
     if (err) err.remove();
     syncStepperWarnings();
@@ -401,7 +432,7 @@ document.addEventListener("input", (e) => {
 
 document.addEventListener("change", (e) => {
   if (e.target.classList.contains("is-invalid")) {
-    e.target.classList.remove("is-invalid");
+    restoreInvalidControl(e.target);
     const err = (e.target.closest(".qt-field") || e.target.parentElement)?.querySelector(".field-error");
     if (err) err.remove();
     syncStepperWarnings();
