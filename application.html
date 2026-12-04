@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SP life — ใบคำขอเอาประกันชีวิต | ระบบขายประกันชีวิต ธ.ก.ส.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20261204d" />
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="site-header is-wide">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="./index.html" class="site-logo" aria-label="SP life หน้าหลัก">
+          <img src="./assets/sp-life-logo.png" alt="SP life" class="logo-img" />
+        </a>
+
+        <nav class="site-nav" aria-label="เมนูหลัก">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+            </svg>
+            <span>เมนู</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu">
+            <li><a href="./index.html">หน้าแรก</a></li>
+            <li class="nav-sep" aria-hidden="true"></li>
+            <li><a href="./quotation.html">สร้างใบเสนอราคา</a></li>
+            <li class="nav-sep" aria-hidden="true"></li>
+            <li><a href="./application.html" aria-current="page">ใบคำขอเอาประกันชีวิต</a></li>
+            <li class="nav-sep" aria-hidden="true"></li>
+            <li><a href="#reports" data-nav-toast="ดาวน์โหลดรายงาน">ดาวน์โหลดรายงาน</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <button type="button" class="branch-badge" aria-label="สาขาธนาคารปัจจุบัน">
+        <svg class="branch-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M16 14.877V15.7754C16 15.8994 15.8995 16 15.7757 16H0.224299C0.100456 16 0 15.8994 0 15.7754V14.877C0 14.5881 0.234826 14.3529 0.523364 14.3529H15.4766C15.7651 14.3529 16 14.5881 16 14.877ZM15.1028 13.9037V13.3797C15.1028 13.0907 14.868 12.8556 14.5794 12.8556H1.42056C1.13202 12.8556 0.897195 13.0907 0.897195 13.3797V13.9037H15.1028ZM1.79439 6.56683V12.4064H4.63551V6.56683H1.79439ZM6.57943 6.56683V12.4064H9.42054V6.56683H6.57943ZM11.3645 6.56683V12.4064H14.2056V6.56683H11.3645ZM0.897195 5.0695V5.59356C0.897195 5.88249 1.13202 6.11763 1.42056 6.11763H14.5794C14.868 6.11763 15.1028 5.88249 15.1028 5.59356V5.0695H0.897195ZM16 3.40357V4.09623C16 4.38516 15.7651 4.6203 15.4766 4.6203H0.523364C0.234826 4.6203 0 4.38516 0 4.09623V3.40357C0 3.18819 0.134639 2.99166 0.335282 2.9143L7.8119 0.0348803H7.8122C7.93311 -0.0116268 8.06689 -0.0116268 8.1878 0.0348803L15.6647 2.9143C15.8654 2.99166 16 3.18819 16 3.40357ZM9.12148 2.59891C9.12148 1.97964 8.61827 1.47591 7.99999 1.47591C7.3817 1.47591 6.87849 1.97964 6.87849 2.59891C6.87849 3.21817 7.3817 3.7219 7.99999 3.7219C8.61827 3.7219 9.12148 3.21817 9.12148 2.59891ZM7.99999 1.92511C7.62909 1.92511 7.32709 2.22736 7.32709 2.59891C7.32709 2.97045 7.62909 3.2727 7.99999 3.2727C8.37089 3.2727 8.67288 2.97045 8.67288 2.59891C8.67288 2.22736 8.37089 1.92511 7.99999 1.92511Z" fill="#016646"/>
+        </svg>
+        <span class="branch-text">ชื่อสาขาธนาคาร : ศูนย์ราชการเฉลิมพ...</span>
+        <svg width="12" height="7" viewBox="0 0 12 7" fill="none" aria-hidden="true">
+          <path d="M10.2441 0.244078C10.5695 -0.0813592 11.097 -0.0813592 11.4225 0.244078C11.7479 0.569515 11.7479 1.09703 11.4225 1.42246L6.42246 6.42246C6.09703 6.7479 5.56951 6.7479 5.24408 6.42246L0.244078 1.42246C-0.0813592 1.09703 -0.0813592 0.569515 0.244078 0.244078C0.569515 -0.0813592 1.09703 -0.0813592 1.42246 0.244078L5.83327 4.65488L10.2441 0.244078Z" fill="#016646"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Right Stepper -->
+  <nav class="floating-stepper" aria-label="Form Progress Stepper">
+    <div class="stepper-pill" id="floating-stepper-pill"></div>
+  </nav>
+
+  <main class="page-main">
+    <!-- Title Row -->
+    <div class="qt-title-row">
+      <div>
+        <h1 class="page-title qt-title">ใบคำขอเอาประกันชีวิต</h1>
+        <p class="qt-subtitle">กรอกข้อมูลและรายละเอียดเพื่อจัดทำใบคำขอ</p>
+      </div>
+    </div>
+
+    <!-- Top Summary Strip -->
+    <section class="app-summary-strip" aria-label="สรุปข้อมูลเบื้องต้น">
+      <div class="app-sum-col">
+        <span class="app-sum-label">ชื่อผู้เอาประกัน</span>
+        <strong class="app-sum-val">นายคนไทย ใจดี</strong>
+      </div>
+      <div class="app-sum-sep" aria-hidden="true"></div>
+      <div class="app-sum-col app-sum-plan">
+        <span class="app-sum-label">แบบประกัน</span>
+        <strong class="app-sum-val">MLTA – โครงการประกันชีวิตสินเชื่อแบบทุนคงที่ (คุ้มครองสินเชื่อระยะยาว)</strong>
+      </div>
+      <div class="app-sum-sep" aria-hidden="true"></div>
+      <div class="app-sum-col">
+        <span class="app-sum-label">ทุนประกัน</span>
+        <strong class="app-sum-val">100,000.00</strong>
+      </div>
+      <div class="app-sum-sep" aria-hidden="true"></div>
+      <div class="app-sum-col">
+        <span class="app-sum-label">ระยะเวลาคุ้มครอง</span>
+        <strong class="app-sum-val">5 ปี</strong>
+      </div>
+      <div class="app-sum-sep" aria-hidden="true"></div>
+      <div class="app-sum-col">
+        <span class="app-sum-label">เบี้ยประกันฯ</span>
+        <strong class="app-sum-val">3,600.00</strong>
+      </div>
+    </section>
+
+    <div class="app-sections">
+      <!-- 1. ข้อมูลผู้เอาประกัน -->
+      <section class="qt-card" id="sec-insured">
+        <div class="qt-card-header">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <path d="M0.0500137 22C-0.0609368 20.7529 -0.000706513 19.5436 0.367015 18.3776C0.593672 17.6508 1.17299 17.1803 1.88228 16.957C2.89193 16.6358 3.92774 16.4053 4.94135 16.101C5.54971 15.9322 6.143 15.7119 6.71497 15.4425C7.99011 14.8073 8.20092 13.8887 7.60733 12.5765C6.94059 11.1244 6.35222 9.63661 5.8448 8.11977C5.38991 6.73375 5.3693 5.28751 5.74653 3.8509C6.28702 1.77188 7.82131 0.375426 9.9468 0.0831265C11.4866 -0.128871 12.9583 0.0285206 14.2636 0.978495C16.2123 2.39503 16.5777 4.43149 16.3502 6.64141C16.1394 8.69152 15.3992 10.5931 14.4482 12.4079C13.6327 13.9601 13.9394 14.9471 15.5577 15.5863C16.6149 16.003 17.7371 16.2504 18.83 16.5756C19.2785 16.7097 19.7437 16.8077 20.1693 16.9956C20.9959 17.3609 21.6053 17.9431 21.7076 18.9108C21.8146 19.9242 21.9001 20.9392 22 21.9992H0.0476363L0.0500137 22Z" fill="white"/>
+          </svg>
+          <h2>ข้อมูลผู้เอาประกัน</h2>
+        </div>
+        <div class="qt-card-body">
+          <div class="app-grid-4">
+            <div>
+              <div class="qt-info-label">คำนำหน้า</div>
+              <div class="qt-info-value">นาย</div>
+            </div>
+            <div>
+              <div class="qt-info-label">ชื่อผู้เอาประกัน</div>
+              <div class="qt-info-value">คนไทย</div>
+            </div>
+            <div>
+              <div class="qt-info-label">นามสกุลผู้เอาประกัน</div>
+              <div class="qt-info-value">ใจดี</div>
+            </div>
+            <div>
+              <div class="qt-info-label">หมายเลขบัตรประชาชน</div>
+              <div class="qt-info-value">1-2345-67890-12-1</div>
+            </div>
+          </div>
+
+          <div class="app-grid-4">
+            <div>
+              <div class="qt-info-label">เพศ</div>
+              <div class="qt-info-value">ชาย</div>
+            </div>
+            <div>
+              <div class="qt-info-label">สถานภาพ</div>
+              <div class="qt-info-value">โสด</div>
+            </div>
+            <div>
+              <div class="qt-info-label">วัน / เดือน / ปี พ.ศ เกิด</div>
+              <div class="qt-info-value">14/01/2528</div>
+            </div>
+            <div>
+              <div class="qt-info-label">อายุ (ปี)</div>
+              <div class="qt-info-value">40</div>
+            </div>
+          </div>
+
+          <div class="app-grid-4 app-align-start">
+            <div class="qt-field">
+              <label for="old-fullname" class="qt-label">ชื่อและนามสกุลเดิม</label>
+              <input type="text" id="old-fullname" class="qt-control" placeholder="กรุณากรอก" />
+            </div>
+            <div class="qt-field">
+              <label for="nationality" class="qt-label">สัญชาติ<span class="req">*</span></label>
+              <select id="nationality" class="qt-control">
+                <option value="ไทย" selected>ไทย</option>
+                <option value="อื่นๆ">อื่นๆ</option>
+              </select>
+            </div>
+            <div>
+              <div class="qt-info-label">เอกสารที่ใช้แสดง</div>
+              <div class="qt-info-value qt-info-value-spaced">บัตรประจำตัวประชาชน</div>
+            </div>
+            <div>
+              <div class="qt-info-label">เลขที่บัตรประชาชน</div>
+              <div class="qt-info-value qt-info-value-spaced">5-1207-12441-67-1</div>
+            </div>
+          </div>
+
+          <div class="app-grid-4">
+            <div class="qt-field">
+              <div class="app-label-inline">
+                <label for="id-expiry" class="qt-label">วันหมดอายุบัตร<span class="req">*</span></label>
+                <label class="app-check-label">
+                  <input type="checkbox" id="id-lifetime" />
+                  <span>เป็นบัตรตลอดชีพ</span>
+                </label>
+              </div>
+              <div class="app-date-input-wrap">
+                <input type="text" id="id-expiry" class="qt-control" value="12/08/2570" />
+                <svg class="app-calendar-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M11.4477 3.41285C11.5323 3.41286 11.6161 3.39609 11.6941 3.36352C11.7722 3.33095 11.8431 3.28322 11.9026 3.2231C11.9621 3.16297 12.0092 3.09165 12.041 3.01324C12.0727 2.93483 12.0887 2.8509 12.0878 2.76629V0.640161C12.0878 0.47038 12.0204 0.307553 11.9003 0.1875C11.7803 0.0674463 11.6175 0 11.4477 0C11.2779 0 11.1151 0.0674463 10.995 0.1875C10.875 0.307553 10.8075 0.47038 10.8075 0.640161V2.76629C10.8067 2.8509 10.8226 2.93483 10.8544 3.01324C10.8862 3.09165 10.9332 3.16297 10.9927 3.2231C11.0523 3.28322 11.1231 3.33095 11.2012 3.36352C11.2793 3.39609 11.3631 3.41286 11.4477 3.41285V3.41285ZM4.55635 3.41285C4.64096 3.41286 4.72473 3.39609 4.80282 3.36352C4.8809 3.33095 4.95176 3.28322 5.01129 3.2231C5.07082 3.16297 5.11784 3.09165 5.14963 3.01324C5.18142 2.93483 5.19736 2.8509 5.19651 2.76629V0.640161C5.19651 0.47038 5.12907 0.307553 5.00901 0.1875C4.88896 0.0674463 4.72613 0 4.55635 0C4.38657 0 4.22374 0.0674463 4.10369 0.1875C3.98364 0.307553 3.91619 0.47038 3.91619 0.640161V2.76629C3.91535 2.8509 3.93128 2.93483 3.96307 3.01324C3.99486 3.09165 4.04188 3.16297 4.10141 3.2231C4.16094 3.28322 4.23179 3.33095 4.30988 3.36352C4.38797 3.39609 4.47174 3.41286 4.55635 3.41285V3.41285ZM15.1502 1.57239H12.8576V2.76469C12.8621 2.95262 12.829 3.13955 12.7601 3.31448C12.6913 3.48942 12.5882 3.64882 12.4569 3.78332C12.3255 3.91782 12.1686 4.0247 11.9954 4.09767C11.8221 4.17064 11.6361 4.20823 11.4481 4.20823C11.2601 4.20823 11.074 4.17064 10.9008 4.09767C10.7275 4.0247 10.5706 3.91782 10.4393 3.78332C10.308 3.64882 10.2048 3.48942 10.136 3.31448C10.0672 3.13955 10.034 2.95262 10.0385 2.76469V1.57239H5.9695V2.76469C5.97398 2.95262 5.94083 3.13955 5.87201 3.31448C5.80319 3.48942 5.70007 3.64882 5.56874 3.78332C5.43741 3.91782 5.28051 4.0247 5.10727 4.09767C4.93402 4.17064 4.74794 4.20823 4.55995 4.20823C4.37197 4.20823 4.18588 4.17064 4.01264 4.09767C3.8394 4.0247 3.68249 3.91782 3.55116 3.78332C3.41983 3.64882 3.31672 3.48942 3.24789 3.31448C3.17907 3.13955 3.14592 2.95262 3.1504 2.76469V1.57239H0.854624C0.741906 1.57281 0.630377 1.59544 0.526411 1.63899C0.422444 1.68254 0.328079 1.74615 0.24871 1.82619C0.169342 1.90622 0.106523 2.00112 0.0638498 2.10545C0.0211764 2.20978 -0.00051716 2.32149 9.35921e-06 2.43421V5.96869H16.004V2.43581C16.0045 2.32309 15.9828 2.21138 15.9402 2.10705C15.8975 2.00272 15.8347 1.90782 15.7553 1.82779C15.6759 1.74775 15.5816 1.68414 15.4776 1.64059C15.3736 1.59704 15.2621 1.57441 15.1494 1.57399L15.1502 1.57239ZM9.35921e-06 15.1382C-0.00051716 15.2509 0.0211764 15.3626 0.0638498 15.4669C0.106523 15.5713 0.169342 15.6662 0.24871 15.7462C0.328079 15.8262 0.422444 15.8899 0.526411 15.9334C0.630377 15.977 0.741906 15.9996 0.854624 16H15.1502C15.2628 15.9995 15.3743 15.9768 15.4782 15.9332C15.582 15.8896 15.6763 15.826 15.7556 15.7459C15.8349 15.6659 15.8976 15.571 15.9403 15.4668C15.9829 15.3625 16.0045 15.2508 16.004 15.1382V6.65606H9.35921e-06V15.1382ZM11.827 8.70938H14.0123V10.9147H11.827V8.70938ZM11.827 11.8558H14.0123V14.0579H11.827V11.8558ZM8.54615 8.70938H10.7315V10.9147H8.54855L8.54615 8.70938ZM8.54615 11.8558H10.7315V14.0579H8.54855L8.54615 11.8558ZM5.26533 8.70938H7.45068V10.9147H5.27013L5.26533 8.70938ZM5.26533 11.8558H7.45068V14.0579H5.27013L5.26533 11.8558ZM1.98451 8.70938H4.17705V10.9147H1.99091L1.98451 8.70938ZM1.98451 11.8558H4.17705V14.0579H1.99091L1.98451 11.8558Z" fill="#016646"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. รายละเอียดอาชีพ -->
+      <section class="qt-card" id="sec-occupation">
+        <div class="qt-card-header">
+          <svg width="20" height="22" viewBox="0 0 20 22" fill="none" aria-hidden="true">
+            <path d="M0.851562 14.0391C3.82609 15.1882 6.98128 15.7887 10.167 15.8105C13.2417 15.8006 16.2871 15.2124 19.1484 14.0771V20.7646C19.1484 21.0953 19.0171 21.4112 18.7852 21.6426C18.5531 21.875 18.2376 22.003 17.9111 22H2.08887C1.76241 22.003 1.4469 21.875 1.21484 21.6426C0.982958 21.4112 0.851569 21.0953 0.851562 20.7646V14.0391ZM18.7656 5.22754C19.0919 5.22665 19.4048 5.35557 19.6367 5.58691C19.8676 5.8183 19.998 6.13328 20 6.46191V11.2383C20.002 11.7398 19.7043 12.192 19.2471 12.3857C13.3708 14.9086 6.73154 14.9123 0.852539 12.3984C0.343297 12.2326 -0.000851732 11.7541 0 11.2139V6.46191C0.0019656 6.13329 0.1324 5.81832 0.363281 5.58691C0.59534 5.35549 0.908916 5.22655 1.23535 5.22754H18.7656ZM11.9512 0.00390625C13.0888 -0.0654932 14.0678 0.805023 14.1455 1.95312V3.69336H12.6279L12.627 1.95312C12.627 1.75352 12.3385 1.53913 11.9512 1.53906H8.04785C7.66062 1.53921 7.37305 1.75355 7.37305 1.95312V3.69336H5.85449V1.95312C5.93216 0.805077 6.91135 -0.0653693 8.04883 0.00390625H11.9512Z" fill="white"/>
+          </svg>
+          <h2>รายละเอียดอาชีพ</h2>
+        </div>
+        <div class="qt-card-body">
+          <div class="app-grid-2">
+            <div class="qt-field">
+              <label for="occupation-select" class="qt-label">อาชีพ<span class="req">*</span></label>
+              <select id="occupation-select" class="qt-control">
+                <option selected>เกษตรกร (ชาวไร่, ชาวนา, และเลี้ยงสัตว์ที่ไม่ใช่สัตว์อันตราย )</option>
+                <option>ค้าขาย / ธุรกิจส่วนตัว</option>
+                <option>พนักงานบริษัทเอกชน</option>
+                <option>ข้าราชการ / พนักงานรัฐวิสาหกิจ</option>
+              </select>
+            </div>
+            <div class="qt-field">
+              <label for="business-type" class="qt-label">ลักษณะธุรกิจ</label>
+              <input type="text" id="business-type" class="qt-control" value="ทำการเกษตร" />
+            </div>
+          </div>
+
+          <div class="app-grid-4">
+            <div class="qt-field">
+              <label for="job-position" class="qt-label">ตำแหน่ง</label>
+              <input type="text" id="job-position" class="qt-control" value="เจ้าของกิจการ" />
+            </div>
+            <div class="qt-field">
+              <label for="annual-income" class="qt-label">รายได้ต่อปี (บาท)</label>
+              <input type="text" id="annual-income" class="qt-control" value="360,000" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ที่อยู่ตามทะเบียนบ้าน -->
+      <section class="qt-card" id="sec-address">
+        <div class="qt-card-header">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <path d="M0 22V7.33333L11 0L22 7.33333V22H13.75V13.4444H8.25V22H0Z" fill="white"/>
+          </svg>
+          <h2>ที่อยู่ตามทะเบียนบ้าน</h2>
+        </div>
+        <div class="qt-card-body">
+          <div class="app-grid-4">
+            <div>
+              <div class="qt-info-label">จังหวัด</div>
+              <div class="qt-info-value">กรุงเทพมหานคร</div>
+            </div>
+            <div>
+              <div class="qt-info-label">เขต / อำเภอ</div>
+              <div class="qt-info-value">จตุจักร</div>
+            </div>
+            <div>
+              <div class="qt-info-label">แขวง / ตำบล</div>
+              <div class="qt-info-value">จตุจักร</div>
+            </div>
+            <div>
+              <div class="qt-info-label">รหัสไปรษณีย์</div>
+              <div class="qt-info-value">10900</div>
+            </div>
+          </div>
+
+          <div class="app-addr-line2">
+            <div>
+              <div class="qt-info-label">บ้านเลขที่</div>
+              <div class="qt-info-value">88</div>
+            </div>
+            <div>
+              <div class="qt-info-label">หมู่</div>
+              <div class="qt-info-value">-</div>
+            </div>
+            <div>
+              <div class="qt-info-label">ชื่อหมู่บ้าน / อาคาร</div>
+              <div class="qt-info-value">-</div>
+            </div>
+            <div>
+              <div class="qt-info-label">ตรอก / ซอย</div>
+              <div class="qt-info-value">-</div>
+            </div>
+            <div>
+              <div class="qt-info-label">ถนน</div>
+              <div class="qt-info-value">เพชรบุรีตัดใหม่</div>
+            </div>
+          </div>
+
+          <div class="app-grid-4 app-align-start">
+            <div>
+              <div class="qt-info-label">ประเทศ</div>
+              <div class="qt-info-value qt-info-value-spaced">ไทย</div>
+            </div>
+            <div>
+              <div class="qt-info-label">โทรศัพท์มือถือ</div>
+              <div class="qt-info-value qt-info-value-spaced">081-234-5678</div>
+            </div>
+            <div class="qt-field">
+              <label for="home-phone" class="qt-label">โทรศัพท์ที่บ้าน</label>
+              <input type="text" id="home-phone" class="qt-control" placeholder="กรุณากรอก" />
+            </div>
+            <div class="qt-field">
+              <label for="email-input" class="qt-label">อีเมล</label>
+              <input type="email" id="email-input" class="qt-control" value="khonthai@gmail.com" />
+            </div>
+          </div>
+
+          <!-- Address Choice Sub-Rows -->
+          <div class="app-addr-subcards">
+            <div class="app-addr-subcard">
+              <div class="app-subcard-row">
+                <div class="app-subcard-title">
+                  <span class="app-subcard-icon">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M0 18V6L9 0L18 6V18H11.25V11H6.75V18H0Z" fill="white"/></svg>
+                  </span>
+                  <span>ที่อยู่ปัจจุบัน</span>
+                </div>
+                <span class="app-subcard-sep" aria-hidden="true"></span>
+                <div class="app-pill-radios">
+                  <label class="app-pill-radio is-selected">
+                    <input type="radio" name="currentAddrMode" value="same" checked />
+                    <span>เหมือนที่อยู่ตามทะเบียนบ้าน</span>
+                  </label>
+                  <label class="app-pill-radio">
+                    <input type="radio" name="currentAddrMode" value="new" />
+                    <span>ที่อยู่ใหม่</span>
+                  </label>
+                </div>
+              </div>
+              <div id="current-addr-extra" class="app-extra-addr" hidden>
+                <div class="app-grid-2">
+                  <div class="qt-field">
+                    <label for="curr-addr-detail" class="qt-label">ที่อยู่ปัจจุบัน (บ้านเลขที่ / ถนน / แขวง / เขต / จังหวัด / รหัสไปรษณีย์)</label>
+                    <input type="text" id="curr-addr-detail" class="qt-control" placeholder="กรุณากรอกที่อยู่ปัจจุบัน" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-addr-subcard">
+              <div class="app-subcard-row">
+                <div class="app-subcard-title">
+                  <span class="app-subcard-icon">
+                    <svg width="17" height="18" viewBox="0 0 17 18" fill="none" aria-hidden="true"><path d="M0.723633 11.4873C3.25206 12.4275 5.93463 12.9186 8.64258 12.9365C11.256 12.9283 13.8443 12.4464 16.2764 11.5176V16.9893C16.2764 17.2599 16.164 17.5187 15.9668 17.708C15.7696 17.898 15.502 18.0024 15.2246 18H1.77539C1.49797 18.0025 1.23044 17.8981 1.0332 17.708C0.835957 17.5187 0.723633 17.2599 0.723633 16.9893V11.4873ZM15.9502 4.27734C16.2277 4.27653 16.4942 4.38194 16.6914 4.57129C16.8876 4.76055 16.9983 5.01832 17 5.28711V9.19531C17.0017 9.60554 16.7487 9.97522 16.3604 10.1338C11.3656 12.1979 5.72176 12.2013 0.724609 10.1445C0.291672 10.0088 -0.000834465 9.61688 0 9.1748V5.28711C0.00170224 5.01816 0.113187 4.76062 0.30957 4.57129C0.5068 4.38206 0.772428 4.27653 1.0498 4.27734H15.9502ZM10.1582 0.00390625C11.1251 -0.0529624 11.9572 0.658456 12.0234 1.59766V3.02148H10.7334L10.7324 1.59766C10.732 1.43443 10.4872 1.25879 10.1582 1.25879H6.84082C6.51187 1.25885 6.26701 1.43446 6.2666 1.59766V3.02148H4.97656V1.59766C5.04281 0.658446 5.87495 -0.0529438 6.8418 0.00390625H10.1582Z" fill="white"/></svg>
+                  </span>
+                  <span>ที่อยู่สถานที่ทำงาน</span>
+                </div>
+                <span class="app-subcard-sep" aria-hidden="true"></span>
+                <div class="app-pill-radios">
+                  <label class="app-pill-radio is-selected">
+                    <input type="radio" name="workAddrMode" value="same" checked />
+                    <span>เหมือนที่อยู่ตามทะเบียนบ้าน</span>
+                  </label>
+                  <label class="app-pill-radio">
+                    <input type="radio" name="workAddrMode" value="current" />
+                    <span>เหมือนที่อยู่ปัจจุบัน</span>
+                  </label>
+                  <label class="app-pill-radio">
+                    <input type="radio" name="workAddrMode" value="new" />
+                    <span>ที่อยู่ใหม่</span>
+                  </label>
+                </div>
+              </div>
+              <div id="work-addr-extra" class="app-extra-addr" hidden>
+                <div class="app-grid-2">
+                  <div class="qt-field">
+                    <label for="work-addr-detail" class="qt-label">ที่อยู่สถานที่ทำงาน</label>
+                    <input type="text" id="work-addr-detail" class="qt-control" placeholder="กรุณากรอกที่อยู่สถานที่ทำงาน" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-addr-subcard">
+              <div class="app-subcard-row">
+                <div class="app-subcard-title">
+                  <span class="app-subcard-icon">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M6.93848 6.58301L5.81543 7.70605C5.80549 7.71512 5.79485 7.72801 5.78223 7.74512L5.74805 8.2207C6.00334 8.81949 6.6823 9.74195 7.46973 10.5293C8.25725 11.3158 9.18052 11.9948 9.78027 12.25L10.2568 12.2158C10.2741 12.2076 10.2878 12.1937 10.2969 12.1855L11.4209 11.0625L16.7734 16.415C16.7525 16.4278 16.7337 16.4375 16.7109 16.4502L15.2734 17.2256C15.0647 17.3377 14.7288 17.5245 14.46 17.6348C12.9088 18.269 11.0976 18.0293 9.31934 17.2793C7.54027 16.5304 5.77151 15.2625 4.25391 13.7451C2.73623 12.2277 1.46994 10.4597 0.720703 8.68066C-0.028529 6.90256 -0.269171 5.09116 0.365234 3.53906C0.474611 3.27119 0.662351 2.93524 0.774414 2.72754L1.5498 1.29004C1.56073 1.27092 1.57131 1.24939 1.58496 1.22754L6.93848 6.58301ZM12.7568 9.72656C13.0903 9.39342 13.645 9.3935 13.9785 9.72656L17.6895 13.4375C17.9993 13.7473 18.0869 14.2181 17.9102 14.6182L17.4561 15.6436C17.4333 15.6964 17.4072 15.7486 17.3789 15.7979L12.0312 10.4512L12.7568 9.72656ZM3.38184 0.0898438C3.78106 -0.0869591 4.2526 0.00165533 4.5625 0.311523L8.27441 4.02246C8.60792 4.35695 8.60791 4.91151 8.27344 5.24414L7.54883 5.96973L2.20215 0.623047C2.25207 0.594931 2.30284 0.570328 2.35547 0.544922L3.38184 0.0898438Z" fill="white"/></svg>
+                  </span>
+                  <span>สถานที่สะดวกในการติดต่อ</span>
+                </div>
+                <span class="app-subcard-sep" aria-hidden="true"></span>
+                <div class="app-pill-radios">
+                  <label class="app-pill-radio is-selected">
+                    <input type="radio" name="contactAddrMode" value="same" checked />
+                    <span>เหมือนที่อยู่ตามทะเบียนบ้าน</span>
+                  </label>
+                  <label class="app-pill-radio">
+                    <input type="radio" name="contactAddrMode" value="current" />
+                    <span>เหมือนที่อยู่ปัจจุบัน</span>
+                  </label>
+                  <label class="app-pill-radio">
+                    <input type="radio" name="contactAddrMode" value="work" />
+                    <span>เหมือนที่อยู่สถานที่ทำงาน</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- สินเชื่อประกัน -->
+      <section class="qt-card" id="sec-loan">
+        <div class="qt-card-header">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <path d="M11 0C17.0674 3.23059e-08 22 4.93263 22 11C22 17.0674 17.0674 22 11 22C4.93263 22 3.23049e-08 17.0674 0 11C0 4.93263 4.93263 0 11 0ZM11 1.18066C5.58105 1.18066 1.18066 5.58105 1.18066 11C1.18066 16.4189 5.58105 20.8193 11 20.8193C16.4189 20.8193 20.8193 16.4189 20.8193 11C20.8193 5.58105 16.4189 1.18066 11 1.18066ZM11 2.36133C15.7703 2.36152 19.6376 6.22871 19.6377 10.999C19.6377 15.7694 15.7704 19.6365 11 19.6367C6.22947 19.6367 2.36133 15.7695 2.36133 10.999C2.36144 6.22859 6.22954 2.36133 11 2.36133ZM10.9072 4.79297C10.5832 4.79297 10.305 5.07053 10.3047 5.39453V6.08984H8.31348C8.15137 6.08984 7.98884 6.1596 7.87305 6.27539C7.75744 6.41422 7.68848 6.55318 7.68848 6.73828V15.2832C7.68848 15.4453 7.75728 15.6078 7.87305 15.7236C7.98884 15.8394 8.12821 15.9092 8.31348 15.9092H10.3047V16.6035C10.3047 16.9277 10.583 17.2051 10.9072 17.2051C11.2313 17.205 11.5087 16.9276 11.5088 16.6035V15.9092H11.6943C12.9446 15.9092 13.8478 15.6541 14.4268 15.168C15.0057 14.6817 15.2842 14.0098 15.2842 13.1299C15.2842 12.5278 15.1215 12.0411 14.751 11.6475C14.3805 11.2539 13.917 10.9762 13.3613 10.791C13.7781 10.6058 14.1027 10.3509 14.3574 9.98047C14.6122 9.6331 14.751 9.16935 14.751 8.63672C14.7509 7.84955 14.4961 7.24726 13.9404 6.78418C13.4078 6.32121 12.6206 6.08986 11.625 6.08984H11.5088V5.39453C11.5085 5.0706 11.2312 4.79309 10.9072 4.79297ZM10.2822 14.7051H8.93945V11.4863H10.2822V14.7051ZM11.5791 11.4863C13.2232 11.4864 14.0569 12.019 14.0801 13.1074C14.0801 13.6168 13.8714 14.0102 13.501 14.2881C13.1305 14.566 12.4822 14.7051 11.5791 14.7051H11.5098V11.4863H11.5791ZM10.2822 10.3291H8.93945V7.2959H10.2822V10.3291ZM11.5098 7.2959C12.1347 7.29594 12.6208 7.43489 12.9912 7.68945C13.3385 7.94414 13.5243 8.29156 13.5244 8.73145C13.5244 9.24092 13.3623 9.63519 13.0381 9.91309C12.7371 10.1678 12.2043 10.3059 11.5098 10.3291V7.2959Z" fill="white"/>
+          </svg>
+          <h2>สินเชื่อประกัน</h2>
+        </div>
+        <div class="qt-card-body">
+          <div class="qt-loan-grid">
+            <div class="qt-field">
+              <span class="qt-label">ผู้กู้ร่วม</span>
+              <div class="qt-radio-row">
+                <label class="radio-label"><input type="radio" name="coBorrower" value="no" checked /><span>ไม่มี</span></label>
+                <label class="radio-label"><input type="radio" name="coBorrower" value="yes" /><span>มี</span></label>
+              </div>
+            </div>
+            <div class="qt-field">
+              <span class="qt-label">ผู้กู้ร่วมที่ทำประกันภัยด้วย</span>
+              <div class="qt-radio-row">
+                <label class="radio-label"><input type="radio" name="coInsured" value="no" checked disabled /><span>ไม่มี</span></label>
+                <label class="radio-label"><input type="radio" name="coInsured" value="yes" disabled /><span>มี</span></label>
+              </div>
+            </div>
+            <div class="qt-field">
+              <label for="loan-contract" class="qt-label">สัญญาเงินกู้เลขที่</label>
+              <input type="text" id="loan-contract" class="qt-control qt-control-cream" value="6826549" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ผู้รับผลประโยชน์ -->
+      <section class="qt-card" id="sec-beneficiary">
+        <div class="qt-card-header">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+            <path d="M16 11c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3zm-8 0c1.7 0 3-1.3 3-3S9.7 5 8 5 5 6.3 5 8s1.3 3 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0c-.3 0-.6 0-1 .1 1.2.8 2 2 2 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/>
+          </svg>
+          <h2>ผู้รับผลประโยชน์ | ธ.ก.ส. เป็นผู้รับผลประโยชน์ลำดับแรก</h2>
+        </div>
+        <div class="qt-card-body">
+          <div id="beneficiary-list" class="app-beneficiary-list">
+            <!-- Rendered by application.js -->
+          </div>
+          <button type="button" id="btn-add-beneficiary" class="app-add-link">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M9 0C13.9708 0 18 4.02884 18 9C18 13.9712 13.9712 18 9 18C4.02884 18 0 13.9712 0 9C0 4.02884 4.02884 0 9 0ZM4.2001 9C4.2001 8.337 4.73708 7.80003 5.40008 7.80003H7.80003V5.40008C7.80003 4.73708 8.337 4.2001 9 4.2001C9.663 4.2001 10.2 4.73708 10.2 5.40008V7.80003H12.5999C13.2629 7.80003 13.7999 8.337 13.7999 9C13.7999 9.663 13.2629 10.2 12.5999 10.2H10.2V12.5999C10.2 13.2629 9.663 13.7999 9 13.7999C8.337 13.7999 7.80003 13.2629 7.80003 12.5999V10.2H5.40008C4.73708 10.2 4.2001 9.663 4.2001 9Z" fill-rule="evenodd" clip-rule="evenodd" fill="#016646"/>
+            </svg>
+            <span>เพิ่มผู้รับประโยชน์สูงสุด 3 คน</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. คำถามสุขภาพ -->
+      <section class="qt-card" id="sec-health">
+        <div class="qt-card-header">
+          <svg width="22" height="20" viewBox="0 0 22 20" fill="none" aria-hidden="true">
+            <path d="M14.5996 12.165C14.6996 12.3964 14.8995 12.5626 15.1328 12.5957C15.3661 12.6617 15.6 12.5626 15.7666 12.3643L17.4658 10.2148H20.999C20.7324 10.6446 20.3989 11.0416 20.0322 11.4053L11.5996 19.7686C11.433 19.9337 11.2332 19.9999 11 20C10.7667 20 10.5661 19.9338 10.3994 19.7686L2.0332 11.4717H4.86621C5.16613 11.4717 5.39996 11.2732 5.5 11.0088L6.39941 8.36426L8.13281 13.752C8.23281 14.0164 8.46661 14.2148 8.7666 14.2148C9.06646 14.2147 9.29945 14.0495 9.39941 13.7852L10.5664 10.5791H12C12.2996 10.5789 12.5328 10.4135 12.6328 10.1494L13.2998 8.29785L14.5996 12.165ZM15.2666 0C17.0664 7.80038e-05 18.7666 0.694068 20.0332 1.9502C21.2998 3.20638 21.999 4.89266 21.999 6.67773C21.999 7.438 21.8661 8.16522 21.6328 8.85938H17.1992C16.9993 8.85949 16.7993 8.95883 16.666 9.12402L15.5 10.5781L13.9668 6.08301C13.8668 5.81854 13.633 5.62012 13.333 5.62012C13.0664 5.62012 12.8002 5.78535 12.7002 6.0498L11.5332 9.25586H10.0996C9.79986 9.25593 9.56686 9.42138 9.4668 9.68555L8.7998 11.5039L7.0332 6.0498C6.93321 5.78534 6.6994 5.58691 6.39941 5.58691C6.09966 5.58713 5.86654 5.78548 5.7666 6.0498L4.36621 10.1484H1C0.333467 9.12372 1.78209e-05 7.93381 0 6.67773C0 4.89261 0.700169 3.20639 1.9668 1.9502C3.23341 0.694078 4.93352 0 6.7334 0C8.29995 3.92354e-05 9.80008 0.528809 11 1.52051C12.1999 0.528874 13.7001 0 15.2666 0Z" fill="white"/>
+          </svg>
+          <h2>คำถามสุขภาพ</h2>
+        </div>
+        <div class="qt-card-body app-health-body">
+          <div class="app-q-item">
+            <p class="app-q-text">1. ผู้ขอเอาประกันภัยเคยถูกปฏิเสธ เลื่อนการรับประกันภัย เพิ่มอัตราเบี้ยประกันภัย เปลี่ยนแปลงเงื่อนไข สำหรับการขอเอาประกันภัย หรือการขอกลับคืนสู่สถานะเดิม หรือ การขอต่ออายุของกรมธรรม์ประกันภัย จากบริษัทนี้หรือบริษัทอื่นหรือไม่<span class="req">*</span></p>
+            <div class="qt-radio-row">
+              <label class="radio-label"><input type="radio" name="hq1" value="no" checked /><span>ไม่เคย</span></label>
+              <label class="radio-label"><input type="radio" name="hq1" value="yes" /><span>เคย</span></label>
+            </div>
+          </div>
+
+          <div class="app-q-item">
+            <p class="app-q-text">2. ผู้ขอเอาประกันภัยเสพ หรือเคยเสพยาเสพติด หรือสารเสพติด หรือไม่<span class="req">*</span></p>
+            <div class="qt-radio-row">
+              <label class="radio-label"><input type="radio" name="hq2" value="no" checked /><span>ไม่เสพ/ไม่เคย</span></label>
+              <label class="radio-label"><input type="radio" name="hq2" value="yes" /><span>เสพ/เคยเสพ</span></label>
+            </div>
+          </div>
+
+          <div class="app-q-item">
+            <p class="app-q-text">3. ผู้ขอเอาประกันภัยดื่ม หรือเคยดื่มเครื่องดื่มที่มีแอลกอฮอล์เป็นประจำหรือไม่<span class="req">*</span></p>
+            <div class="qt-radio-row">
+              <label class="radio-label"><input type="radio" name="hq3" value="no" checked /><span>ไม่ดื่ม/ไม่เคย</span></label>
+              <label class="radio-label"><input type="radio" name="hq3" value="yes" /><span>ดื่ม/เคยดื่ม</span></label>
+            </div>
+          </div>
+
+          <div class="app-q-item">
+            <p class="app-q-text">4. ผู้ขอเอาประกันภัยสูบหรือเคยสูบบุหรี่ หรือยาสูบชนิดอื่นหรือไม่<span class="req">*</span></p>
+            <div class="qt-radio-row">
+              <label class="radio-label"><input type="radio" name="hq4" value="no" checked /><span>ไม่สูบ/ไม่เคย</span></label>
+              <label class="radio-label"><input type="radio" name="hq4" value="yes" /><span>สูบ/เคยสูบ</span></label>
+            </div>
+          </div>
+
+          <div class="app-q-item">
+            <p class="app-q-text">5. ส่วนสูงและน้ำหนัก</p>
+            <div class="app-grid-4">
+              <div class="qt-field">
+                <label for="height-cm" class="qt-label">ส่วนสูง (ซม.)<span class="req">*</span></label>
+                <input type="text" id="height-cm" class="qt-control" value="175" />
+              </div>
+              <div class="qt-field">
+                <label for="weight-kg" class="qt-label">น้ำหนัก (กก.)<span class="req">*</span></label>
+                <input type="text" id="weight-kg" class="qt-control" value="85" />
+              </div>
+            </div>
+          </div>
+
+          <div class="app-q-item">
+            <p class="app-q-text">6. ในรอบ 6 เดือนที่ผ่านมาน้ำหนักตัวของผู้ขอเอาประกันภัยเปลี่ยนแปลงหรือไม่<span class="req">*</span></p>
+            <div class="qt-radio-row">
+              <label class="radio-label"><input type="radio" name="hq6" value="no" checked /><span>ไม่เปลี่ยน</span></label>
+              <label class="radio-label"><input type="radio" name="hq6" value="yes" /><span>เปลี่ยน</span></label>
+            </div>
+          </div>
+
+          <div class="app-q-item">
+            <p class="app-q-text">7. ผู้ขอเอาประกันภัยเคยได้รับการวินิจฉัย หรือการรับการรักษา หรือตั้งข้อสังเกตจากแพทย์ ว่าป่วยเป็นโรคตามรายการท้ายคำถามนี้หรือไม่<span class="req">*</span></p>
+            <ul class="app-disease-grid">
+              <li>โรคหลอดเลือดในสมอง</li>
+              <li>โรคหลอดเลือด</li>
+              <li>โรคข้ออักเสบ</li>
+              <li>โรคไทรอยด์</li>
+              <li>โรคอัมพฤกษ์ / โรคอัมพาต</li>
+              <li>โรคแผลในทางเดินอาหาร</li>
+              <li>โรคเก๊าท์</li>
+              <li>โรคเอดส์ หรือภูมิคุ้มกันบกพร่อง</li>
+              <li>โรคปอดหรือปอดอักเสบ</li>
+              <li>โรคตับหรือทางเดินน้ำดี</li>
+              <li>โรคเลือด</li>
+              <li>พิการทางร่างกาย</li>
+              <li>โรควัณโรค</li>
+              <li>โรคความดันโลหิตสูง</li>
+              <li>โรคต่อมน้ำเหลืองโต</li>
+              <li>โรคจิตเวช</li>
+              <li>โรคหอบหืด</li>
+              <li>โรคถุงลมโป่งพอง</li>
+              <li>เนื้องอกก้อนหรือถุงน้ำดี</li>
+              <li>โรคซึมเศร้า</li>
+              <li>โรคปอดอุดกั้นเรื้อรัง</li>
+              <li>โรคหัวใจ</li>
+              <li>โรคมะเร็ง</li>
+              <li>โรคเบาหวาน</li>
+              <li>โรคเส้นเลือดหัวใจตีบ</li>
+              <li>โรคไต</li>
+            </ul>
+            <div class="qt-radio-row">
+              <label class="radio-label"><input type="radio" name="hq7" value="no" checked /><span>ไม่เคย</span></label>
+              <label class="radio-label"><input type="radio" name="hq7" value="yes" /><span>เคย หากเคยให้ระบุโรคและการรักษาตามรายละเอียดด้านล่าง</span></label>
+            </div>
+          </div>
+
+          <div class="app-q-item">
+            <p class="app-q-text">8. ภายในระยะเวลา 5 ปี ที่ผ่านมาผู้ขอเอาประกันภัยเคยบาดเจ็บ หรือเจ็บป่วยจนต้องเข้ารับการรักษาในโรงพยาบาล หรือเคยได้รับการตรวจสุขภาพ หรือการตรวจเพื่อวินิจฉัยโรค (เช่น ความดันโลหิต การตรวจปัสสาวะ การตรวจเอ็กซเรย์ การตรวจเลือด การตรวจเอ็มอาร์ไอ (MRI) การตรวจอัลตราซาวด์ การตรวจโดยการส่องกล้อง การตรวจแมมโมแกรม การตรวจคลื่นไฟฟ้าหัวใจ การตรวจชิ้นเนื้อ การตรวจด้วยเครื่องมือพิเศษ การตรวจแบบอื่น) หรือรับการผ่าตัด หรือการแนะนำจากแพทย์แผนปัจจุบัน หรือแพทย์ทางเลือกเพื่อรับการรักษาใดๆ หรือไม่<span class="req">*</span></p>
+            <div class="qt-radio-row">
+              <label class="radio-label"><input type="radio" name="hq8" value="no" checked /><span>ไม่เคย</span></label>
+              <label class="radio-label"><input type="radio" name="hq8" value="yes" /><span>เคย</span></label>
+            </div>
+          </div>
+
+          <div class="app-q-item">
+            <label for="health-note" class="qt-label">9. คำชี้แจงผู้ขอเอาประกันภัย กรณีต้องการแจ้งรายละเอียดเพิ่มเติม</label>
+            <div class="app-grid-2">
+              <input type="text" id="health-note" class="qt-control" placeholder="กรุณากรอก" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ตรวจสอบ -->
+      <section class="qt-card">
+        <div class="qt-card-header">
+          <svg width="23" height="26" viewBox="0 0 23 26" fill="none" aria-hidden="true">
+            <path d="M17.3896 15.1543C20.4871 15.1543 22.998 17.5823 22.998 20.5771C22.998 23.572 20.4871 26 17.3896 26C14.2924 25.9998 11.7813 23.5719 11.7812 20.5771C11.7812 17.5824 14.2923 15.1545 17.3896 15.1543ZM10.2539 5.02344C10.254 6.88021 11.8169 8.3906 13.7373 8.39062H18.9326V13.5625C18.4355 13.46 17.9199 13.4043 17.3916 13.4043C13.3016 13.4043 9.97371 16.6217 9.97363 20.5771C9.97363 22.1084 10.476 23.526 11.3252 24.6924H2.88965C1.29426 24.6924 0.000268876 23.4419 0 21.8994V2.79395C0 1.25124 1.29409 0 2.88965 0H10.2539V5.02344ZM19.8574 18.5273C19.4608 18.2079 18.8714 18.2591 18.541 18.6426L16.8594 20.5938L16.1816 19.9375C15.8167 19.5847 15.2244 19.5847 14.8594 19.9375C14.4944 20.2904 14.4946 20.8629 14.8594 21.2158L16.2617 22.5713C16.4474 22.7508 16.7025 22.8474 16.9648 22.8359C17.2271 22.8244 17.4726 22.7066 17.6406 22.5117L19.9775 19.7998C20.308 19.4163 20.254 18.8468 19.8574 18.5273ZM3.64746 19.293C3.16401 19.293 2.77161 19.6722 2.77148 20.1396C2.77148 20.6072 3.16393 20.9863 3.64746 20.9863H8.03516C8.51869 20.9863 8.91211 20.6072 8.91211 20.1396C8.91199 19.6722 8.51959 19.293 8.03613 19.293H3.64746ZM3.64746 14.7314C3.16408 14.7314 2.77173 15.1098 2.77148 15.5771C2.77148 16.0447 3.16393 16.4238 3.64746 16.4238H9.5918C10.0753 16.4238 10.4678 16.0447 10.4678 15.5771C10.4675 15.1098 10.0752 14.7314 9.5918 14.7314H3.64746ZM3.64941 10.1768C3.166 10.1768 2.77363 10.5561 2.77344 11.0234C2.77344 11.491 3.16588 11.8701 3.64941 11.8701H15.2793C15.7628 11.8701 16.1543 11.491 16.1543 11.0234C16.1541 10.5561 15.7617 10.1768 15.2783 10.1768H3.64941ZM3.64941 5.62012C3.166 5.62012 2.77363 5.99944 2.77344 6.4668C2.77344 6.93431 3.16588 7.31348 3.64941 7.31348H8.3125C8.79601 7.31346 9.18848 6.9343 9.18848 6.4668C9.18828 5.99945 8.79589 5.62014 8.3125 5.62012H3.64941ZM11.7129 0.253906C12.024 0.385559 12.3058 0.573942 12.5586 0.818359L18.085 6.16113C18.3379 6.40566 18.5327 6.67854 18.6689 6.97949H13.7363C12.6176 6.97949 11.7131 6.10507 11.7129 5.02344V0.253906Z" fill="white"/>
+          </svg>
+          <h2>ตรวจสอบ</h2>
+        </div>
+        <div class="qt-card-body">
+          <button type="button" id="btn-preview-app" class="app-preview-link">ใบคำขอเอาประกันชีวิต</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Action Bar -->
+    <div class="qt-bottom-bar">
+      <a href="./quotation.html" class="qt-back-link">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M7.93279 0.369583L0.359047 8.14304C-0.119682 8.63533 -0.119682 9.431 0.359047 9.92332L7.87633 17.6318C8.35505 18.1227 9.13233 18.1227 9.61109 17.6318C10.0912 17.1395 10.0912 16.3439 9.61109 15.8515L4.23993 10.3438L16.7736 10.3451C17.4514 10.3451 18 9.78112 18 9.08613C18 8.39252 17.4513 7.82851 16.7736 7.82851H4.12977L9.67306 2.14986C10.1518 1.65757 10.1518 0.863281 9.67306 0.370962C9.4431 0.133776 9.12978 1.05564e-05 8.80301 1.05564e-05C8.47623 -0.00136833 8.16272 0.13239 7.93279 0.369583Z" fill="#AD841F"/>
+        </svg>
+        <span>ย้อนกลับ</span>
+      </a>
+      <div class="qt-bottom-actions">
+        <button type="button" class="btn qt-btn-outline" id="btn-app-draft">บันทึกร่าง</button>
+        <button type="button" class="btn btn-primary qt-btn-submit" id="btn-app-confirm">ยืนยันข้อมูล</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./application.js?v=20261204b"></script>
+</body>
+</html>

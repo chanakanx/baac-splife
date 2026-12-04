@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SP life — คำนวณเบี้ย | ระบบขายประกันชีวิต ธ.ก.ส.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="site-header is-wide">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="./index.html" class="site-logo" aria-label="SP life หน้าหลัก">
+          <img src="./assets/sp-life-logo.png" alt="SP life" class="logo-img" />
+        </a>
+
+        <nav class="site-nav" aria-label="เมนูหลัก">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+            </svg>
+            <span>เมนู</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu">
+            <li><a href="./index.html">หน้าแรก</a></li>
+            <li class="nav-sep" aria-hidden="true"></li>
+            <li><a href="./quotation.html">สร้างใบเสนอราคา</a></li>
+            <li class="nav-sep" aria-hidden="true"></li>
+            <li><a href="./application.html">ใบคำขอเอาประกันชีวิต</a></li>
+            <li class="nav-sep" aria-hidden="true"></li>
+            <li><a href="#reports" data-nav-toast="ดาวน์โหลดรายงาน">ดาวน์โหลดรายงาน</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <button type="button" class="branch-badge" aria-label="สาขาธนาคารปัจจุบัน">
+        <svg class="branch-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M16 14.877V15.7754C16 15.8994 15.8995 16 15.7757 16H0.224299C0.100456 16 0 15.8994 0 15.7754V14.877C0 14.5881 0.234826 14.3529 0.523364 14.3529H15.4766C15.7651 14.3529 16 14.5881 16 14.877ZM15.1028 13.9037V13.3797C15.1028 13.0907 14.868 12.8556 14.5794 12.8556H1.42056C1.13202 12.8556 0.897195 13.0907 0.897195 13.3797V13.9037H15.1028ZM1.79439 6.56683V12.4064H4.63551V6.56683H1.79439ZM6.57943 6.56683V12.4064H9.42054V6.56683H6.57943ZM11.3645 6.56683V12.4064H14.2056V6.56683H11.3645ZM0.897195 5.0695V5.59356C0.897195 5.88249 1.13202 6.11763 1.42056 6.11763H14.5794C14.868 6.11763 15.1028 5.88249 15.1028 5.59356V5.0695H0.897195ZM16 3.40357V4.09623C16 4.38516 15.7651 4.6203 15.4766 4.6203H0.523364C0.234826 4.6203 0 4.38516 0 4.09623V3.40357C0 3.18819 0.134639 2.99166 0.335282 2.9143L7.8119 0.0348803H7.8122C7.93311 -0.0116268 8.06689 -0.0116268 8.1878 0.0348803L15.6647 2.9143C15.8654 2.99166 16 3.18819 16 3.40357ZM9.12148 2.59891C9.12148 1.97964 8.61827 1.47591 7.99999 1.47591C7.3817 1.47591 6.87849 1.97964 6.87849 2.59891C6.87849 3.21817 7.3817 3.7219 7.99999 3.7219C8.61827 3.7219 9.12148 3.21817 9.12148 2.59891ZM7.99999 1.92511C7.62909 1.92511 7.32709 2.22736 7.32709 2.59891C7.32709 2.97045 7.62909 3.2727 7.99999 3.2727C8.37089 3.2727 8.67288 2.97045 8.67288 2.59891C8.67288 2.22736 8.37089 1.92511 7.99999 1.92511Z" fill="#016646"/>
+        </svg>
+        <span class="branch-text">ชื่อสาขาธนาคาร : ศูนย์ราชการเฉลิมพ...</span>
+        <svg width="12" height="7" viewBox="0 0 12 7" fill="none" aria-hidden="true">
+          <path d="M10.2441 0.244078C10.5695 -0.0813592 11.097 -0.0813592 11.4225 0.244078C11.7479 0.569515 11.7479 1.09703 11.4225 1.42246L6.42246 6.42246C6.09703 6.7479 5.56951 6.7479 5.24408 6.42246L0.244078 1.42246C-0.0813592 1.09703 -0.0813592 0.569515 0.244078 0.244078C0.569515 -0.0813592 1.09703 -0.0813592 1.42246 0.244078L5.83327 4.65488L10.2441 0.244078Z" fill="#016646"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-main calc-page-main">
+    <div class="qt-title-row">
+      <div>
+        <h1 class="page-title qt-title">คำนวณเบี้ย</h1>
+        <p class="qt-subtitle">ระบุข้อมูลเพื่อคำนวณเบี้ยประกันภัยเบื้องต้น</p>
+      </div>
+    </div>
+
+    <form id="calc-form" class="qt-card calc-card" novalidate>
+      <div class="qt-card-header">
+        <svg width="15" height="20" viewBox="0 0 15 20" fill="none" aria-hidden="true">
+          <path d="M13.7041 0C13.8892 6.60721e-05 14.074 0.18505 14.0742 0.370117V19.6299C14.074 19.8149 13.8892 19.9999 13.7041 20H0.370117C0.1851 19.9998 0.000168927 19.8149 0 19.6299V0.370117C0.000168589 0.185104 0.185099 0.000173959 0.370117 0H13.7041ZM2.77832 15.5557C1.85237 15.5557 1.11133 16.2967 1.11133 17.2227C1.11156 18.1484 1.85252 18.8887 2.77832 18.8887C3.7039 18.8884 4.4441 18.1482 4.44434 17.2227C4.44434 16.2969 3.70404 15.5559 2.77832 15.5557ZM7.22266 15.5557C6.29671 15.5557 5.55566 16.2967 5.55566 17.2227C5.5559 18.1484 6.29685 18.8887 7.22266 18.8887H11.2969C12.2225 18.8885 12.9627 18.1483 12.9629 17.2227C12.9629 16.2968 12.2227 15.5558 11.2969 15.5557H7.22266ZM2.77832 16.2959C3.28971 16.2959 3.7041 16.7113 3.7041 17.2227C3.70387 17.7338 3.28956 18.1484 2.77832 18.1484C2.26714 18.1484 1.85278 17.7338 1.85254 17.2227C1.85254 16.7113 2.26699 16.296 2.77832 16.2959ZM11.2969 16.2959C11.8154 16.2959 12.2227 16.7042 12.2227 17.2227C12.2224 17.7409 11.8152 18.1484 11.2969 18.1484H7.22266C6.70427 18.1484 6.2971 17.741 6.29688 17.2227C6.29688 16.7041 6.70413 16.2959 7.22266 16.2959H11.2969ZM2.77832 11.4814C1.85237 11.4814 1.11133 12.2225 1.11133 13.1484C1.11148 14.0742 1.85247 14.8145 2.77832 14.8145C3.70394 14.8142 4.44418 14.0741 4.44434 13.1484C4.44434 12.2227 3.70404 11.4817 2.77832 11.4814ZM7.03711 11.4814C6.1112 11.4815 5.37012 12.2225 5.37012 13.1484C5.37027 14.0742 6.1113 14.8144 7.03711 14.8145C7.96296 14.8145 8.70395 14.0742 8.7041 13.1484C8.7041 12.2225 7.96306 11.4814 7.03711 11.4814ZM11.2969 11.4814C10.3709 11.4814 9.62988 12.2225 9.62988 13.1484C9.63004 14.0742 10.371 14.8145 11.2969 14.8145C12.2226 14.8143 12.9627 14.0741 12.9629 13.1484C12.9629 12.2226 12.2227 11.4816 11.2969 11.4814ZM2.77832 12.2227C3.28971 12.2227 3.7041 12.6371 3.7041 13.1484C3.70393 13.6597 3.2896 14.0742 2.77832 14.0742C2.2671 14.0741 1.85271 13.6596 1.85254 13.1484C1.85254 12.6371 2.26699 12.2227 2.77832 12.2227ZM7.03711 12.2227C7.54849 12.2227 7.96289 12.6371 7.96289 13.1484C7.96272 13.6597 7.54839 14.0742 7.03711 14.0742C6.52583 14.0742 6.1115 13.6597 6.11133 13.1484C6.11133 12.6371 6.52572 12.2227 7.03711 12.2227ZM11.2969 12.2227C11.8081 12.2229 12.2227 12.6372 12.2227 13.1484C12.2225 13.6595 11.808 14.074 11.2969 14.0742C10.7856 14.0742 10.3703 13.6597 10.3701 13.1484C10.3701 12.6371 10.7855 12.2227 11.2969 12.2227ZM2.77832 7.40723C1.85237 7.40723 1.11133 8.14829 1.11133 9.07422C1.11141 10.0001 1.85242 10.7412 2.77832 10.7412C3.70399 10.741 4.44426 9.99992 4.44434 9.07422C4.44434 8.14845 3.70404 7.40748 2.77832 7.40723ZM7.03711 7.40723C6.1112 7.40727 5.37012 8.14832 5.37012 9.07422C5.37019 10.0001 6.11125 10.7412 7.03711 10.7412C7.96301 10.7412 8.70402 10.0001 8.7041 9.07422C8.7041 8.14829 7.96306 7.40723 7.03711 7.40723ZM11.2969 7.40723C10.3709 7.40723 9.62988 8.14829 9.62988 9.07422C9.62996 10.0001 10.371 10.7412 11.2969 10.7412C12.2226 10.741 12.9628 9.99997 12.9629 9.07422C12.9629 8.1484 12.2227 7.4074 11.2969 7.40723ZM2.77832 8.14844C3.28971 8.14844 3.7041 8.56284 3.7041 9.07422C3.70402 9.58553 3.28966 10 2.77832 10C2.26704 9.99993 1.85262 9.58548 1.85254 9.07422C1.85254 8.56289 2.26699 8.14851 2.77832 8.14844ZM7.03711 8.14844C7.54849 8.14844 7.96289 8.56285 7.96289 9.07422C7.96281 9.58553 7.54845 10 7.03711 10C6.52577 10 6.11141 9.58553 6.11133 9.07422C6.11133 8.56284 6.52572 8.14844 7.03711 8.14844ZM11.2969 8.14844C11.8081 8.14863 12.2227 8.56296 12.2227 9.07422C12.2226 9.58541 11.808 9.99981 11.2969 10C10.7855 10 10.3702 9.58553 10.3701 9.07422C10.3701 8.56284 10.7855 8.14844 11.2969 8.14844ZM1.85156 1.11133C1.44439 1.11151 1.11149 1.4444 1.11133 1.85156V5.55566C1.11139 5.96291 1.44433 6.29572 1.85156 6.2959H12.2227C12.63 6.29581 12.9628 5.96297 12.9629 5.55566V1.85156C12.9627 1.44434 12.6299 1.11142 12.2227 1.11133H1.85156ZM12.2227 5.55566H1.85254V1.85156H12.2227V5.55566Z" fill="white"/>
+        </svg>
+        <h2>ข้อมูลสำหรับคำนวณเบี้ยประกันภัย</h2>
+      </div>
+
+      <div class="qt-card-body calc-card-body">
+        <div class="qt-field">
+          <label for="calc-plan" class="qt-label">แบบประกัน<span class="req">*</span></label>
+          <select id="calc-plan" class="qt-control">
+            <option value="">กรุณากรอก</option>
+            <option value="MLTA">MLTA – โครงการประกันชีวิตสินเชื่อแบบทุนคงที่ (คุ้มครองสินเชื่อระยะยาว)</option>
+          </select>
+        </div>
+
+        <div class="qt-field" id="calc-gender-field">
+          <span class="qt-label">เพศ<span class="req">*</span></span>
+          <div class="qt-radio-row">
+            <label class="radio-label"><input type="radio" name="calcGender" value="ชาย" /><span>ชาย</span></label>
+            <label class="radio-label"><input type="radio" name="calcGender" value="หญิง" /><span>หญิง</span></label>
+          </div>
+        </div>
+
+        <div class="qt-field" id="calc-dob-field">
+          <span class="qt-label">วัน / เดือน / ปี พ.ศ เกิด (ตัวเลข)<span class="req">*</span></span>
+          <div class="qt-date-row calc-dob-row">
+            <select id="calc-day" class="qt-control" aria-label="วัน" disabled>
+              <option value="">วว</option>
+            </select>
+            <select id="calc-month" class="qt-control" aria-label="เดือน" disabled>
+              <option value="">ดด</option>
+            </select>
+            <select id="calc-year" class="qt-control" aria-label="ปี พ.ศ." disabled>
+              <option value="">ปปปป</option>
+            </select>
+          </div>
+          <p class="qt-helper">กรุณาป้อนข้อมูลตามรูปแบบ วว/ดด/ปปปป (ปี พ.ศ.) ตัวอย่าง 08/02/2567</p>
+        </div>
+
+        <div class="app-grid-2">
+          <div class="qt-field">
+            <label for="calc-sum" class="qt-label">ทุนประกัน (บาท)<span class="req">*</span></label>
+            <input type="text" id="calc-sum" class="qt-control" placeholder="กรุณากรอก" inputmode="decimal" />
+            <p id="calc-sum-helper" class="qt-helper" hidden>ทุนประกันเริ่มต้น 50,000.00 บาท</p>
+          </div>
+
+          <div class="qt-field">
+            <label for="calc-term" class="qt-label">ระยะเวลาคุ้มครอง (ปี)<span class="req">*</span></label>
+            <select id="calc-term" class="qt-control" disabled>
+              <option value="">กรุณากรอก</option>
+            </select>
+            <p id="calc-term-helper" class="qt-helper">กรุณาเลือกปี พ.ศ. เกิด</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="qt-bottom-bar calc-bottom-bar">
+        <a href="./index.html" class="qt-back-link">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M7.93279 0.369583L0.359047 8.14304C-0.119682 8.63533 -0.119682 9.431 0.359047 9.92332L7.87633 17.6318C8.35505 18.1227 9.13233 18.1227 9.61109 17.6318C10.0912 17.1395 10.0912 16.3439 9.61109 15.8515L4.23993 10.3438L16.7736 10.3451C17.4514 10.3451 18 9.78112 18 9.08613C18 8.39252 17.4513 7.82851 16.7736 7.82851H4.12977L9.67306 2.14986C10.1518 1.65757 10.1518 0.863281 9.67306 0.370962C9.4431 0.133776 9.12978 1.05564e-05 8.80301 1.05564e-05C8.47623 -0.00136833 8.16272 0.13239 7.93279 0.369583Z" fill="#AD841F"/>
+          </svg>
+          <span>ย้อนกลับ</span>
+        </a>
+        <div class="qt-bottom-actions">
+          <button type="submit" class="btn btn-primary qt-btn-submit" id="btn-calc-submit">คำนวณเบี้ย</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <!-- Result Modal -->
+  <dialog id="calc-result-dialog" class="tracking-dialog calc-result-dialog" aria-labelledby="calc-res-title">
+    <div class="calc-res-head">
+      <h2 id="calc-res-title" class="calc-res-title">เบี้ยประกัน (บาท)</h2>
+      <div id="calc-res-premium" class="calc-res-premium">4,124.00</div>
+    </div>
+
+    <div class="calc-res-table">
+      <div class="calc-res-row">
+        <span>เพศ</span>
+        <strong id="res-gender">ชาย</strong>
+      </div>
+      <div class="calc-res-row">
+        <span>อายุ (ปี)</span>
+        <strong id="res-age">36</strong>
+      </div>
+      <div class="calc-res-row">
+        <span>ชื่อแบบประกัน</span>
+        <strong id="res-plan">MLTA – โครงการประกันชีวิตสินเชื่อแบบทุนคงที่ (คุ้มครองสินเชื่อระยะยาว)</strong>
+      </div>
+      <div class="calc-res-row">
+        <span>ทุนประกัน (บาท)</span>
+        <strong id="res-sum">100,000.00</strong>
+      </div>
+      <div class="calc-res-row">
+        <span>ระยะเวลาคุ้มครอง (ปี)</span>
+        <strong id="res-term">10 ปี</strong>
+      </div>
+    </div>
+
+    <div class="calc-res-actions">
+      <a href="./index.html" class="btn calc-btn-gold">กลับสู่หน้าหลัก</a>
+      <button type="button" class="btn btn-primary qt-btn-submit" id="btn-recalc">คำนวณใหม่</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./calculator.js"></script>
+</body>
+</html>
