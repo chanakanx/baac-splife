@@ -2392,3 +2392,674 @@ select.qt-control.is-invalid {
     font-size: 18px;
   }
 }
+
+/* ============================================================================
+   Thai Buddhist Era (พ.ศ.) Calendar Picker (application.html — วันหมดอายุบัตร)
+   ============================================================================ */
+.app-date-input {
+  cursor: pointer;
+}
+
+.app-date-input:disabled {
+  cursor: not-allowed;
+}
+
+.app-calendar-btn {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.app-calendar-btn:hover:not(:disabled) {
+  background: rgba(1, 102, 70, 0.08);
+}
+
+.app-calendar-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.thai-cal-popover {
+  position: fixed;
+  z-index: 80;
+  width: min(316px, calc(100vw - 24px));
+  background: var(--white);
+  border: 1px solid #d8e4de;
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0, 31, 20, 0.18);
+  padding: 14px;
+  color: var(--text-main);
+  user-select: none;
+}
+
+.thai-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.thai-cal-selects {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  justify-content: center;
+}
+
+.thai-cal-select {
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+  background: #fff8e8;
+  color: var(--green-dark);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.thai-cal-nav {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e2ebe6;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--green-dark);
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.thai-cal-nav:hover {
+  background: #edf7f3;
+}
+
+.thai-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.thai-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.thai-cal-day {
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.thai-cal-day:hover:not(.is-outside):not(.is-selected) {
+  background: #e2fce0;
+  color: var(--green-dark);
+}
+
+.thai-cal-day.is-outside {
+  color: #cccccc;
+  cursor: default;
+}
+
+.thai-cal-day.is-today {
+  border: 1.5px solid var(--green-dark);
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+.thai-cal-day.is-selected {
+  background: var(--green-dark);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.thai-cal-footer {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eeeeee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.thai-cal-action {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.thai-cal-action:hover {
+  background: #f3f4f6;
+  color: var(--text-main);
+}
+
+.thai-cal-action.is-primary {
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+.thai-cal-action.is-primary:hover {
+  background: #e2fce0;
+}
+
+/* ============================================================================
+   Summary Document A4 Preview & Print Modal (ใบสรุปการทำประกันชีวิต)
+   ============================================================================ */
+.sd-dialog {
+  width: min(880px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #eef3f1;
+  box-shadow: 0 24px 60px rgba(0, 31, 20, 0.28);
+  overflow: hidden;
+}
+
+.sd-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.sd-dialog::backdrop {
+  background: rgba(52, 60, 58, 0.62);
+}
+
+.sd-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--white);
+  border-bottom: 1px solid #dfe8e4;
+  flex-shrink: 0;
+}
+
+.sd-toolbar-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+.sd-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sd-print-btn {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.sd-stage {
+  overflow: auto;
+  padding: 20px;
+  flex: 1;
+}
+
+.sd-a4-sheet {
+  width: 794px;
+  min-height: 1080px;
+  margin: 0 auto;
+  padding: 36px 40px 38px;
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  font-family: "Noto Sans Thai", "Google Sans", sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.sd-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.sd-important-note {
+  font-size: 17px;
+  font-weight: 700;
+  color: #111111;
+  padding-top: 2px;
+}
+
+.sd-bank-barcode-box {
+  width: 440px;
+  max-width: 100%;
+  text-align: center;
+}
+
+.sd-bank-label {
+  font-size: 15px;
+  font-weight: 400;
+  color: #222222;
+  margin-bottom: 8px;
+}
+
+.sd-barcode-svg {
+  display: block;
+  width: 100%;
+  height: 46px;
+}
+
+.sd-barcode-caption {
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: #222222;
+  letter-spacing: 0.3px;
+}
+
+.sd-title-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.sd-doc-heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.3;
+}
+
+.sd-doc-sub {
+  font-size: 13px;
+  color: #333333;
+  margin-top: 2px;
+}
+
+.sd-insurer-right {
+  text-align: right;
+}
+
+.sd-section-title {
+  margin: 16px 0 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #222222;
+}
+
+.sd-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: 13.5px;
+  margin: 0 -3px;
+}
+
+.sd-table th,
+.sd-table td {
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: middle;
+  line-height: 1.4;
+}
+
+.sd-table th {
+  background: #cccccc;
+  color: #111111;
+  font-weight: 700;
+}
+
+.sd-table td {
+  background: #eeeeee;
+  color: #111111;
+  font-weight: 400;
+}
+
+.sd-th-w1 { width: 24%; }
+.sd-td-w2 { width: 26%; }
+.sd-th-w3 { width: 24%; }
+.sd-td-w4 { width: 26%; }
+
+.sd-footer-barcodes {
+  margin-top: auto;
+  padding-top: 56px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.sd-footer-bc-col {
+  width: 245px;
+  text-align: center;
+}
+
+.sd-footer-bc-col .sd-barcode-svg {
+  height: 36px;
+}
+
+.sd-footer-bc-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111111;
+  text-align: left;
+  margin-bottom: 6px;
+}
+
+.sd-footer-bc-right .sd-footer-bc-label {
+  text-align: right;
+}
+
+@media (max-width: 840px) {
+  .sd-stage {
+    padding: 12px;
+  }
+
+  .sd-a4-sheet {
+    width: 100%;
+    min-height: auto;
+    padding: 20px 18px;
+  }
+
+  .sd-top-row,
+  .sd-footer-barcodes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sd-bank-barcode-box,
+  .sd-footer-bc-col {
+    width: 100%;
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  body.is-printing-summary > *:not(#summary-doc-dialog) {
+    display: none !important;
+  }
+
+  body.is-printing-summary::before {
+    display: none !important;
+  }
+
+  body.is-printing-summary #summary-doc-dialog {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  body.is-printing-summary #summary-doc-dialog::backdrop,
+  body.is-printing-summary .sd-toolbar {
+    display: none !important;
+  }
+
+  body.is-printing-summary .sd-stage {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body.is-printing-summary .sd-a4-sheet {
+    width: 100% !important;
+    min-height: 268mm !important;
+    padding: 4mm 2mm !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ============================================================================
+   View Detail Modal (index.html — Read-only)
+   ============================================================================ */
+.vd-dialog {
+  width: min(740px, calc(100vw - 28px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid #d8e4de;
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 20px 50px rgba(0, 31, 20, 0.22);
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+.vd-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.vd-dialog::backdrop {
+  background: rgba(100, 110, 106, 0.62);
+}
+
+.vd-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #e2ebe6;
+  background: var(--white);
+  flex-shrink: 0;
+}
+
+.vd-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vd-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--green-dark);
+  line-height: 1.25;
+}
+
+.vd-readonly-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #edf7f3;
+  border: 1px solid #c6e2d6;
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.vd-subtitle {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: #5e6b64;
+}
+
+.vd-body {
+  padding: 18px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.vd-status-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  background: #fff8e8;
+  border: 1px solid #f1e5c9;
+  border-radius: 10px;
+  padding: 14px 16px;
+  flex-shrink: 0;
+}
+
+.vd-meta-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.vd-status-val {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.vd-meta-val {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.vd-section {
+  border: 1px solid #e7efec;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.vd-section-title {
+  margin: 0;
+  padding: 10px 16px;
+  background: #f2f8f5;
+  border-bottom: 1px solid #e7efec;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+.vd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  padding: 14px 16px;
+  background: var(--white);
+}
+
+.vd-span-2 {
+  grid-column: 1 / -1;
+}
+
+.vd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.vd-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.vd-value {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.vd-value-gold {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.vd-footer {
+  padding: 14px 24px 18px;
+  border-top: 1px solid #e2ebe6;
+  display: flex;
+  justify-content: flex-end;
+  background: var(--white);
+  flex-shrink: 0;
+}
+
+.vd-close-action {
+  min-width: 130px;
+  border-radius: 6px;
+}
+
+@media (max-width: 640px) {
+  .vd-header,
+  .vd-body,
+  .vd-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .vd-status-strip,
+  .vd-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Disabled Action Icon Button (Edit เฉพาะสถานะที่อนุญาต) */
+.icon-btn.is-disabled,
+.icon-btn:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.icon-btn.is-disabled:hover,
+.icon-btn:disabled:hover {
+  transform: none;
+}
+
+.icon-btn.is-disabled:hover svg path,
+.icon-btn:disabled:hover svg path {
+  fill: #333333;
+}

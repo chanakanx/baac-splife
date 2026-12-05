@@ -177,16 +177,252 @@ window.addEventListener(
 
 renderFloatingStepper();
 
-// 2. Lifetime ID card checkbox
+// 2. Lifetime ID card checkbox + Thai Buddhist Era (พ.ศ.) Calendar Picker
 const lifetimeCb = document.getElementById("id-lifetime");
 const expiryInput = document.getElementById("id-expiry");
+const expiryCalBtn = document.getElementById("id-expiry-cal-btn");
+const expiryCalPopover = document.getElementById("id-expiry-calendar");
+
+const THAI_MONTHS = [
+  "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+  "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม",
+];
+const THAI_WEEKDAYS = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
+
+let lastExpiryValue = expiryInput?.value && expiryInput.value !== "ตลอดชีพ" ? expiryInput.value : "12/08/2570";
+let calViewYearCE = 2027;
+let calViewMonth = 7; // 0-indexed (7 = สิงหาคม)
+
+function parseThaiBEDate(str) {
+  const m = String(str || "").trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return null;
+  const day = Number(m[1]);
+  const month = Number(m[2]) - 1;
+  const beYear = Number(m[3]);
+  const ceYear = beYear - 543;
+  if (month < 0 || month > 11 || day < 1 || day > 31 || ceYear < 1900 || ceYear > 2200) return null;
+  const dt = new Date(ceYear, month, day);
+  if (dt.getFullYear() !== ceYear || dt.getMonth() !== month || dt.getDate() !== day) return null;
+  return { day, month, ceYear, beYear };
+}
+
+function formatThaiBEDate(day, monthZeroBased, ceYear) {
+  return `${String(day).padStart(2, "0")}/${String(monthZeroBased + 1).padStart(2, "0")}/${ceYear + 543}`;
+}
+
+function positionExpiryCalendar() {
+  if (!expiryCalPopover || !expiryInput || expiryCalPopover.hidden) return;
+  const rect = expiryInput.getBoundingClientRect();
+  const popW = Math.min(316, window.innerWidth - 24);
+  const popH = expiryCalPopover.offsetHeight || 340;
+  let left = rect.left;
+  if (left + popW > window.innerWidth - 12) {
+    left = Math.max(12, window.innerWidth - popW - 12);
+  }
+  const spaceBelow = window.innerHeight - rect.bottom;
+  let top = rect.bottom + 6;
+  if (spaceBelow < popH + 12 && rect.top > popH + 12) {
+    top = rect.top - popH - 6;
+  }
+  expiryCalPopover.style.left = `${Math.round(left)}px`;
+  expiryCalPopover.style.top = `${Math.round(top)}px`;
+}
+
+function closeExpiryCalendar() {
+  if (!expiryCalPopover) return;
+  expiryCalPopover.hidden = true;
+  expiryCalBtn?.setAttribute("aria-expanded", "false");
+}
+
+function renderExpiryCalendar() {
+  if (!expiryCalPopover) return;
+  const selected = parseThaiBEDate(expiryInput?.value);
+  const today = new Date();
+  const todayY = today.getFullYear();
+  const todayM = today.getMonth();
+  const todayD = today.getDate();
+
+  const currentBE = todayY + 543;
+  const minBE = Math.min(currentBE - 10, calViewYearCE + 543);
+  const maxBE = Math.max(currentBE + 30, calViewYearCE + 543);
+
+  const monthOptions = THAI_MONTHS.map(
+    (name, idx) => `<option value="${idx}" ${idx === calViewMonth ? "selected" : ""}>${name}</option>`
+  ).join("");
+
+  let yearOptions = "";
+  for (let be = minBE; be <= maxBE; be += 1) {
+    yearOptions += `<option value="${be - 543}" ${be - 543 === calViewYearCE ? "selected" : ""}>${be}</option>`;
+  }
+
+  const firstWeekday = new Date(calViewYearCE, calViewMonth, 1).getDay();
+  const daysInMonth = new Date(calViewYearCE, calViewMonth + 1, 0).getDate();
+  const prevMonthDays = new Date(calViewYearCE, calViewMonth, 0).getDate();
+
+  let cellsHtml = "";
+  for (let i = firstWeekday - 1; i >= 0; i -= 1) {
+    cellsHtml += `<span class="thai-cal-day is-outside">${prevMonthDays - i}</span>`;
+  }
+  for (let d = 1; d <= daysInMonth; d += 1) {
+    const isSelected =
+      selected &&
+      selected.ceYear === calViewYearCE &&
+      selected.month === calViewMonth &&
+      selected.day === d;
+    const isToday = calViewYearCE === todayY && calViewMonth === todayM && d === todayD;
+    const cls = ["thai-cal-day", isSelected ? "is-selected" : "", isToday ? "is-today" : ""]
+      .filter(Boolean)
+      .join(" ");
+    cellsHtml += `<button type="button" class="${cls}" data-cal-day="${d}">${d}</button>`;
+  }
+  const totalCells = firstWeekday + daysInMonth;
+  const trailing = (7 - (totalCells % 7)) % 7;
+  for (let t = 1; t <= trailing; t += 1) {
+    cellsHtml += `<span class="thai-cal-day is-outside">${t}</span>`;
+  }
+
+  expiryCalPopover.innerHTML = `
+    <div class="thai-cal-header">
+      <button type="button" class="thai-cal-nav" data-cal-nav="-1" aria-label="เดือนก่อนหน้า">‹</button>
+      <div class="thai-cal-selects">
+        <select class="thai-cal-select" id="thai-cal-month" aria-label="เลือกเดือน">${monthOptions}</select>
+        <select class="thai-cal-select" id="thai-cal-year" aria-label="เลือกปี พ.ศ.">${yearOptions}</select>
+      </div>
+      <button type="button" class="thai-cal-nav" data-cal-nav="1" aria-label="เดือนถัดไป">›</button>
+    </div>
+    <div class="thai-cal-weekdays">
+      ${THAI_WEEKDAYS.map((w) => `<span>${w}</span>`).join("")}
+    </div>
+    <div class="thai-cal-grid">${cellsHtml}</div>
+    <div class="thai-cal-footer">
+      <button type="button" class="thai-cal-action" data-cal-action="clear">ล้างค่า</button>
+      <button type="button" class="thai-cal-action is-primary" data-cal-action="today">วันนี้</button>
+    </div>
+  `;
+
+  positionExpiryCalendar();
+}
+
+function openExpiryCalendar() {
+  if (!expiryCalPopover || !expiryInput || expiryInput.disabled) return;
+  const parsed = parseThaiBEDate(expiryInput.value);
+  if (parsed) {
+    calViewYearCE = parsed.ceYear;
+    calViewMonth = parsed.month;
+  } else {
+    const now = new Date();
+    calViewYearCE = now.getFullYear();
+    calViewMonth = now.getMonth();
+  }
+  expiryCalPopover.hidden = false;
+  expiryCalBtn?.setAttribute("aria-expanded", "true");
+  renderExpiryCalendar();
+}
+
+if (expiryInput && expiryCalBtn && expiryCalPopover) {
+  expiryCalBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (expiryCalPopover.hidden) openExpiryCalendar();
+    else closeExpiryCalendar();
+  });
+
+  expiryInput.addEventListener("click", () => {
+    if (expiryCalPopover.hidden) openExpiryCalendar();
+  });
+
+  expiryCalPopover.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const navBtn = e.target.closest("[data-cal-nav]");
+    if (navBtn) {
+      calViewMonth += Number(navBtn.dataset.calNav);
+      if (calViewMonth < 0) {
+        calViewMonth = 11;
+        calViewYearCE -= 1;
+      } else if (calViewMonth > 11) {
+        calViewMonth = 0;
+        calViewYearCE += 1;
+      }
+      renderExpiryCalendar();
+      return;
+    }
+
+    const dayBtn = e.target.closest("[data-cal-day]");
+    if (dayBtn) {
+      const formatted = formatThaiBEDate(Number(dayBtn.dataset.calDay), calViewMonth, calViewYearCE);
+      expiryInput.value = formatted;
+      lastExpiryValue = formatted;
+      expiryInput.dispatchEvent(new Event("input", { bubbles: true }));
+      expiryInput.dispatchEvent(new Event("change", { bubbles: true }));
+      closeExpiryCalendar();
+      return;
+    }
+
+    const actionBtn = e.target.closest("[data-cal-action]");
+    if (actionBtn) {
+      if (actionBtn.dataset.calAction === "today") {
+        const now = new Date();
+        const formatted = formatThaiBEDate(now.getDate(), now.getMonth(), now.getFullYear());
+        expiryInput.value = formatted;
+        lastExpiryValue = formatted;
+      } else if (actionBtn.dataset.calAction === "clear") {
+        expiryInput.value = "";
+      }
+      expiryInput.dispatchEvent(new Event("input", { bubbles: true }));
+      expiryInput.dispatchEvent(new Event("change", { bubbles: true }));
+      closeExpiryCalendar();
+    }
+  });
+
+  expiryCalPopover.addEventListener("change", (e) => {
+    if (e.target.id === "thai-cal-month") {
+      calViewMonth = Number(e.target.value);
+      renderExpiryCalendar();
+    } else if (e.target.id === "thai-cal-year") {
+      calViewYearCE = Number(e.target.value);
+      renderExpiryCalendar();
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (
+      !expiryCalPopover.hidden &&
+      !expiryCalPopover.contains(e.target) &&
+      e.target !== expiryInput &&
+      !expiryCalBtn.contains(e.target)
+    ) {
+      closeExpiryCalendar();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !expiryCalPopover.hidden) {
+      closeExpiryCalendar();
+    }
+  });
+
+  window.addEventListener("resize", positionExpiryCalendar);
+  window.addEventListener("scroll", positionExpiryCalendar, { passive: true });
+}
+
 if (lifetimeCb && expiryInput) {
   lifetimeCb.addEventListener("change", () => {
-    expiryInput.disabled = lifetimeCb.checked;
-    if (lifetimeCb.checked) {
+    const isLifetime = lifetimeCb.checked;
+    expiryInput.disabled = isLifetime;
+    if (expiryCalBtn) expiryCalBtn.disabled = isLifetime;
+    if (isLifetime) {
+      closeExpiryCalendar();
+      if (expiryInput.value && expiryInput.value !== "ตลอดชีพ") {
+        lastExpiryValue = expiryInput.value;
+      }
       expiryInput.value = "ตลอดชีพ";
+      if (expiryInput.classList.contains("is-invalid")) {
+        restoreInvalidControl(expiryInput);
+        const err = expiryInput.closest(".qt-field")?.querySelector(".field-error");
+        if (err) err.remove();
+        syncStepperWarnings();
+      }
     } else if (expiryInput.value === "ตลอดชีพ") {
-      expiryInput.value = "12/08/2570";
+      expiryInput.value = lastExpiryValue || "12/08/2570";
     }
   });
 }
@@ -574,3 +810,75 @@ document.querySelectorAll("[data-nav-toast]").forEach((el) => {
     showToast(`เมนู "${el.dataset.navToast}" (อยู่ระหว่างพัฒนา)`);
   });
 });
+
+// ============================================================================
+// Edit Mode Hydration (เมื่อกดปุ่ม Edit จากหน้าแรกสำหรับ "สร้างใบคำขอ" / "บันทึกใบคำขอ")
+// ============================================================================
+(function hydrateApplicationEditMode() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("mode") !== "edit") return;
+  let record = null;
+  try {
+    const raw = sessionStorage.getItem("spLifeEditRecord");
+    if (raw) record = JSON.parse(raw);
+  } catch (_) {
+    return;
+  }
+  if (!record || (params.get("ref") && record.refNo !== params.get("ref"))) return;
+
+  // 1. Update header subtitle
+  const titleEl = document.querySelector(".qt-title");
+  const subtitleEl = document.querySelector(".qt-subtitle");
+  if (titleEl) titleEl.textContent = "แก้ไขใบคำขอเอาประกันชีวิต";
+  if (subtitleEl) subtitleEl.textContent = `หมายเลขรายการ (Ref. No.) : ${record.refNo} · สถานะ : ${record.status}`;
+
+  // 2. Update top sticky summary strip
+  const sumVals = document.querySelectorAll(".app-summary-strip .app-sum-val");
+  const fullName = `${record.prefix || ""}${record.firstName || ""} ${record.lastName || ""}`.trim();
+  if (sumVals[0] && fullName) sumVals[0].textContent = fullName;
+  if (sumVals[1] && record.plan) sumVals[1].textContent = record.plan;
+  if (sumVals[2] && record.coverage) sumVals[2].textContent = record.coverage;
+  if (sumVals[3] && record.term) sumVals[3].textContent = record.term;
+  if (sumVals[4] && record.premium) sumVals[4].textContent = record.premium;
+
+  // 3. Update Section 1 (ข้อมูลผู้เอาประกัน) read-only fields by label text
+  const secInsured = document.getElementById("sec-insured");
+  if (secInsured) {
+    const ageNum = String(record.age || "").replace(/[^\d]/g, "");
+    const fieldMap = {
+      "คำนำหน้า": record.prefix,
+      "ชื่อผู้เอาประกัน": record.firstName,
+      "นามสกุลผู้เอาประกัน": record.lastName,
+      "หมายเลขบัตรประชาชน": record.idCard,
+      "เลขที่บัตรประชาชน": record.idCard,
+      "เพศ": record.gender,
+      "วัน / เดือน / ปี พ.ศ เกิด": record.dob,
+      "อายุ (ปี)": ageNum || record.age,
+    };
+    secInsured.querySelectorAll(".qt-info-label").forEach((lbl) => {
+      const key = lbl.textContent.trim();
+      const valEl = lbl.nextElementSibling;
+      if (fieldMap[key] && valEl?.classList.contains("qt-info-value")) {
+        valEl.textContent = fieldMap[key];
+      }
+    });
+  }
+
+  // 4. Update Phone in Section 3 (ที่อยู่ตามทะเบียนบ้าน)
+  const secAddr = document.getElementById("sec-address");
+  if (secAddr && record.phone) {
+    secAddr.querySelectorAll(".qt-info-label").forEach((lbl) => {
+      if (lbl.textContent.trim() === "โทรศัพท์มือถือ" && lbl.nextElementSibling) {
+        lbl.nextElementSibling.textContent = record.phone;
+      }
+    });
+  }
+
+  // 5. Update Loan contract number
+  const loanContractEl = document.getElementById("loan-contract");
+  if (loanContractEl && record.loanAcc) {
+    loanContractEl.value = record.loanAcc;
+  }
+
+  showToast(`โหลดข้อมูลรายการ ${record.refNo} สำหรับแก้ไขแล้ว`);
+})();

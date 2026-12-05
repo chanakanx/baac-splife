@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261205e" />
 </head>
 <body>
   <!-- Top Navigation Header -->
@@ -174,8 +174,33 @@
     </div>
   </dialog>
 
+  <!-- Modal: ดูรายละเอียดรายการ (Read-only) -->
+  <dialog id="view-detail-dialog" class="vd-dialog" aria-labelledby="vd-dialog-title">
+    <div class="vd-header">
+      <div>
+        <div class="vd-title-row">
+          <h2 id="vd-dialog-title" class="vd-title">รายละเอียดรายการ</h2>
+        </div>
+        <p id="vd-subtitle" class="vd-subtitle">Ref. No. -</p>
+      </div>
+      <button type="button" class="dialog-close" id="vd-close-btn" aria-label="ปิดหน้าต่าง">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="vd-body" class="vd-body">
+      <!-- Rendered by app.js -->
+    </div>
+
+    <div class="vd-footer">
+      <button type="button" class="btn btn-primary vd-close-action" id="vd-close-footer-btn">ปิดหน้าต่าง</button>
+    </div>
+  </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=20261205e"></script>
 </body>
 </html>

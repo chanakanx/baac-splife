@@ -646,8 +646,308 @@ mcBtn?.addEventListener("click", () => {
   renderMcStep(1, true);
   mcDialog.showModal();
 });
+// ============================================================================
+// Summary Document Preview Popup (ใบสรุปการทำประกันชีวิต A4 + 3 Barcodes + Print)
+// ============================================================================
+const sdDialog = document.getElementById("summary-doc-dialog");
+const sdSheetEl = document.getElementById("summary-doc-sheet");
+const sdPrintBtn = document.getElementById("btn-print-summary-doc");
+const sdCloseBtn = document.getElementById("sd-close-btn");
+
+const INSURER_META = {
+  อาคเนย์ประกันชีวิต: {
+    code: "1",
+    shortName: "อาคเนย์ประกันชีวิต",
+    fullName: "บริษัท อาคเนย์ประกันชีวิต จำกัด (มหาชน)",
+    taxId: "0107555000180",
+    barcodePrefix: "N10101",
+  },
+  ไทยสมุทรประกันชีวิต: {
+    code: "2",
+    shortName: "ไทยสมุทรประกันชีวิต",
+    fullName: "บริษัท ไทยสมุทรประกันชีวิต จำกัด (มหาชน)",
+    taxId: "0107555000210",
+    barcodePrefix: "N10103",
+  },
+  ไทยประกันชีวิต: {
+    code: "3",
+    shortName: "ไทยประกันชีวิต",
+    fullName: "บริษัท ไทยประกันชีวิต จำกัด (มหาชน)",
+    taxId: "0107555000228",
+    barcodePrefix: "N10102",
+  },
+  เมืองไทยประกันชีวิต: {
+    code: "4",
+    shortName: "เมืองไทยประกันชีวิต",
+    fullName: "บริษัท เมืองไทยประกันชีวิต จำกัด (มหาชน)",
+    taxId: "0107555000236",
+    barcodePrefix: "N10104",
+  },
+};
+
+const sdState = {
+  refNo: "100569003710",
+  copyCount: 0,
+};
+
+// Compact Code 128B SVG Generator (zero external dependencies)
+const CODE128_PATTERNS = [
+  "212222","222122","222221","121223","121322","131222","122213","122312","132212","221213",
+  "221312","231212","112232","122132","122231","113222","123122","123221","223211","221132",
+  "221231","213212","223112","312131","311222","321122","321221","312212","322112","322211",
+  "212123","212321","232121","111323","131123","131321","112313","132113","132311","211313",
+  "231113","231311","112133","112331","132131","113123","113321","133121","313121","211331",
+  "231131","213113","213311","213131","311123","311321","331121","312113","312311","332111",
+  "314111","221411","431111","111224","111422","121124","121421","141122","141221","112214",
+  "112412","122114","122411","142112","142211","241211","221114","413111","241112","134111",
+  "111242","121142","121241","114212","124112","124211","411212","421112","421211","212141",
+  "214121","412121","111143","111341","131141","114113","114311","411113","411311","113141",
+  "114131","311141","411131","211412","211214","211232","2331112",
+];
+
+function createCode128Svg(text, height = 44) {
+  const safe = String(text || "").replace(/[^\x20-\x7E]/g, "");
+  const codes = [104]; // Start Code B
+  for (let i = 0; i < safe.length; i += 1) {
+    codes.push(safe.charCodeAt(i) - 32);
+  }
+  let checksum = codes[0];
+  for (let i = 1; i < codes.length; i += 1) {
+    checksum += codes[i] * i;
+  }
+  codes.push(checksum % 103);
+  codes.push(106); // Stop
+
+  let x = 10; // Quiet zone
+  const rects = [];
+  codes.forEach((code) => {
+    const pat = CODE128_PATTERNS[code] || CODE128_PATTERNS[0];
+    for (let i = 0; i < pat.length; i += 1) {
+      const w = Number(pat[i]);
+      if (i % 2 === 0) {
+        rects.push(`<rect x="${x}" y="0" width="${w}" height="${height}" fill="#111111"/>`);
+      }
+      x += w;
+    }
+  });
+  const totalW = x + 10;
+  return `<svg class="sd-barcode-svg" viewBox="0 0 ${totalW} ${height}" preserveAspectRatio="none" aria-hidden="true">${rects.join("")}</svg>`;
+}
+
+function calcAgeFromDobBE(dobStr) {
+  const m = String(dobStr || "").trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return "-";
+  const day = Number(m[1]);
+  const month = Number(m[2]);
+  const ceYear = Number(m[3]) - 543;
+  const now = new Date();
+  let age = now.getFullYear() - ceYear;
+  const mDiff = now.getMonth() + 1 - month;
+  if (mDiff < 0 || (mDiff === 0 && now.getDate() < day)) age -= 1;
+  return `${age} ปี`;
+}
+
+function inferGenderFromPrefix(prefix) {
+  const p = String(prefix || "").trim();
+  if (/หญิง|นาง|น\.ส\.|เด็กหญิง|ด\.ญ\./.test(p)) return "หญิง";
+  return "ชาย";
+}
+
+function formatNowThaiBE() {
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, "0");
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const yyyy = now.getFullYear() + 543;
+  const hh = String(now.getHours()).padStart(2, "0");
+  const min = String(now.getMinutes()).padStart(2, "0");
+  return `${dd}/${mm}/${yyyy} - ${hh}:${min}`;
+}
+
+function renderSummaryDocument() {
+  if (!sdSheetEl) return;
+  sdState.copyCount += 1;
+
+  const selectedInsurerVal =
+    document.querySelector('input[name="insurer"]:checked')?.value || "ไทยสมุทรประกันชีวิต";
+  const ins = INSURER_META[selectedInsurerVal] || INSURER_META["ไทยสมุทรประกันชีวิต"];
+
+  const branchRaw = document.querySelector(".branch-text")?.textContent || "";
+  const branchClean = branchRaw.replace(/^ชื่อสาขาธนาคาร\s*:\s*/, "").trim();
+  const branchName = branchClean.includes("ศูนย์ราชการ")
+    ? "ศูนย์ราชการเฉลิมพระเกียรติฯ (อาคาร B)"
+    : branchClean || "ศูนย์ราชการเฉลิมพระเกียรติฯ (อาคาร B)";
+
+  const brokerName = getBrokerDisplayName();
+  const brokerLic = document.getElementById("broker-lic")?.textContent?.trim() || "-";
+  const txDateTime = formatNowThaiBE();
+
+  const planRaw = planSelect?.options[planSelect.selectedIndex]?.text || "";
+  const planName = planRaw.replace(/^(MLTA|MRTA)\s*[–-]\s*/i, "").trim() || planRaw;
+  const coverageText = sumCoverage?.textContent?.trim() || "100,000.00";
+  const termText = sumTerm?.textContent?.trim() || "5 ปี";
+  const premiumText = sumPremium?.textContent?.trim() || "3,600.00";
+  const premiumSatang = Math.round((Number(premiumText.replace(/,/g, "")) || 0) * 100);
+
+  const prefix = document.getElementById("cif-prefix")?.textContent?.trim() || "";
+  const first = document.getElementById("cif-first")?.textContent?.trim() || "";
+  const last = document.getElementById("cif-last")?.textContent?.trim() || "";
+  const customerFullName = `${prefix}${first ? " " + first : ""}${last ? "  " + last : ""}`.trim() || "-";
+  const gender = inferGenderFromPrefix(prefix);
+  const dob = document.getElementById("cif-dob")?.textContent?.trim() || "-";
+  const ageText = calcAgeFromDobBE(dob);
+  const phone = document.getElementById("phone-input")?.value?.trim() || "-";
+  const loanAcc = document.getElementById("loan-acc-input")?.value?.trim() || "-";
+  const idDigits = (document.getElementById("cif-id")?.textContent || "").replace(/\D/g, "") || "1234567890121";
+
+  const payMethod = document.querySelector('input[name="payMethod"]:checked')?.value || "PAYMENT";
+  let payDesc = "ชำระผ่านระบบ Frontend Payment ภายใน 60 วัน นับจากวันที่ทำรายการ";
+  if (payMethod === "SPIN") {
+    const acc = spinAccountEl?.value || "-";
+    const d = spinDayEl?.value || "วว";
+    const m = spinMonthEl?.value || "ดด";
+    const y = spinYearEl?.value || "ปปปป";
+    payDesc = `ชำระโดยหักจากบัญชีเงินฝาก (SPIN) เลขที่บัญชี ${acc} (วันที่รอตัดบัญชี ${d}/${m}/${y})`;
+  }
+
+  const refNo = sdState.refNo;
+  const refSuffix = `80${refNo.slice(4)}`;
+  const verifyCode = `${refNo}1501016`;
+  const billPaymentText = `| ${ins.taxId} 00 ${refSuffix} ${idDigits} ${premiumSatang}`;
+  const insurerBarcodeText = `${ins.barcodePrefix}|${refSuffix}`;
+
+  sdSheetEl.innerHTML = `
+    <div class="sd-top-row">
+      <div class="sd-important-note">เป็นเอกสารสำคัญส่งบริษัทประกัน</div>
+      <div class="sd-bank-barcode-box">
+        <div class="sd-bank-label">สำหรับธนาคาร เพื่อชำระเงิน</div>
+        ${createCode128Svg(billPaymentText.replace(/\s+/g, " "), 46)}
+        <div class="sd-barcode-caption">${billPaymentText}</div>
+      </div>
+    </div>
+
+    <div class="sd-title-bar">
+      <div>
+        <div class="sd-doc-heading">ใบสรุปการทำประกันชีวิต</div>
+        <div class="sd-doc-sub">หมายเลข: ${refNo}</div>
+      </div>
+      <div class="sd-insurer-right">
+        <div class="sd-doc-heading">${ins.code} ${ins.shortName}</div>
+        <div class="sd-doc-sub">(สำเนาครั้งที่ ${sdState.copyCount})</div>
+      </div>
+    </div>
+
+    <table class="sd-table">
+      <tbody>
+        <tr>
+          <th class="sd-th-w1">ชื่อสาขาธนาคาร</th>
+          <td colspan="3">${branchName}</td>
+        </tr>
+        <tr>
+          <th class="sd-th-w1">นายหน้าประกันชีวิต</th>
+          <td class="sd-td-w2">${brokerName}</td>
+          <th class="sd-th-w3">เลขที่ใบอนุญาต</th>
+          <td class="sd-td-w4">${brokerLic}</td>
+        </tr>
+        <tr>
+          <th class="sd-th-w1">วันที่ทำรายการ</th>
+          <td colspan="3">${txDateTime}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sd-section-title">ส่วนที่ 1: ข้อมูลผู้รับประกัน</div>
+    <table class="sd-table">
+      <tbody>
+        <tr>
+          <th class="sd-th-w1">บริษัท</th>
+          <td colspan="3">${ins.fullName}</td>
+        </tr>
+        <tr>
+          <th class="sd-th-w1">ชื่อแบบประกัน</th>
+          <td colspan="3">${planName}</td>
+        </tr>
+        <tr>
+          <th class="sd-th-w1">ทุนประกัน(บาท)</th>
+          <td class="sd-td-w2">${coverageText}</td>
+          <th class="sd-th-w3">ระยะเวลาคุ้มครอง (ปี)</th>
+          <td class="sd-td-w4">${termText}</td>
+        </tr>
+        <tr>
+          <th class="sd-th-w1">เบี้ยประกัน(บาท)</th>
+          <td class="sd-td-w2">${premiumText}</td>
+          <th class="sd-th-w3">รหัสตรวจสอบ</th>
+          <td class="sd-td-w4">${verifyCode}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sd-section-title">ส่วนที่ 2: ข้อมูลผู้เอาประกัน</div>
+    <table class="sd-table">
+      <tbody>
+        <tr>
+          <th class="sd-th-w1">เลขที่บัญชีเงินกู้</th>
+          <td colspan="3">${loanAcc}</td>
+        </tr>
+        <tr>
+          <th class="sd-th-w1">ชื่อ/นามสกุล</th>
+          <td colspan="3">${customerFullName}</td>
+        </tr>
+        <tr>
+          <th class="sd-th-w1">เพศ</th>
+          <td class="sd-td-w2">${gender}</td>
+          <th class="sd-th-w3">อายุ (ปี)</th>
+          <td class="sd-td-w4">${ageText}</td>
+        </tr>
+        <tr>
+          <th class="sd-th-w1">วัน/เดือน/ปีเกิด</th>
+          <td class="sd-td-w2">${dob}</td>
+          <th class="sd-th-w3">เบอร์โทรศัพท์</th>
+          <td class="sd-td-w4">${phone}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sd-section-title">ส่วนที่ 3: วิธีการชำระเบี้ย</div>
+    <table class="sd-table">
+      <tbody>
+        <tr>
+          <th class="sd-th-w1">รูปแบบการชำระเบี้ย</th>
+          <td colspan="3">${payDesc}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sd-footer-barcodes">
+      <div class="sd-footer-bc-col">
+        <div class="sd-footer-bc-label">สำหรับ AdminPool</div>
+        ${createCode128Svg(verifyCode, 38)}
+        <div class="sd-barcode-caption">${verifyCode}</div>
+      </div>
+      <div class="sd-footer-bc-col sd-footer-bc-right">
+        <div class="sd-footer-bc-label">สำหรับ${ins.shortName}</div>
+        ${createCode128Svg(insurerBarcodeText, 38)}
+        <div class="sd-barcode-caption">${insurerBarcodeText}</div>
+      </div>
+    </div>
+  `;
+}
+
+sdCloseBtn?.addEventListener("click", () => sdDialog?.close());
+sdDialog?.addEventListener("click", (e) => {
+  if (e.target === sdDialog) sdDialog.close();
+});
+sdPrintBtn?.addEventListener("click", () => {
+  document.body.classList.add("is-printing-summary");
+  window.print();
+});
+window.addEventListener("afterprint", () => {
+  document.body.classList.remove("is-printing-summary");
+});
+
 document.getElementById("btn-summary-doc").addEventListener("click", () => {
-  showToast("เปิดใบสรุปรายละเอียด");
+  if (!sdDialog) return;
+  renderSummaryDocument();
+  sdDialog.showModal();
 });
 document.getElementById("btn-save-draft").addEventListener("click", () => {
   showToast("บันทึกร่างใบเสนอราคาเรียบร้อยแล้ว");
@@ -665,3 +965,92 @@ document.querySelectorAll("[data-nav-toast]").forEach((el) => {
     showToast(`กำลังไปที่หน้า: ${el.dataset.navToast}`);
   });
 });
+
+// ============================================================================
+// Edit Mode Hydration (เมื่อกดปุ่ม Edit จากหน้าแรกสำหรับสถานะ "สร้างใบเสนอราคา")
+// ============================================================================
+(function hydrateQuotationEditMode() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("mode") !== "edit") return;
+  let record = null;
+  try {
+    const raw = sessionStorage.getItem("spLifeEditRecord");
+    if (raw) record = JSON.parse(raw);
+  } catch (_) {
+    return;
+  }
+  if (!record || (params.get("ref") && record.refNo !== params.get("ref"))) return;
+
+  // 1. Update page heading/subtitle
+  const titleEl = document.querySelector(".qt-title");
+  const subtitleEl = document.querySelector(".qt-subtitle");
+  if (titleEl) titleEl.textContent = "แก้ไขใบเสนอราคา";
+  if (subtitleEl) subtitleEl.textContent = `หมายเลขรายการ (Ref. No.) : ${record.refNo} · สถานะ : ${record.status}`;
+
+  // 2. Plan, Coverage, Term, Premium
+  const planCode = /^MRTA/i.test(record.plan || "") ? "MRTA" : "MLTA";
+  if (planSelect) {
+    planSelect.value = planCode;
+    projectRow.hidden = planCode !== "MLTA";
+  }
+  const covNum = Number(String(record.coverage || "100000").replace(/,/g, "")) || 100000;
+  if (coverageInput) coverageInput.value = covNum.toLocaleString("en-US");
+  const termMatch = String(record.term || "5").match(/\d+/);
+  if (termSelect && termMatch) termSelect.value = termMatch[0];
+  if (sumCoverage) sumCoverage.textContent = record.coverage || formatMoney(covNum);
+  if (sumTerm) sumTerm.textContent = record.term || `${termSelect?.value || 5} ปี`;
+  if (sumPremium && record.premium) sumPremium.textContent = record.premium;
+
+  // 3. Customer Info (CIF)
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && val) el.textContent = val;
+  };
+  setText("cif-prefix", record.prefix);
+  setText("cif-first", record.firstName);
+  setText("cif-last", record.lastName);
+  setText("cif-id", record.idCard);
+  setText("cif-dob", record.dob);
+  const phoneEl = document.getElementById("phone-input");
+  if (phoneEl && record.phone) phoneEl.value = record.phone;
+  const loanEl = document.getElementById("loan-acc-input");
+  if (loanEl && record.loanAcc) loanEl.value = record.loanAcc;
+
+  // 4. Broker
+  const brokerSel = document.getElementById("broker-select");
+  if (brokerSel && record.broker) {
+    const opt = Array.from(brokerSel.options).find((o) => o.text.trim() === record.broker.trim());
+    if (opt) {
+      brokerSel.value = opt.value;
+      const [lic, exp] = opt.value.split("|");
+      setText("broker-lic", lic);
+      setText("broker-exp", exp);
+    }
+  }
+
+  // 5. Insurer
+  if (record.insurer) {
+    const cleanInsurer = record.insurer.replace(/^บมจ\.\s*/, "").trim();
+    const radio = Array.from(insurerRadios).find((r) => r.value === cleanInsurer);
+    if (radio) radio.checked = true;
+  }
+
+  // 6. Payment Method
+  const isSpin = /SPIN/i.test(record.paymentMethod || "");
+  const payRadio = document.querySelector(`input[name="payMethod"][value="${isSpin ? "SPIN" : "PAYMENT"}"]`);
+  if (payRadio) {
+    payRadio.checked = true;
+    document.getElementById("opt-pay-spin")?.classList.toggle("is-selected", isSpin);
+    document.getElementById("opt-pay-counter")?.classList.toggle("is-selected", !isSpin);
+    if (spinFields) spinFields.hidden = !isSpin;
+    if (isSpin && spinAccountEl) {
+      const accMatch = String(record.paymentMethod || "").match(/\d{10,12}/);
+      if (accMatch) spinAccountEl.value = accMatch[0];
+    }
+  }
+
+  // 7. Sync Summary Doc Ref No.
+  if (record.refNo) sdState.refNo = record.refNo;
+
+  showToast(`โหลดข้อมูลรายการ ${record.refNo} สำหรับแก้ไขแล้ว`);
+})();
