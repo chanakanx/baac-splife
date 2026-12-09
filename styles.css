@@ -1222,6 +1222,15 @@ select.qt-control {
   border-radius: 5px;
 }
 
+.qt-btn-submit:disabled {
+  background: #d9dcd9;
+  border-color: #d9dcd9;
+  color: #8a918d;
+  cursor: not-allowed;
+  opacity: 0.75;
+  box-shadow: none;
+}
+
 @media (max-width: 1024px) {
   .qt-layout {
     grid-template-columns: 1fr;

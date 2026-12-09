@@ -136,9 +136,23 @@ fetch("./mock-cif-data.json")
   })
   .catch(() => {});
 
+const cifInputEl = document.getElementById("cif-input");
+cifInputEl?.addEventListener("input", (e) => {
+  const digitsOnly = e.target.value.replace(/\D/g, "").slice(0, 13);
+  if (e.target.value !== digitsOnly) {
+    e.target.value = digitsOnly;
+  }
+});
+
 document.getElementById("btn-cif-search").addEventListener("click", () => {
   const cifInput = document.getElementById("cif-input");
-  const val = cifInput.value.replace(/\D/g, "");
+  const val = cifInput.value.replace(/\D/g, "").slice(0, 13);
+  cifInput.value = val;
+  if (val.length !== 13) {
+    cifInput.classList.add("is-invalid");
+    showToast("กรุณากรอกหมายเลขบัตรประชาชนให้ครบ 13 หลัก");
+    return;
+  }
   const match = MOCK_CIF[val];
   if (match) {
     cifInput.classList.remove("is-invalid");
