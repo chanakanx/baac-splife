@@ -183,16 +183,18 @@ document.getElementById("broker-select").addEventListener("change", (e) => {
 
 // Option Cards Active State (Select vs Allocate)
 const insurerRadios = document.querySelectorAll('input[name="insurer"]');
-document.querySelectorAll('input[name="companyMode"]').forEach((radio) => {
-  radio.addEventListener("change", (e) => {
-    document.getElementById("opt-select-company").classList.toggle("is-selected", e.target.value === "select");
-    document.getElementById("opt-allocate-company").classList.toggle("is-selected", e.target.value === "allocate");
-    const isAlloc = e.target.value === "allocate";
-    insurerRadios.forEach((ir) => {
-      ir.disabled = isAlloc;
-    });
-    if (isAlloc) showToast("ระบบ Allocate จะจัดสรรบริษัทประกันให้อัตโนมัติ 1 ครั้ง");
+const syncCompanyMode = (mode, notify = false) => {
+  const isAlloc = mode === "allocate";
+  document.getElementById("opt-select-company")?.classList.toggle("is-selected", !isAlloc);
+  document.getElementById("opt-allocate-company")?.classList.toggle("is-selected", isAlloc);
+  insurerRadios.forEach((ir) => {
+    ir.disabled = isAlloc;
   });
+  if (notify && isAlloc) showToast("ระบบ Allocate จะจัดสรรบริษัทประกันให้อัตโนมัติ 1 ครั้ง");
+};
+syncCompanyMode(document.querySelector('input[name="companyMode"]:checked')?.value || "allocate", false);
+document.querySelectorAll('input[name="companyMode"]').forEach((radio) => {
+  radio.addEventListener("change", (e) => syncCompanyMode(e.target.value, true));
 });
 
 // Payment Method Active State (SPIN vs Payment) & Date Conditions
@@ -412,7 +414,10 @@ function validateQuotationForm() {
   checkRequired(document.getElementById("broker-select"), "รายชื่อนายหน้าประกันชีวิต");
 
   const payMethod = document.querySelector('input[name="payMethod"]:checked')?.value;
-  if (payMethod === "SPIN") {
+  if (!payMethod) {
+    missing.push("วิธีชำระเบี้ย");
+    if (!firstInvalid) firstInvalid = document.getElementById("opt-pay-spin");
+  } else if (payMethod === "SPIN") {
     checkRequired(spinAccountEl, "บัญชีเงินฝากเลขที่");
     if (!spinDayEl?.value) {
       addFieldError(spinDayEl, "กรุณาเลือกวัน");
@@ -914,8 +919,11 @@ function renderSummaryDocument() {
   const idDigits = (document.getElementById("cif-id")?.textContent || "").replace(/\D/g, "");
   const barcodeId = idDigits || "0000000000000";
 
-  const payMethod = document.querySelector('input[name="payMethod"]:checked')?.value || "PAYMENT";
-  let payDesc = "ชำระผ่านระบบ Frontend Payment ภายใน 60 วัน นับจากวันที่ทำรายการ";
+  const payMethod = document.querySelector('input[name="payMethod"]:checked')?.value || "";
+  let payDesc =
+    payMethod === "PAYMENT"
+      ? "ชำระผ่านระบบ Frontend Payment ภายใน 60 วัน นับจากวันที่ทำรายการ"
+      : "-";
   if (payMethod === "SPIN") {
     const acc = spinAccountEl?.value || "-";
     const d = spinDayEl?.value || "วว";

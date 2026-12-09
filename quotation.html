@@ -236,8 +236,8 @@
           </div>
           <div class="qt-card-body">
             <div class="qt-option-cards">
-              <label class="qt-option-card is-selected" id="opt-pay-spin">
-                <input type="radio" name="payMethod" value="SPIN" checked />
+              <label class="qt-option-card" id="opt-pay-spin">
+                <input type="radio" name="payMethod" value="SPIN" />
                 <span class="qt-opt-icon">
                   <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
                     <path d="M22 22H0V19.5078H22V22ZM20.3848 18.5537H1.6123V16.0615H20.3848V18.5537ZM6.67188 15.1074H3.29883V8.36035H6.67188V15.1074ZM12.6855 8.36035V15.1074H9.31348V8.36035H12.6855ZM18.7002 15.1074H15.3262V8.36035H18.7002V15.1074ZM21.1562 6.45312V7.40723H0.84375V6.45312L11 0L21.1562 6.45312Z" fill="white"/>
@@ -257,15 +257,15 @@
               </label>
             </div>
 
-            <div id="spin-fields" class="qt-spin-grid">
+            <div id="spin-fields" class="qt-spin-grid" hidden>
               <div class="qt-field">
                 <div class="app-label-inline">
                   <label for="spin-account" class="qt-label">บัญชีเงินฝากเลขที่<span class="req">*</span></label>
                   <button type="button" id="btn-edit-spin-acc" class="app-preview-link" style="font-size: 15px;">เลือกบัญชี / แก้ไข</button>
                 </div>
                 <select id="spin-account" class="qt-control qt-control-cream">
-                  <option value="">กรุณาเลือกบัญชี</option>
-                  <option value="000111333445" selected>000111333445</option>
+                  <option value="" selected>กรุณาเลือกบัญชี</option>
+                  <option value="000111333445">000111333445</option>
                   <option value="102064375001">102064375001</option>
                   <option value="027175084694">027175084694</option>
                   <option value="713864778900">713864778900</option>
@@ -331,8 +331,8 @@
           </div>
 
           <div class="qt-option-cards qt-option-cards-stack">
-            <label class="qt-option-card" id="opt-allocate-company">
-              <input type="radio" name="companyMode" value="allocate" />
+            <label class="qt-option-card is-selected" id="opt-allocate-company">
+              <input type="radio" name="companyMode" value="allocate" checked />
               <span class="qt-opt-icon">
                 <svg width="21" height="19" viewBox="0 0 21 19" fill="none" aria-hidden="true">
                   <path d="M15.2998 0.599609C15.7963 -0.0624014 16.7372 -0.196416 17.3994 0.299805L20.3779 2.5332C20.4506 2.58564 20.5174 2.64412 20.5781 2.70703L20.5898 2.71973C20.7593 2.89973 20.8828 3.11847 20.9473 3.35547L20.9482 3.3584L20.9541 3.38281C21.0118 3.6093 21.0167 3.85249 20.959 4.09473L20.9541 4.11816L20.9492 4.13867L20.9424 4.15918L20.9365 4.18066L20.9297 4.20215C20.8539 4.44284 20.7212 4.65212 20.5518 4.81934L20.543 4.82715L20.5293 4.84082C20.4882 4.87969 20.445 4.91579 20.3994 4.9502L17.3994 7.2002C16.7372 7.69633 15.7962 7.56152 15.2998 6.89941C14.8763 6.33394 14.9116 5.56609 15.3428 5.04492C15.1111 5.11239 14.8904 5.19621 14.6797 5.2959C13.5239 5.84414 12.6866 6.82643 11.9336 7.91992C11.6877 8.27751 11.4516 8.64786 11.2207 9.02344C11.4517 9.39993 11.6876 9.77019 11.9336 10.1279C12.6866 11.2214 13.5239 12.2027 14.6797 12.751C14.8904 12.8507 15.111 12.9354 15.3428 13.0029C14.9116 12.4809 14.8761 11.7129 15.2998 11.1475C15.7963 10.4855 16.7373 10.3515 17.3994 10.8477L20.3994 13.0977C20.4451 13.1321 20.4881 13.1681 20.5293 13.207L20.5342 13.2119L20.5518 13.2285C20.7213 13.3958 20.8539 13.6052 20.9297 13.8467L20.9355 13.8623L20.9424 13.8887L20.9492 13.9092L20.9541 13.9307L20.959 13.9531C21.0166 14.1952 21.0118 14.4379 20.9541 14.665L20.9521 14.6709L20.9473 14.6924C20.882 14.9293 20.7593 15.1479 20.5898 15.3271L20.5781 15.3398C20.5174 15.4036 20.4507 15.4621 20.3779 15.5146L17.3994 17.748C16.7373 18.2449 15.7963 18.1101 15.2998 17.4482C14.9841 17.0269 14.923 16.4924 15.0908 16.0312C14.5758 15.924 14.0953 15.7696 13.6455 15.5762C11.9108 14.8299 10.6145 13.4624 9.5 11.8701C7.63702 14.7553 5.38443 16.9708 1.32324 16.4893C0.500697 16.3916 -0.0867422 15.6451 0.0107422 14.8232C0.108387 14.0008 0.854007 13.4134 1.67578 13.5107C3.73977 13.7552 5.02872 12.8267 6.07422 11.5225C6.67638 10.771 7.20703 9.90758 7.73047 9.02344C7.20699 8.13998 6.67644 7.27588 6.07422 6.52441C5.02875 5.22027 3.73967 4.29262 1.67578 4.53711C0.85391 4.63442 0.108229 4.0465 0.0107422 3.22461C-0.0866243 2.40283 0.500776 1.65628 1.32324 1.55859C5.38447 1.0771 7.63701 3.2925 9.5 6.17773C10.6145 4.58549 11.9108 3.21793 13.6455 2.47168C14.0953 2.27828 14.5758 2.12383 15.0908 2.0166C14.9229 1.55539 14.9841 1.02106 15.2998 0.599609Z" fill="white"/>
@@ -344,8 +344,8 @@
               </span>
             </label>
 
-            <label class="qt-option-card is-selected" id="opt-select-company">
-              <input type="radio" name="companyMode" value="select" checked />
+            <label class="qt-option-card" id="opt-select-company">
+              <input type="radio" name="companyMode" value="select" />
               <span class="qt-opt-icon">
                 <svg width="21" height="26" viewBox="0 0 21 26" fill="none" aria-hidden="true">
                   <path d="M15.7213 15.1492H12.6454V18.2681C12.6454 18.504 12.4386 18.7137 12.206 18.7137H8.79401C8.56138 18.7137 8.35459 18.504 8.35459 18.2681V15.1492H5.27865C5.04602 15.1492 4.83923 14.9395 4.83923 14.7036V11.244C4.83923 11.0081 5.04602 10.7984 5.27865 10.7984H8.35459V7.67944C8.35459 7.44355 8.56138 7.23387 8.79401 7.23387H12.206C12.4386 7.23387 12.6454 7.44355 12.6454 7.67944V10.7984H15.7213C15.954 10.7984 16.1608 11.0081 16.1608 11.244V14.7036C16.1608 14.9395 15.954 15.1492 15.7213 15.1492ZM19.2626 17.875C20.9427 14.2319 21.4338 9.59274 20.6067 3.95766L10.5 0L0.39333 3.95766C-0.433814 9.59274 0.0573029 14.2319 1.73744 17.875C3.44342 21.5968 6.41597 24.2964 10.5 26C14.584 24.2964 17.5566 21.5968 19.2626 17.875ZM17.3239 16.8004C18.6422 13.9435 19.0041 10.3266 18.3837 5.92339L10.5 2.83065L2.61628 5.92339C1.99592 10.3266 2.3578 13.9435 3.67606 16.8004C5.02017 19.7097 7.32066 21.8065 10.5 23.1431C13.6793 21.8065 16.0057 19.6835 17.3239 16.8004ZM19.2109 5.55645C19.2109 5.39919 19.0816 5.26815 18.9265 5.21573L10.6551 1.96573C10.5517 1.93952 10.4483 1.91331 10.3449 1.96573L2.09932 5.18952C1.94423 5.24194 1.81498 5.37298 1.78914 5.55645C0.54842 13.9173 2.64213 20.9153 10.3449 24.0343C10.4483 24.0867 10.5517 24.0867 10.6809 24.0343C18.3837 20.9153 20.5033 13.9173 19.2367 5.55645H19.2109Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
@@ -361,10 +361,10 @@
           <div class="qt-field">
             <span class="qt-label">บริษัทประกันชีวิต<span class="req">*</span></span>
             <div class="qt-insurer-grid-2x2">
-              <label class="radio-label"><input type="radio" name="insurer" value="อาคเนย์ประกันชีวิต" checked /><span>อาคเนย์ประกันชีวิต</span></label>
-              <label class="radio-label"><input type="radio" name="insurer" value="ไทยประกันชีวิต" /><span>ไทยประกันชีวิต</span></label>
-              <label class="radio-label"><input type="radio" name="insurer" value="เมืองไทยประกันชีวิต" /><span>เมืองไทยประกันชีวิต</span></label>
-              <label class="radio-label"><input type="radio" name="insurer" value="ไทยสมุทรประกันชีวิต" /><span>ไทยสมุทรประกันชีวิต</span></label>
+              <label class="radio-label"><input type="radio" name="insurer" value="อาคเนย์ประกันชีวิต" checked disabled /><span>อาคเนย์ประกันชีวิต</span></label>
+              <label class="radio-label"><input type="radio" name="insurer" value="ไทยประกันชีวิต" disabled /><span>ไทยประกันชีวิต</span></label>
+              <label class="radio-label"><input type="radio" name="insurer" value="เมืองไทยประกันชีวิต" disabled /><span>เมืองไทยประกันชีวิต</span></label>
+              <label class="radio-label"><input type="radio" name="insurer" value="ไทยสมุทรประกันชีวิต" disabled /><span>ไทยสมุทรประกันชีวิต</span></label>
             </div>
           </div>
         </section>
@@ -474,6 +474,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./quotation.js?v=20261208h"></script>
+  <script src="./quotation.js?v=20261209b"></script>
 </body>
 </html>
