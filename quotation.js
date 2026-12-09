@@ -44,9 +44,49 @@ function formatMoney(num) {
   });
 }
 
+const MIN_COVERAGE = 50000;
+const MAX_COVERAGE = 100000000;
+
+function isValidThaiId(digits) {
+  if (!/^\d{13}$/.test(digits)) return false;
+  let sum = 0;
+  for (let i = 0; i < 12; i += 1) {
+    sum += Number(digits[i]) * (13 - i);
+  }
+  const check = (11 - (sum % 11)) % 10;
+  return check === Number(digits[12]);
+}
+
+function isValidThaiPhone(val) {
+  const digits = String(val || "").replace(/[\s-]/g, "");
+  return /^0\d{8,9}$/.test(digits);
+}
+
+function isValidLoanAcc(val) {
+  return /^\d{6,20}$/.test(String(val || "").replace(/[\s-]/g, ""));
+}
+
 function recalcPremium() {
-  const raw = Number(coverageInput.value.replace(/,/g, "")) || 100000;
-  const years = Number(termSelect.value) || 5;
+  const raw = Number(coverageInput.value.replace(/,/g, ""));
+  const years = Number(termSelect.value);
+  if (!raw || !years) {
+    showToast("กรุณากรอกทุนประกันและเลือกระยะเวลาคุ้มครอง");
+    return;
+  }
+  if (raw < MIN_COVERAGE || raw > MAX_COVERAGE) {
+    addFieldError(
+      coverageInput,
+      raw < MIN_COVERAGE
+        ? "ทุนประกันขั้นต่ำ 50,000.00 บาท"
+        : "ทุนประกันสูงสุดไม่เกิน 100,000,000.00 บาท"
+    );
+    showToast(
+      raw < MIN_COVERAGE
+        ? "ทุนประกันต้องไม่ต่ำกว่า 50,000 บาท"
+        : "ทุนประกันต้องไม่เกิน 100,000,000 บาท"
+    );
+    return;
+  }
   const rate = planSelect.value === "MLTA" ? 0.0072 : 0.0058;
   const premium = raw * rate * years;
 
@@ -59,30 +99,86 @@ function recalcPremium() {
 
 document.getElementById("btn-calc-premium").addEventListener("click", recalcPremium);
 
-// CIF Search (demo with 6521910944895 or any 13-digit ID)
+// CIF Search (demo with all 11 mock profiles from mock-cif-data.json, or any 13-digit ID)
+const MOCK_CIF = {
+  "1234567890121": { prefix: "นาย", first: "คนไทย", last: "ใจดี", id: "1-2345-67890-12-1", dob: "14/01/2528", phone: "098-123-4567", loanAcc: "012345678901" },
+  "1100100008011": { prefix: "นาย", first: "กิตติพงศ์", last: "วัฒนศิริกุลไพศาล", id: "1-1001-00008-01-1", dob: "12/03/2530", phone: "061-639-9191", loanAcc: "012345678908" },
+  "6521910944895": { prefix: "นางสาว", first: "ปภาวรินทร์", last: "รัตนมหาศิริกุล", id: "6-5219-10944-89-5", dob: "01/05/2532", phone: "080-456-7890", loanAcc: "012345678917" },
+  "1100100020034": { prefix: "นาย", first: "พงศกร", last: "สุวรรณวัฒนไพศาลกุล", id: "1-1001-00020-03-4", dob: "19/07/2529", phone: "090-567-8901", loanAcc: "012345678920" },
+  "1100100024045": { prefix: "นางสาว", first: "ชญานิศา", last: "ธนสิริวัฒนากร", id: "1-1001-00024-04-5", dob: "08/11/2534", phone: "060-678-9012", loanAcc: "012345678924" },
+  "1100100032056": { prefix: "นาย", first: "ธีรภัทร", last: "มหัทธนวรากุลไพศาล", id: "1-1001-00032-05-6", dob: "22/02/2528", phone: "080-789-0123", loanAcc: "012345678932" },
+  "1100100012067": { prefix: "นางสาว", first: "ณัฐกานต์", last: "ศิริวัฒนเมธากุล", id: "1-1001-00012-06-7", dob: "14/09/2533", phone: "090-234-5678", loanAcc: "012345678912" },
+  "1100100038078": { prefix: "นางสาว", first: "กัญญาวีร์", last: "พิพัฒน์ศิริวัฒนกุล", id: "1-1001-00038-07-8", dob: "03/06/2531", phone: "095-890-1234", loanAcc: "012345678938" },
+  "1100100044089": { prefix: "นาย", first: "ณัฐพงศ์", last: "อัครมหาธนทรัพย์กุล", id: "1-1001-00044-08-9", dob: "27/12/2526", phone: "063-901-2345", loanAcc: "012345678944" },
+  "1100100042090": { prefix: "นาย", first: "ธนภัทร", last: "เจริญทรัพย์วัฒนานนท์", id: "1-1001-00042-09-0", dob: "05/04/2527", phone: "065-345-6789", loanAcc: "012345678942" },
+  "1100100018101": { prefix: "นางสาว", first: "สิริกัญญา", last: "วรเศรษฐธนวัฒนานนท์", id: "1-1001-00018-10-1", dob: "17/08/2525", phone: "090-234-5678", loanAcc: "012345678918" },
+};
+
+const MOCK_CIF_FULL = {};
+
+fetch("./mock-cif-data.json")
+  .then((res) => (res.ok ? res.json() : null))
+  .then((data) => {
+    if (!data?.cifProfiles) return;
+    Object.entries(data.cifProfiles).forEach(([digits, profile]) => {
+      MOCK_CIF_FULL[digits] = profile;
+      const ins = profile.insured || {};
+      MOCK_CIF[digits] = {
+        prefix: ins.prefix || "",
+        first: ins.firstName || "",
+        last: ins.lastName || "",
+        id: ins.idCard || digits,
+        dob: ins.dobBE || "-",
+        phone: ins.mobilePhone || "",
+        loanAcc: profile.loan?.loanAccountNo || "",
+      };
+    });
+  })
+  .catch(() => {});
+
 document.getElementById("btn-cif-search").addEventListener("click", () => {
-  const val = document.getElementById("cif-input").value.replace(/\D/g, "");
-  if (val === "6521910944895") {
-    document.getElementById("cif-prefix").textContent = "จ่าสิบโทหญิง";
-    document.getElementById("cif-first").textContent = "สุนิสร";
-    document.getElementById("cif-last").textContent = "ศิลาดี";
-    document.getElementById("cif-id").textContent = "6-5219-10944-89-5";
-    document.getElementById("cif-dob").textContent = "01/05/2532";
-    showToast("ดึงข้อมูลลูกค้าจาก CIF สำเร็จ (สุนิสร ศิลาดี)");
-  } else if (val.length === 13) {
-    const formatted = `${val[0]}-${val.slice(1, 5)}-${val.slice(5, 10)}-${val.slice(10, 12)}-${val[12]}`;
-    document.getElementById("cif-id").textContent = formatted;
-    showToast(`ดึงข้อมูลจาก CIF เลขบัตร ${formatted} สำเร็จ`);
+  const cifInput = document.getElementById("cif-input");
+  const val = cifInput.value.replace(/\D/g, "");
+  const match = MOCK_CIF[val];
+  if (match) {
+    cifInput.classList.remove("is-invalid");
+    document.getElementById("cif-prefix").textContent = match.prefix;
+    document.getElementById("cif-first").textContent = match.first;
+    document.getElementById("cif-last").textContent = match.last;
+    document.getElementById("cif-id").textContent = match.id;
+    document.getElementById("cif-dob").textContent = match.dob;
+    const phoneEl = document.getElementById("phone-input");
+    const loanEl = document.getElementById("loan-acc-input");
+    if (phoneEl && match.phone) phoneEl.value = match.phone;
+    if (loanEl && match.loanAcc) loanEl.value = match.loanAcc;
+    showToast(`ดึงข้อมูลลูกค้าจาก CIF สำเร็จ (${match.first} ${match.last})`);
   } else {
-    showToast("กรุณากรอกหมายเลขบัตรประชาชน 13 หลัก (ลองใช้ 6521910944895)");
+    ["cif-prefix", "cif-first", "cif-last", "cif-id", "cif-dob"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = "-";
+    });
+    cifInput.classList.add("is-invalid");
+    if (!isValidThaiId(val)) {
+      showToast("หมายเลขบัตรประชาชนไม่ถูกต้อง กรุณาตรวจสอบเลข 13 หลัก");
+    } else {
+      const formatted = `${val[0]}-${val.slice(1, 5)}-${val.slice(5, 10)}-${val.slice(10, 12)}-${val[12]}`;
+      showToast(`ไม่พบข้อมูลลูกค้าในระบบ CIF สำหรับเลขบัตร ${formatted}`);
+    }
+  }
+});
+
+document.getElementById("cif-input")?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    document.getElementById("btn-cif-search")?.click();
   }
 });
 
 // Broker dropdown -> update license & expiry
 document.getElementById("broker-select").addEventListener("change", (e) => {
-  const [lic, exp] = e.target.value.split("|");
-  document.getElementById("broker-lic").textContent = lic;
-  document.getElementById("broker-exp").textContent = exp;
+  const [lic, exp] = (e.target.value || "").split("|");
+  document.getElementById("broker-lic").textContent = lic || "-";
+  document.getElementById("broker-exp").textContent = exp || "-";
 });
 
 // Option Cards Active State (Select vs Allocate)
@@ -297,9 +393,22 @@ function validateQuotationForm() {
   };
 
   checkRequired(planSelect, "แบบประกัน");
-  checkRequired(coverageInput, "ทุนประกัน (บาท)", (v) => Number(v.replace(/,/g, "")) > 0);
+  checkRequired(
+    coverageInput,
+    "ทุนประกัน (50,000 - 100,000,000 บาท)",
+    (v) => {
+      const n = Number(v.replace(/,/g, ""));
+      return !Number.isNaN(n) && n >= MIN_COVERAGE && n <= MAX_COVERAGE;
+    }
+  );
   checkRequired(termSelect, "ระยะเวลาคุ้มครอง");
-  checkRequired(document.getElementById("phone-input"), "เบอร์มือถือ");
+  checkRequired(document.getElementById("phone-input"), "เบอร์มือถือ (9-10 หลัก ขึ้นต้นด้วย 0)", isValidThaiPhone);
+  const loanAccInput = document.getElementById("loan-acc-input");
+  if (loanAccInput && loanAccInput.value.trim() && !isValidLoanAcc(loanAccInput.value)) {
+    addFieldError(loanAccInput, "เลขที่บัญชีเงินกู้ต้องเป็นตัวเลข 6-20 หลัก");
+    missing.push("เลขที่บัญชีเงินกู้ (ตัวเลข 6-20 หลัก)");
+    if (!firstInvalid) firstInvalid = loanAccInput;
+  }
   checkRequired(document.getElementById("broker-select"), "รายชื่อนายหน้าประกันชีวิต");
 
   const payMethod = document.querySelector('input[name="payMethod"]:checked')?.value;
@@ -378,7 +487,8 @@ const mcState = {
 
 function getBrokerDisplayName() {
   const sel = document.getElementById("broker-select");
-  return sel?.options[sel.selectedIndex]?.text || "....................";
+  if (!sel?.value) return "....................";
+  return sel.options[sel.selectedIndex]?.text || "....................";
 }
 
 function getCustomerDisplayName() {
@@ -777,27 +887,32 @@ function renderSummaryDocument() {
     ? "ศูนย์ราชการเฉลิมพระเกียรติฯ (อาคาร B)"
     : branchClean || "ศูนย์ราชการเฉลิมพระเกียรติฯ (อาคาร B)";
 
-  const brokerName = getBrokerDisplayName();
+  const brokerSel = document.getElementById("broker-select");
+  const brokerName = brokerSel?.value ? getBrokerDisplayName() : "-";
   const brokerLic = document.getElementById("broker-lic")?.textContent?.trim() || "-";
   const txDateTime = formatNowThaiBE();
 
   const planRaw = planSelect?.options[planSelect.selectedIndex]?.text || "";
   const planName = planRaw.replace(/^(MLTA|MRTA)\s*[–-]\s*/i, "").trim() || planRaw;
-  const coverageText = sumCoverage?.textContent?.trim() || "100,000.00";
-  const termText = sumTerm?.textContent?.trim() || "5 ปี";
-  const premiumText = sumPremium?.textContent?.trim() || "3,600.00";
+  const coverageText = sumCoverage?.textContent?.trim() || "-";
+  const termText = sumTerm?.textContent?.trim() || "-";
+  const premiumText = sumPremium?.textContent?.trim() || "0.00";
   const premiumSatang = Math.round((Number(premiumText.replace(/,/g, "")) || 0) * 100);
 
-  const prefix = document.getElementById("cif-prefix")?.textContent?.trim() || "";
-  const first = document.getElementById("cif-first")?.textContent?.trim() || "";
-  const last = document.getElementById("cif-last")?.textContent?.trim() || "";
+  const prefixRaw = document.getElementById("cif-prefix")?.textContent?.trim() || "";
+  const firstRaw = document.getElementById("cif-first")?.textContent?.trim() || "";
+  const lastRaw = document.getElementById("cif-last")?.textContent?.trim() || "";
+  const prefix = prefixRaw === "-" ? "" : prefixRaw;
+  const first = firstRaw === "-" ? "" : firstRaw;
+  const last = lastRaw === "-" ? "" : lastRaw;
   const customerFullName = `${prefix}${first ? " " + first : ""}${last ? "  " + last : ""}`.trim() || "-";
-  const gender = inferGenderFromPrefix(prefix);
+  const gender = prefix ? inferGenderFromPrefix(prefix) : "-";
   const dob = document.getElementById("cif-dob")?.textContent?.trim() || "-";
   const ageText = calcAgeFromDobBE(dob);
   const phone = document.getElementById("phone-input")?.value?.trim() || "-";
   const loanAcc = document.getElementById("loan-acc-input")?.value?.trim() || "-";
-  const idDigits = (document.getElementById("cif-id")?.textContent || "").replace(/\D/g, "") || "1234567890121";
+  const idDigits = (document.getElementById("cif-id")?.textContent || "").replace(/\D/g, "");
+  const barcodeId = idDigits || "0000000000000";
 
   const payMethod = document.querySelector('input[name="payMethod"]:checked')?.value || "PAYMENT";
   let payDesc = "ชำระผ่านระบบ Frontend Payment ภายใน 60 วัน นับจากวันที่ทำรายการ";
@@ -812,7 +927,7 @@ function renderSummaryDocument() {
   const refNo = sdState.refNo;
   const refSuffix = `80${refNo.slice(4)}`;
   const verifyCode = `${refNo}1501016`;
-  const billPaymentText = `| ${ins.taxId} 00 ${refSuffix} ${idDigits} ${premiumSatang}`;
+  const billPaymentText = `| ${ins.taxId} 00 ${refSuffix} ${barcodeId} ${premiumSatang}`;
   const insurerBarcodeText = `${ins.barcodePrefix}|${refSuffix}`;
 
   sdSheetEl.innerHTML = `
@@ -954,9 +1069,41 @@ document.getElementById("btn-save-draft").addEventListener("click", () => {
 });
 document.getElementById("btn-create-app").addEventListener("click", () => {
   if (!validateQuotationForm()) return;
+  const prefix = document.getElementById("cif-prefix")?.textContent?.trim() || "";
+  const firstName = document.getElementById("cif-first")?.textContent?.trim() || "";
+  const lastName = document.getElementById("cif-last")?.textContent?.trim() || "";
+  const idCard = document.getElementById("cif-id")?.textContent?.trim() || "";
+  const idDigits = idCard.replace(/\D/g, "");
+  const dob = document.getElementById("cif-dob")?.textContent?.trim() || "";
+  const phone = document.getElementById("phone-input")?.value?.trim() || "";
+  const loanAcc = document.getElementById("loan-acc-input")?.value?.trim() || "";
+  const planText = planSelect?.options[planSelect.selectedIndex]?.textContent?.trim() || "";
+  const ageOnly = calcAgeFromDobBE(dob).replace(/[^\d]/g, "");
+
+  const draftPayload = {
+    prefix,
+    firstName,
+    lastName,
+    idCard,
+    idDigits,
+    gender: inferGenderFromPrefix(prefix),
+    dob,
+    age: ageOnly,
+    phone,
+    loanAcc,
+    plan: planText,
+    coverage: sumCoverage?.textContent?.trim() || "100,000.00",
+    term: sumTerm?.textContent?.trim() || "5 ปี",
+    premium: sumPremium?.textContent?.trim() || "3,600.00",
+    profile: MOCK_CIF_FULL[idDigits] || null,
+  };
+  try {
+    sessionStorage.setItem("spLifeDraftApp", JSON.stringify(draftPayload));
+  } catch (_) {}
+
   showToast("กำลังสร้างใบคำขอเอาประกันชีวิต...");
   setTimeout(() => {
-    window.location.href = "./application.html";
+    window.location.href = "./application.html?from=quotation";
   }, 600);
 });
 document.querySelectorAll("[data-nav-toast]").forEach((el) => {
@@ -969,17 +1116,29 @@ document.querySelectorAll("[data-nav-toast]").forEach((el) => {
 // ============================================================================
 // Edit Mode Hydration (เมื่อกดปุ่ม Edit จากหน้าแรกสำหรับสถานะ "สร้างใบเสนอราคา")
 // ============================================================================
-(function hydrateQuotationEditMode() {
+(async function hydrateQuotationEditMode() {
   const params = new URLSearchParams(window.location.search);
   if (params.get("mode") !== "edit") return;
+  const refParam = params.get("ref") || "";
   let record = null;
   try {
     const raw = sessionStorage.getItem("spLifeEditRecord");
     if (raw) record = JSON.parse(raw);
   } catch (_) {
-    return;
+    record = null;
   }
-  if (!record || (params.get("ref") && record.refNo !== params.get("ref"))) return;
+  if (!record || (refParam && record.refNo !== refParam)) {
+    try {
+      const res = await fetch("./mock-cif-data.json");
+      if (res.ok) {
+        const data = await res.json();
+        record = (data.indexTransactions || []).find((t) => t.refNo === refParam) || null;
+      }
+    } catch (_) {
+      record = null;
+    }
+  }
+  if (!record) return;
 
   // 1. Update page heading/subtitle
   const titleEl = document.querySelector(".qt-title");
@@ -1011,6 +1170,8 @@ document.querySelectorAll("[data-nav-toast]").forEach((el) => {
   setText("cif-last", record.lastName);
   setText("cif-id", record.idCard);
   setText("cif-dob", record.dob);
+  const cifInputEl = document.getElementById("cif-input");
+  if (cifInputEl && record.idCard) cifInputEl.value = record.idCard;
   const phoneEl = document.getElementById("phone-input");
   if (phoneEl && record.phone) phoneEl.value = record.phone;
   const loanEl = document.getElementById("loan-acc-input");

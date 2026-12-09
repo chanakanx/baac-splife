@@ -97,6 +97,18 @@ function setFieldError(el, msg) {
   err.textContent = `⚠ ${msg}`;
 }
 
+const MIN_SUM = 50000;
+const MAX_SUM = 100000000;
+
+function isValidCalendarDateBE(d, m, beY) {
+  const day = Number(d);
+  const month = Number(m);
+  const ceYear = Number(beY) - 543;
+  if (!day || !month || ceYear < 1900 || month < 1 || month > 12) return false;
+  const dt = new Date(ceYear, month - 1, day);
+  return dt.getFullYear() === ceYear && dt.getMonth() === month - 1 && dt.getDate() === day;
+}
+
 function calcAgeFromBE(day, month, beYear) {
   const ceYear = Number(beYear) - 543;
   const today = new Date();
@@ -114,6 +126,14 @@ function updateDobAndTerms() {
   const y = yearEl.value;
 
   if (d && m && y) {
+    if (!isValidCalendarDateBE(d, m, y)) {
+      computedAge = null;
+      termEl.innerHTML = `<option value="">กรุณากรอก</option>`;
+      termEl.disabled = true;
+      termHelper.hidden = false;
+      setFieldError(dayEl, "วันที่เกิดไม่ถูกต้องตามปฏิทิน");
+      return;
+    }
     computedAge = calcAgeFromBE(d, m, y);
     const prevTerm = termEl.value;
     termEl.innerHTML = `<option value="">กรุณากรอก</option>`;
@@ -170,7 +190,8 @@ function parseSum() {
 }
 
 sumEl.addEventListener("input", () => {
-  if (sumEl.classList.contains("is-invalid") && parseSum() >= 50000) {
+  const val = parseSum();
+  if (sumEl.classList.contains("is-invalid") && val >= MIN_SUM && val <= MAX_SUM) {
     clearFieldError(sumEl);
   }
 });
@@ -178,8 +199,10 @@ sumEl.addEventListener("input", () => {
 sumEl.addEventListener("blur", () => {
   const val = parseSum();
   if (!sumEl.value.trim()) return;
-  if (Number.isNaN(val) || val < 50000) {
+  if (Number.isNaN(val) || val < MIN_SUM) {
     setFieldError(sumEl, "ทุนประกันเริ่มต้น 50,000.00 บาท");
+  } else if (val > MAX_SUM) {
+    setFieldError(sumEl, "ทุนประกันสูงสุดไม่เกิน 100,000,000.00 บาท");
   } else {
     sumEl.value = val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     clearFieldError(sumEl);
@@ -233,12 +256,18 @@ document.getElementById("calc-form").addEventListener("submit", (e) => {
     } else if (!yearEl.value) {
       setFieldError(yearEl, "กรุณาเลือกปี พ.ศ. เกิด");
       firstInvalid = firstInvalid || yearEl;
+    } else if (!isValidCalendarDateBE(dayEl.value, monthEl.value, yearEl.value)) {
+      setFieldError(dayEl, "วันที่เกิดไม่ถูกต้องตามปฏิทิน");
+      firstInvalid = firstInvalid || dayEl;
     }
   }
 
   const sumVal = parseSum();
-  if (!sumEl.value.trim() || Number.isNaN(sumVal) || sumVal < 50000) {
+  if (!sumEl.value.trim() || Number.isNaN(sumVal) || sumVal < MIN_SUM) {
     setFieldError(sumEl, "กรุณากรอกทุนประกัน (ขั้นต่ำ 50,000.00 บาท)");
+    firstInvalid = firstInvalid || sumEl;
+  } else if (sumVal > MAX_SUM) {
+    setFieldError(sumEl, "ทุนประกันสูงสุดไม่เกิน 100,000,000.00 บาท");
     firstInvalid = firstInvalid || sumEl;
   }
 
@@ -273,6 +302,8 @@ document.getElementById("calc-form").addEventListener("submit", (e) => {
   });
   document.getElementById("res-term").textContent = `${years} ปี`;
 
+  clearTimeout(toastTimer);
+  toastEl.hidden = true;
   resultDialog.showModal();
 });
 

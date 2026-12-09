@@ -189,7 +189,7 @@ const THAI_MONTHS = [
 ];
 const THAI_WEEKDAYS = ["อา", "จ", "อ", "พ", "พฤ", "ศ", "ส"];
 
-let lastExpiryValue = expiryInput?.value && expiryInput.value !== "ตลอดชีพ" ? expiryInput.value : "12/08/2570";
+let lastExpiryValue = expiryInput?.value && expiryInput.value !== "ตลอดชีพ" ? expiryInput.value : "";
 let calViewYearCE = 2027;
 let calViewMonth = 7; // 0-indexed (7 = สิงหาคม)
 
@@ -422,7 +422,7 @@ if (lifetimeCb && expiryInput) {
         syncStepperWarnings();
       }
     } else if (expiryInput.value === "ตลอดชีพ") {
-      expiryInput.value = lastExpiryValue || "12/08/2570";
+      expiryInput.value = lastExpiryValue || "";
     }
   });
 }
@@ -467,13 +467,13 @@ setupPillGroup("contactAddrMode", null);
 // 4. Beneficiaries (max 3)
 const beneficiaries = [
   {
-    firstName: "นางสุดสวย",
-    lastName: "ใจดี",
-    idCard: "1-2345-67890-12-1",
-    percent: "100 %",
-    age: "67",
-    relation: "มารดา",
-    address: "17/4 หมู่ 5 ถนนรามคำแหง แขวงราษฎร์พัฒนา เขตสะพานสูง กรุงเทพมหานคร",
+    firstName: "",
+    lastName: "",
+    idCard: "",
+    percent: "",
+    age: "",
+    relation: "",
+    address: "",
   },
 ];
 
@@ -527,6 +527,7 @@ function renderBeneficiaries() {
             <div class="qt-field">
               <label class="qt-label">ความสัมพันธ์<span class="req">*</span></label>
               <select class="qt-control" data-field="relation">
+                <option value="" ${!b.relation ? "selected" : ""}>กรุณาเลือก</option>
                 <option value="มารดา" ${b.relation === "มารดา" ? "selected" : ""}>มารดา</option>
                 <option value="บิดา" ${b.relation === "บิดา" ? "selected" : ""}>บิดา</option>
                 <option value="คู่สมรส" ${b.relation === "คู่สมรส" ? "selected" : ""}>คู่สมรส</option>
@@ -686,6 +687,21 @@ document.addEventListener("change", (e) => {
   }
 });
 
+document.querySelectorAll('input[name="hq7"]').forEach((r) => {
+  r.addEventListener("change", () => {
+    const hq7Wrap = document.getElementById("hq7-detail-wrap");
+    const hq7Input = document.getElementById("hq7-detail");
+    const show = document.querySelector('input[name="hq7"][value="yes"]')?.checked;
+    if (hq7Wrap) hq7Wrap.hidden = !show;
+    if (!show && hq7Input) {
+      restoreInvalidControl(hq7Input);
+      const err = hq7Wrap?.querySelector(".field-error");
+      if (err) err.remove();
+      syncStepperWarnings();
+    }
+  });
+});
+
 function validateApplicationForm() {
   clearValidationErrors();
   const missingSections = new Set();
@@ -704,9 +720,37 @@ function validateApplicationForm() {
 
   checkRequired(document.getElementById("nationality"), "สัญชาติ");
   if (!lifetimeCb?.checked) {
-    checkRequired(expiryInput, "วันหมดอายุบัตร");
+    checkRequired(expiryInput, "วันหมดอายุบัตร (วว/ดด/ปปปป)", (v) => {
+      const m = v.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      return m ? isValidCalendarDateBE(m[1], m[2], m[3]) : false;
+    });
   }
   checkRequired(document.getElementById("occupation-select"), "อาชีพ");
+
+  const homePhoneEl = document.getElementById("home-phone");
+  if (homePhoneEl && homePhoneEl.value.trim() && !/^0\d{8,9}$/.test(homePhoneEl.value.replace(/[\s-]/g, ""))) {
+    addFieldError(homePhoneEl, "เบอร์โทรศัพท์ที่บ้านไม่ถูกต้อง");
+    missingSections.add("sec-address");
+    if (!firstInvalid) firstInvalid = homePhoneEl;
+  }
+
+  const emailEl = document.getElementById("email-input");
+  if (emailEl && emailEl.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) {
+    addFieldError(emailEl, "รูปแบบอีเมลไม่ถูกต้อง");
+    missingSections.add("sec-address");
+    if (!firstInvalid) firstInvalid = emailEl;
+  }
+
+  const incomeEl = document.getElementById("annual-income");
+  if (incomeEl && incomeEl.value.trim()) {
+    const cleanInc = incomeEl.value.replace(/,/g, "").trim();
+    const incNum = Number(cleanInc);
+    if (!/^-?\d+(\.\d+)?$/.test(cleanInc) || Number.isNaN(incNum) || incNum < 0) {
+      addFieldError(incomeEl, "รายได้ต่อปีต้องเป็นตัวเลขไม่ติดลบ");
+      missingSections.add("sec-occupation");
+      if (!firstInvalid) firstInvalid = incomeEl;
+    }
+  }
 
   const validateNewAddr = (prefix, labelPrefix) => {
     checkRequired(document.getElementById(`${prefix}-province`), `จังหวัด (${labelPrefix})`);
@@ -756,12 +800,19 @@ function validateApplicationForm() {
     }
   }
 
-  checkRequired(document.getElementById("height-cm"), "ส่วนสูง (ซม.)", (v) => Number(v) > 0);
-  checkRequired(document.getElementById("weight-kg"), "น้ำหนัก (กก.)", (v) => Number(v) > 0);
+  checkRequired(document.getElementById("height-cm"), "ส่วนสูง (50-250 ซม.)", (v) => {
+    const n = Number(v);
+    return !Number.isNaN(n) && n >= 50 && n <= 250;
+  });
+  checkRequired(document.getElementById("weight-kg"), "น้ำหนัก (10-300 กก.)", (v) => {
+    const n = Number(v);
+    return !Number.isNaN(n) && n >= 10 && n <= 300;
+  });
 
+  const hq7Input = document.getElementById("hq7-detail");
   const hq7Yes = document.querySelector('input[name="hq7"][value="yes"]')?.checked;
   if (hq7Yes) {
-    checkRequired(document.getElementById("health-note"), "คำชี้แจงรายละเอียดโรคและการรักษา");
+    checkRequired(hq7Input, "รายละเอียดโรคและการรักษา");
   }
 
   if (missingSections.size > 0) {
@@ -801,7 +852,36 @@ document.getElementById("btn-app-draft").addEventListener("click", () => {
 
 document.getElementById("btn-app-confirm").addEventListener("click", () => {
   if (!validateApplicationForm()) return;
-  showToast("ยืนยันข้อมูลใบคำขอเอาประกันชีวิตเรียบร้อยแล้ว");
+  try {
+    const sumVals = document.querySelectorAll(".app-summary-strip .app-sum-val");
+    const fullName = (sumVals[0]?.textContent || "").trim();
+    const parts = fullName.replace(/^(นาย|นางสาว|นาง|จ่าสิบโทหญิง)\s*/, "").trim().split(/\s+/);
+    const saved = JSON.parse(localStorage.getItem("spLifeSavedApps") || "[]");
+    const secAddr = document.getElementById("sec-address");
+    const phoneLbl = Array.from(secAddr?.querySelectorAll(".qt-info-label") || []).find((l) => l.textContent.trim() === "โทรศัพท์มือถือ");
+    const phone = phoneLbl?.nextElementSibling?.textContent?.trim() || "-";
+    saved.unshift({
+      refNo: `100167${String(Date.now()).slice(-6)}`,
+      idCard: document.querySelector("#sec-insured .qt-info-value")?.textContent?.trim() || "-",
+      prefix: "",
+      firstName: parts[0] || fullName || "ผู้เอาประกัน",
+      lastName: parts.slice(1).join(" ") || "-",
+      phone,
+      receivedAt: "08/12/2569 13.00",
+      branch: "ศูนย์ราชการเฉลิมพระ...",
+      branchFull: "ศูนย์ราชการเฉลิมพระเกียรติฯ (อาคาร B)",
+      plan: sumVals[1]?.textContent?.trim() || "-",
+      coverage: sumVals[2]?.textContent?.trim() || "-",
+      term: sumVals[3]?.textContent?.trim() || "-",
+      premium: sumVals[4]?.textContent?.trim() || "-",
+      status: "บันทึกใบคำขอ",
+      statusClass: "status-app-save",
+      currentStep: 3,
+      deadlineNote: "รอชำระเงิน",
+    });
+    localStorage.setItem("spLifeSavedApps", JSON.stringify(saved.slice(0, 20)));
+  } catch (_) {}
+  showToast("ยืนยันและบันทึกข้อมูลใบคำขอเอาประกันชีวิตเรียบร้อยแล้ว");
 });
 
 document.querySelectorAll("[data-nav-toast]").forEach((el) => {
@@ -811,74 +891,198 @@ document.querySelectorAll("[data-nav-toast]").forEach((el) => {
   });
 });
 
+function isValidCalendarDateBE(d, m, beY) {
+  const day = Number(d);
+  const month = Number(m);
+  const ceYear = Number(beY) - 543;
+  if (!day || !month || ceYear < 1900 || month < 1 || month > 12) return false;
+  const dt = new Date(ceYear, month - 1, day);
+  return dt.getFullYear() === ceYear && dt.getMonth() === month - 1 && dt.getDate() === day;
+}
+
+function calcAgeFromDobBE(dobStr) {
+  const m = String(dobStr || "").trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return "";
+  const day = Number(m[1]);
+  const month = Number(m[2]);
+  const ceYear = Number(m[3]) - 543;
+  const now = new Date();
+  let age = now.getFullYear() - ceYear;
+  const mDiff = now.getMonth() + 1 - month;
+  if (mDiff < 0 || (mDiff === 0 && now.getDate() < day)) age -= 1;
+  return age >= 0 ? String(age) : "";
+}
+
+function applyApplicationHydration(base, profile) {
+  const ins = profile?.insured || {};
+  const occ = profile?.occupation || {};
+  const addr = profile?.registeredAddress || {};
+  const loan = profile?.loan || {};
+
+  const prefix = ins.prefix || base.prefix || "";
+  const firstName = ins.firstName || base.firstName || "";
+  const lastName = ins.lastName || base.lastName || "";
+  const idCard = ins.idCard || base.idCard || "";
+  const dob = ins.dobBE || base.dob || "";
+  const computedAge = calcAgeFromDobBE(dob);
+  const ageVal = computedAge || ins.age || String(base.age || "").replace(/[^\d]/g, "") || "";
+  const gender = ins.gender || base.gender || "";
+  const phone = base.phone || ins.mobilePhone || "";
+
+  // 1. Top Summary Strip
+  const sumVals = document.querySelectorAll(".app-summary-strip .app-sum-val");
+  const fullName = `${prefix}${firstName} ${lastName}`.trim();
+  if (sumVals[0] && fullName) sumVals[0].textContent = fullName;
+  if (sumVals[1] && base.plan) sumVals[1].textContent = base.plan;
+  if (sumVals[2] && base.coverage) sumVals[2].textContent = base.coverage;
+  if (sumVals[3] && base.term) sumVals[3].textContent = base.term;
+  if (sumVals[4] && base.premium) sumVals[4].textContent = base.premium;
+
+  // 2. Section 1: ข้อมูลผู้เอาประกัน
+  const secInsured = document.getElementById("sec-insured");
+  if (secInsured) {
+    const fieldMap = {
+      "คำนำหน้า": prefix,
+      "ชื่อผู้เอาประกัน": firstName,
+      "นามสกุลผู้เอาประกัน": lastName,
+      "หมายเลขบัตรประชาชน": idCard,
+      "เพศ": gender,
+      "สถานภาพ": ins.maritalStatus || "",
+      "วัน / เดือน / ปี พ.ศ เกิด": dob,
+      "อายุ (ปี)": ageVal ? String(ageVal) : "",
+      "เลขที่บัตรประชาชน": ins.idDocumentNo || idCard,
+    };
+    secInsured.querySelectorAll(".qt-info-label").forEach((lbl) => {
+      const val = fieldMap[lbl.textContent.trim()];
+      const valEl = lbl.nextElementSibling;
+      if (val && valEl?.classList.contains("qt-info-value")) {
+        valEl.textContent = val;
+      }
+    });
+    const natEl = document.getElementById("nationality");
+    if (natEl && ins.nationality) natEl.value = ins.nationality;
+    const expEl = document.getElementById("id-expiry");
+    if (expEl && ins.idExpiryDateBE) expEl.value = ins.idExpiryDateBE;
+  }
+
+  // 3. Section 2: รายละเอียดอาชีพ
+  const occSelect = document.getElementById("occupation-select");
+  if (occSelect && occ.occupationName) {
+    const opt = Array.from(occSelect.options).find((o) => o.textContent.trim() === occ.occupationName.trim());
+    if (opt) occSelect.value = opt.value;
+  }
+  const bizEl = document.getElementById("business-type");
+  const posEl = document.getElementById("job-position");
+  const incEl = document.getElementById("annual-income");
+  if (bizEl && occ.businessType) bizEl.value = occ.businessType;
+  if (posEl && occ.position) posEl.value = occ.position;
+  if (incEl && occ.annualIncome != null) incEl.value = Number(occ.annualIncome).toLocaleString("en-US");
+
+  // 4. Section 3: ที่อยู่ตามทะเบียนบ้าน
+  const secAddr = document.getElementById("sec-address");
+  if (secAddr) {
+    const addrMap = {
+      "จังหวัด": addr.province,
+      "เขต / อำเภอ": addr.district,
+      "แขวง / ตำบล": addr.subdistrict,
+      "รหัสไปรษณีย์": addr.zipcode,
+      "บ้านเลขที่": addr.houseNo,
+      "หมู่": addr.moo,
+      "ชื่อหมู่บ้าน / อาคาร": addr.villageOrBuilding,
+      "ตรอก / ซอย": addr.soi,
+      "ถนน": addr.road,
+      "ประเทศ": addr.country,
+      "โทรศัพท์มือถือ": phone,
+    };
+    secAddr.querySelectorAll(".qt-info-label").forEach((lbl) => {
+      const val = addrMap[lbl.textContent.trim()];
+      const valEl = lbl.nextElementSibling;
+      if (val && valEl?.classList.contains("qt-info-value")) {
+        valEl.textContent = val;
+      }
+    });
+    const emailEl = document.getElementById("email-input");
+    if (emailEl && ins.email) emailEl.value = ins.email;
+  }
+
+  // 5. Section 4: สินเชื่อประกัน
+  const loanContractEl = document.getElementById("loan-contract");
+  if (loanContractEl && (base.loanAcc || loan.loanContractNo)) {
+    loanContractEl.value = base.loanAcc || loan.loanContractNo;
+  }
+
+  // 6. Section 5: ผู้รับผลประโยชน์
+  if (Array.isArray(profile?.beneficiaries) && profile.beneficiaries.length > 0) {
+    beneficiaries.splice(
+      0,
+      beneficiaries.length,
+      ...profile.beneficiaries.map((b) => ({
+        firstName: b.firstName || "",
+        lastName: b.lastName || "",
+        idCard: b.idCard || "",
+        percent: b.percent != null ? String(b.percent) : "",
+        age: b.age != null ? String(b.age) : "",
+        relation: b.relation || "",
+        address: b.address || "",
+      }))
+    );
+    renderBeneficiaries();
+  }
+}
+
 // ============================================================================
 // Edit Mode Hydration (เมื่อกดปุ่ม Edit จากหน้าแรกสำหรับ "สร้างใบคำขอ" / "บันทึกใบคำขอ")
 // ============================================================================
-(function hydrateApplicationEditMode() {
+(async function hydrateApplicationEditMode() {
   const params = new URLSearchParams(window.location.search);
   if (params.get("mode") !== "edit") return;
+  const refParam = params.get("ref") || "";
   let record = null;
   try {
     const raw = sessionStorage.getItem("spLifeEditRecord");
     if (raw) record = JSON.parse(raw);
   } catch (_) {
-    return;
+    record = null;
   }
-  if (!record || (params.get("ref") && record.refNo !== params.get("ref"))) return;
 
-  // 1. Update header subtitle
+  let mockData = null;
+  try {
+    const res = await fetch("./mock-cif-data.json");
+    if (res.ok) mockData = await res.json();
+  } catch (_) {
+    mockData = null;
+  }
+
+  if ((!record || (refParam && record.refNo !== refParam)) && mockData?.indexTransactions) {
+    record = mockData.indexTransactions.find((t) => t.refNo === refParam) || null;
+  }
+  if (!record) return;
+
   const titleEl = document.querySelector(".qt-title");
   const subtitleEl = document.querySelector(".qt-subtitle");
   if (titleEl) titleEl.textContent = "แก้ไขใบคำขอเอาประกันชีวิต";
   if (subtitleEl) subtitleEl.textContent = `หมายเลขรายการ (Ref. No.) : ${record.refNo} · สถานะ : ${record.status}`;
 
-  // 2. Update top sticky summary strip
-  const sumVals = document.querySelectorAll(".app-summary-strip .app-sum-val");
-  const fullName = `${record.prefix || ""}${record.firstName || ""} ${record.lastName || ""}`.trim();
-  if (sumVals[0] && fullName) sumVals[0].textContent = fullName;
-  if (sumVals[1] && record.plan) sumVals[1].textContent = record.plan;
-  if (sumVals[2] && record.coverage) sumVals[2].textContent = record.coverage;
-  if (sumVals[3] && record.term) sumVals[3].textContent = record.term;
-  if (sumVals[4] && record.premium) sumVals[4].textContent = record.premium;
-
-  // 3. Update Section 1 (ข้อมูลผู้เอาประกัน) read-only fields by label text
-  const secInsured = document.getElementById("sec-insured");
-  if (secInsured) {
-    const ageNum = String(record.age || "").replace(/[^\d]/g, "");
-    const fieldMap = {
-      "คำนำหน้า": record.prefix,
-      "ชื่อผู้เอาประกัน": record.firstName,
-      "นามสกุลผู้เอาประกัน": record.lastName,
-      "หมายเลขบัตรประชาชน": record.idCard,
-      "เลขที่บัตรประชาชน": record.idCard,
-      "เพศ": record.gender,
-      "วัน / เดือน / ปี พ.ศ เกิด": record.dob,
-      "อายุ (ปี)": ageNum || record.age,
-    };
-    secInsured.querySelectorAll(".qt-info-label").forEach((lbl) => {
-      const key = lbl.textContent.trim();
-      const valEl = lbl.nextElementSibling;
-      if (fieldMap[key] && valEl?.classList.contains("qt-info-value")) {
-        valEl.textContent = fieldMap[key];
-      }
-    });
-  }
-
-  // 4. Update Phone in Section 3 (ที่อยู่ตามทะเบียนบ้าน)
-  const secAddr = document.getElementById("sec-address");
-  if (secAddr && record.phone) {
-    secAddr.querySelectorAll(".qt-info-label").forEach((lbl) => {
-      if (lbl.textContent.trim() === "โทรศัพท์มือถือ" && lbl.nextElementSibling) {
-        lbl.nextElementSibling.textContent = record.phone;
-      }
-    });
-  }
-
-  // 5. Update Loan contract number
-  const loanContractEl = document.getElementById("loan-contract");
-  if (loanContractEl && record.loanAcc) {
-    loanContractEl.value = record.loanAcc;
-  }
+  const idDigits = String(record.idCard || "").replace(/\D/g, "");
+  const profile = mockData?.cifProfiles?.[idDigits] || null;
+  applyApplicationHydration(record, profile);
 
   showToast(`โหลดข้อมูลรายการ ${record.refNo} สำหรับแก้ไขแล้ว`);
+})();
+
+// ============================================================================
+// Quotation Draft Hydration (เมื่อกดปุ่ม "จัดทำคำขอ" จากหน้า quotation.html)
+// ============================================================================
+(function hydrateFromQuotationDraft() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("mode") === "edit" || params.get("from") !== "quotation") return;
+  let draft = null;
+  try {
+    const raw = sessionStorage.getItem("spLifeDraftApp");
+    if (raw) draft = JSON.parse(raw);
+  } catch (_) {
+    return;
+  }
+  if (!draft) return;
+  applyApplicationHydration(draft, draft.profile || null);
 })();

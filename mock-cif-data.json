@@ -1,0 +1,881 @@
+{
+  "cifProfiles": {
+    "1234567890121": {
+      "insured": {
+        "idCard": "1-2345-67890-12-1",
+        "idCardDigits": "1234567890121",
+        "prefix": "นาย",
+        "firstName": "คนไทย",
+        "lastName": "ใจดี",
+        "gender": "ชาย",
+        "maritalStatus": "โสด",
+        "dobBE": "14/01/2528",
+        "age": 41,
+        "nationality": "ไทย",
+        "idDocumentType": "บัตรประจำตัวประชาชน",
+        "idDocumentNo": "1-2345-67890-12-1",
+        "idExpiryDateBE": "12/08/2570",
+        "isLifetimeId": false,
+        "mobilePhone": "098-123-4567",
+        "email": "khonthai@gmail.com"
+      },
+      "occupation": {
+        "occupationName": "เกษตรกร (ชาวไร่, ชาวนา, และเลี้ยงสัตว์ที่ไม่ใช่สัตว์อันตราย )",
+        "businessType": "ทำการเกษตร",
+        "position": "เจ้าของกิจการ",
+        "annualIncome": 360000
+      },
+      "registeredAddress": {
+        "houseNo": "88",
+        "moo": "-",
+        "villageOrBuilding": "-",
+        "soi": "-",
+        "road": "เพชรบุรีตัดใหม่",
+        "subdistrict": "จตุจักร",
+        "district": "จตุจักร",
+        "province": "กรุงเทพมหานคร",
+        "zipcode": "10900",
+        "country": "ไทย"
+      },
+      "loan": {
+        "loanAccountNo": "012345678901",
+        "loanContractNo": "6826549",
+        "coBorrower": "no",
+        "coInsured": "no"
+      },
+      "beneficiaries": [
+        {
+          "firstName": "นางสุดสวย",
+          "lastName": "ใจดี",
+          "idCard": "",
+          "percent": 100,
+          "age": 62,
+          "relation": "มารดา",
+          "address": "17/4 หมู่ 5 ถนนรามคำแหง แขวงราษฎร์พัฒนา เขตสะพานสูง กรุงเทพมหานคร"
+        }
+      ]
+    },
+    "6521910944895": {
+      "insured": {
+        "idCard": "6-5219-10944-89-5",
+        "idCardDigits": "6521910944895",
+        "prefix": "จ่าสิบโทหญิง",
+        "firstName": "สุนิสร",
+        "lastName": "ศิลาดี",
+        "gender": "หญิง",
+        "maritalStatus": "โสด",
+        "dobBE": "01/05/2532",
+        "age": 37,
+        "nationality": "ไทย",
+        "idDocumentType": "บัตรประจำตัวประชาชน",
+        "idDocumentNo": "6-5219-10944-89-5",
+        "idExpiryDateBE": "15/09/2572",
+        "isLifetimeId": false,
+        "mobilePhone": "089-456-7890",
+        "email": "sunisorn@example.com"
+      },
+      "occupation": {
+        "occupationName": "ข้าราชการ / พนักงานรัฐวิสาหกิจ",
+        "businessType": "รับราชการทหาร",
+        "position": "จ่าสิบโทหญิง",
+        "annualIncome": 420000
+      },
+      "registeredAddress": {
+        "houseNo": "123/4",
+        "moo": "2",
+        "villageOrBuilding": "-",
+        "soi": "ลาดพร้าว 15",
+        "road": "ลาดพร้าว",
+        "subdistrict": "จอมพล",
+        "district": "จตุจักร",
+        "province": "กรุงเทพมหานคร",
+        "zipcode": "10900",
+        "country": "ไทย"
+      },
+      "loan": {
+        "loanAccountNo": "098765432101",
+        "loanContractNo": "6826550",
+        "coBorrower": "no",
+        "coInsured": "no"
+      },
+      "beneficiaries": [
+        {
+          "firstName": "นายสมชาย",
+          "lastName": "ศิลาดี",
+          "idCard": "",
+          "percent": 100,
+          "age": 64,
+          "relation": "บิดา",
+          "address": "123/4 หมู่ 2 ซอยลาดพร้าว 15 แขวงจอมพล เขตจตุจักร กรุงเทพมหานคร"
+        }
+      ]
+    },
+    "1100100008011": {
+      "insured": {
+        "idCard": "1-1001-00008-01-1",
+        "idCardDigits": "1100100008011",
+        "prefix": "นาย",
+        "firstName": "กิตติพงศ์",
+        "lastName": "วัฒนศิริกุลไพศาล",
+        "gender": "ชาย",
+        "maritalStatus": "สมรส",
+        "dobBE": "12/03/2530",
+        "age": 39,
+        "nationality": "ไทย",
+        "idDocumentType": "บัตรประจำตัวประชาชน",
+        "idDocumentNo": "1-1001-00008-01-1",
+        "idExpiryDateBE": "15/09/2574",
+        "isLifetimeId": false,
+        "mobilePhone": "061-639-9191",
+        "email": "quote-2026112400008@example.com"
+      },
+      "occupation": {
+        "occupationName": "เกษตรกร (ชาวไร่, ชาวนา, และเลี้ยงสัตว์ที่ไม่ใช่สัตว์อันตราย )",
+        "businessType": "ทำการเกษตร",
+        "position": "เจ้าของกิจการ",
+        "annualIncome": 360000
+      },
+      "registeredAddress": {
+        "houseNo": "88",
+        "moo": "-",
+        "villageOrBuilding": "-",
+        "soi": "-",
+        "road": "แจ้งวัฒนะ",
+        "subdistrict": "ทุ่งสองห้อง",
+        "district": "หลักสี่",
+        "province": "กรุงเทพมหานคร",
+        "zipcode": "10210",
+        "country": "ไทย"
+      },
+      "loan": {
+        "loanAccountNo": "012345678908",
+        "loanContractNo": "6826549",
+        "coBorrower": "no",
+        "coInsured": "no"
+      },
+      "beneficiaries": [
+        {
+          "firstName": "นางสุดสวย",
+          "lastName": "วัฒนศิริกุลไพศาล",
+          "idCard": "",
+          "percent": 100,
+          "age": 60,
+          "relation": "มารดา",
+          "address": "88 ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง เขตหลักสี่ กรุงเทพมหานคร"
+        }
+      ]
+    },
+    "1100100020034": {
+      "insured": {
+        "idCard": "1-1001-00020-03-4",
+        "idCardDigits": "1100100020034",
+        "prefix": "นาย",
+        "firstName": "พงศกร",
+        "lastName": "สุวรรณวัฒนไพศาลกุล",
+        "gender": "ชาย",
+        "maritalStatus": "สมรส",
+        "dobBE": "19/07/2529",
+        "age": 40,
+        "nationality": "ไทย",
+        "idDocumentType": "บัตรประจำตัวประชาชน",
+        "idDocumentNo": "1-1001-00020-03-4",
+        "idExpiryDateBE": "15/09/2574",
+        "isLifetimeId": false,
+        "mobilePhone": "090-567-8901",
+        "email": "100167000020@example.com"
+      },
+      "occupation": {
+        "occupationName": "เกษตรกร (ชาวไร่, ชาวนา, และเลี้ยงสัตว์ที่ไม่ใช่สัตว์อันตราย )",
+        "businessType": "ทำการเกษตร",
+        "position": "เจ้าของกิจการ",
+        "annualIncome": 360000
+      },
+      "registeredAddress": {
+        "houseNo": "88",
+        "moo": "-",
+        "villageOrBuilding": "-",
+        "soi": "-",
+        "road": "แจ้งวัฒนะ",
+        "subdistrict": "ทุ่งสองห้อง",
+        "district": "หลักสี่",
+        "province": "กรุงเทพมหานคร",
+        "zipcode": "10210",
+        "country": "ไทย"
+      },
+      "loan": {
+        "loanAccountNo": "012345678920",
+        "loanContractNo": "6826549",
+        "coBorrower": "no",
+        "coInsured": "no"
+      },
+      "beneficiaries": [
+        {
+          "firstName": "นางสุดสวย",
+          "lastName": "สุวรรณวัฒนไพศาลกุล",
+          "idCard": "",
+          "percent": 100,
+          "age": 60,
+          "relation": "มารดา",
+          "address": "88 ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง เขตหลักสี่ กรุงเทพมหานคร"
+        }
+      ]
+    },
+    "1100100024045": {
+      "insured": {
+        "idCard": "1-1001-00024-04-5",
+        "idCardDigits": "1100100024045",
+        "prefix": "นางสาว",
+        "firstName": "ชญานิศา",
+        "lastName": "ธนสิริวัฒนากร",
+        "gender": "หญิง",
+        "maritalStatus": "สมรส",
+        "dobBE": "08/11/2534",
+        "age": 35,
+        "nationality": "ไทย",
+        "idDocumentType": "บัตรประจำตัวประชาชน",
+        "idDocumentNo": "1-1001-00024-04-5",
+        "idExpiryDateBE": "15/09/2574",
+        "isLifetimeId": false,
+        "mobilePhone": "060-678-9012",
+        "email": "100167000024@example.com"
+      },
+      "occupation": {
+        "occupationName": "เกษตรกร (ชาวไร่, ชาวนา, และเลี้ยงสัตว์ที่ไม่ใช่สัตว์อันตราย )",
+        "businessType": "ทำการเกษตร",
+        "position": "เจ้าของกิจการ",
+        "annualIncome": 360000
+      },
+      "registeredAddress": {
+        "houseNo": "88",
+        "moo": "-",
+        "villageOrBuilding": "-",
+        "soi": "-",
+        "road": "แจ้งวัฒนะ",
+        "subdistrict": "ทุ่งสองห้อง",
+        "district": "หลักสี่",
+        "province": "กรุงเทพมหานคร",
+        "zipcode": "10210",
+        "country": "ไทย"
+      },
+      "loan": {
+        "loanAccountNo": "012345678924",
+        "loanContractNo": "6826549",
+        "coBorrower": "no",
+        "coInsured": "no"
+      },
+      "beneficiaries": [
+        {
+          "firstName": "นางสุดสวย",
+          "lastName": "ธนสิริวัฒนากร",
+          "idCard": "",
+          "percent": 100,
+          "age": 60,
+          "relation": "มารดา",
+          "address": "88 ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง เขตหลักสี่ กรุงเทพมหานคร"
+        }
+      ]
+    },
+    "1100100032056": {
+      "insured": {
+        "idCard": "1-1001-00032-05-6",
+        "idCardDigits": "1100100032056",
+        "prefix": "นาย",
+        "firstName": "ธีรภัทร",
+        "lastName": "มหัทธนวรากุลไพศาล",
+        "gender": "ชาย",
+        "maritalStatus": "สมรส",
+        "dobBE": "22/02/2528",
+        "age": 41,
+        "nationality": "ไทย",
+        "idDocumentType": "บัตรประจำตัวประชาชน",
+        "idDocumentNo": "1-1001-00032-05-6",
+        "idExpiryDateBE": "15/09/2574",
+        "isLifetimeId": false,
+        "mobilePhone": "080-789-0123",
+        "email": "100167000032@example.com"
+      },
+      "occupation": {
+        "occupationName": "เกษตรกร (ชาวไร่, ชาวนา, และเลี้ยงสัตว์ที่ไม่ใช่สัตว์อันตราย )",
+        "businessType": "ทำการเกษตร",
+        "position": "เจ้าของกิจการ",
+        "annualIncome": 360000
+      },
+      "registeredAddress": {
+        "houseNo": "88",
+        "moo": "-",
+        "villageOrBuilding": "-",
+        "soi": "-",
+        "road": "แจ้งวัฒนะ",
+        "subdistrict": "ทุ่งสองห้อง",
+        "district": "หลักสี่",
+        "province": "กรุงเทพมหานคร",
+        "zipcode": "10210",
+        "country": "ไทย"
+      },
+      "loan": {
+        "loanAccountNo": "012345678932",
+        "loanContractNo": "6826549",
+        "coBorrower": "no",
+        "coInsured": "no"
+      },
+      "beneficiaries": [
+        {
+          "firstName": "นางสุดสวย",
+          "lastName": "มหัทธนวรากุลไพศาล",
+          "idCard": "",
+          "percent": 100,
+          "age": 60,
+          "relation": "มารดา",
+          "address": "88 ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง เขตหลักสี่ กรุงเทพมหานคร"
+        }
+      ]
+    },
+    "1100100012067": {
+      "insured": {
+        "idCard": "1-1001-00012-06-7",
+        "idCardDigits": "1100100012067",
+        "prefix": "นางสาว",
+        "firstName": "ณัฐกานต์",
+        "lastName": "ศิริวัฒนเมธากุล",
+        "gender": "หญิง",
+        "maritalStatus": "สมรส",
+        "dobBE": "14/09/2533",
+        "age": 36,
+        "nationality": "ไทย",
+        "idDocumentType": "บัตรประจำตัวประชาชน",
+        "idDocumentNo": "1-1001-00012-06-7",
+        "idExpiryDateBE": "15/09/2574",
+        "isLifetimeId": false,
+        "mobilePhone": "090-234-5678",
+        "email": "quote-2026112400012@example.com"
+      },
+      "occupation": {
+        "occupationName": "เกษตรกร (ชาวไร่, ชาวนา, และเลี้ยงสัตว์ที่ไม่ใช่สัตว์อันตราย )",
+        "businessType": "ทำการเกษตร",
+        "position": "เจ้าของกิจการ",
+        "annualIncome": 360000
+      },
+      "registeredAddress": {
+        "houseNo": "88",
+        "moo": "-",
+        "villageOrBuilding": "-",
+        "soi": "-",
+        "road": "แจ้งวัฒนะ",
+        "subdistrict": "ทุ่งสองห้อง",
+        "district": "หลักสี่",
+        "province": "กรุงเทพมหานคร",
+        "zipcode": "10210",
+        "country": "ไทย"
+      },
+      "loan": {
+        "loanAccountNo": "012345678912",
+        "loanContractNo": "6826549",
+        "coBorrower": "no",
+        "coInsured": "no"
+      },
+      "beneficiaries": [
+        {
+          "firstName": "นางสุดสวย",
+          "lastName": "ศิริวัฒนเมธากุล",
+          "idCard": "",
+          "percent": 100,
+          "age": 60,
+          "relation": "มารดา",
+          "address": "88 ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง เขตหลักสี่ กรุงเทพมหานคร"
+        }
+      ]
+    },
+    "1100100038078": {
+      "insured": {
+        "idCard": "1-1001-00038-07-8",
+        "idCardDigits": "1100100038078",
+        "prefix": "นางสาว",
+        "firstName": "กัญญาวีร์",
+        "lastName": "พิพัฒน์ศิริวัฒนกุล",
+        "gender": "หญิง",
+        "maritalStatus": "สมรส",
+        "dobBE": "03/06/2531",
+        "age": 38,
+        "nationality": "ไทย",
+        "idDocumentType": "บัตรประจำตัวประชาชน",
+        "idDocumentNo": "1-1001-00038-07-8",
+        "idExpiryDateBE": "15/09/2574",
+        "isLifetimeId": false,
+        "mobilePhone": "095-890-1234",
+        "email": "100167000038@example.com"
+      },
+      "occupation": {
+        "occupationName": "เกษตรกร (ชาวไร่, ชาวนา, และเลี้ยงสัตว์ที่ไม่ใช่สัตว์อันตราย )",
+        "businessType": "ทำการเกษตร",
+        "position": "เจ้าของกิจการ",
+        "annualIncome": 360000
+      },
+      "registeredAddress": {
+        "houseNo": "88",
+        "moo": "-",
+        "villageOrBuilding": "-",
+        "soi": "-",
+        "road": "แจ้งวัฒนะ",
+        "subdistrict": "ทุ่งสองห้อง",
+        "district": "หลักสี่",
+        "province": "กรุงเทพมหานคร",
+        "zipcode": "10210",
+        "country": "ไทย"
+      },
+      "loan": {
+        "loanAccountNo": "012345678938",
+        "loanContractNo": "6826549",
+        "coBorrower": "no",
+        "coInsured": "no"
+      },
+      "beneficiaries": [
+        {
+          "firstName": "นางสุดสวย",
+          "lastName": "พิพัฒน์ศิริวัฒนกุล",
+          "idCard": "",
+          "percent": 100,
+          "age": 60,
+          "relation": "มารดา",
+          "address": "88 ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง เขตหลักสี่ กรุงเทพมหานคร"
+        }
+      ]
+    },
+    "1100100044089": {
+      "insured": {
+        "idCard": "1-1001-00044-08-9",
+        "idCardDigits": "1100100044089",
+        "prefix": "นาย",
+        "firstName": "ณัฐพงศ์",
+        "lastName": "อัครมหาธนทรัพย์กุล",
+        "gender": "ชาย",
+        "maritalStatus": "สมรส",
+        "dobBE": "27/12/2526",
+        "age": 42,
+        "nationality": "ไทย",
+        "idDocumentType": "บัตรประจำตัวประชาชน",
+        "idDocumentNo": "1-1001-00044-08-9",
+        "idExpiryDateBE": "15/09/2574",
+        "isLifetimeId": false,
+        "mobilePhone": "063-901-2345",
+        "email": "100167000044@example.com"
+      },
+      "occupation": {
+        "occupationName": "เกษตรกร (ชาวไร่, ชาวนา, และเลี้ยงสัตว์ที่ไม่ใช่สัตว์อันตราย )",
+        "businessType": "ทำการเกษตร",
+        "position": "เจ้าของกิจการ",
+        "annualIncome": 360000
+      },
+      "registeredAddress": {
+        "houseNo": "88",
+        "moo": "-",
+        "villageOrBuilding": "-",
+        "soi": "-",
+        "road": "แจ้งวัฒนะ",
+        "subdistrict": "ทุ่งสองห้อง",
+        "district": "หลักสี่",
+        "province": "กรุงเทพมหานคร",
+        "zipcode": "10210",
+        "country": "ไทย"
+      },
+      "loan": {
+        "loanAccountNo": "012345678944",
+        "loanContractNo": "6826549",
+        "coBorrower": "no",
+        "coInsured": "no"
+      },
+      "beneficiaries": [
+        {
+          "firstName": "นางสุดสวย",
+          "lastName": "อัครมหาธนทรัพย์กุล",
+          "idCard": "",
+          "percent": 100,
+          "age": 60,
+          "relation": "มารดา",
+          "address": "88 ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง เขตหลักสี่ กรุงเทพมหานคร"
+        }
+      ]
+    },
+    "1100100042090": {
+      "insured": {
+        "idCard": "1-1001-00042-09-0",
+        "idCardDigits": "1100100042090",
+        "prefix": "นาย",
+        "firstName": "ธนภัทร",
+        "lastName": "เจริญทรัพย์วัฒนานนท์",
+        "gender": "ชาย",
+        "maritalStatus": "สมรส",
+        "dobBE": "05/04/2527",
+        "age": 42,
+        "nationality": "ไทย",
+        "idDocumentType": "บัตรประจำตัวประชาชน",
+        "idDocumentNo": "1-1001-00042-09-0",
+        "idExpiryDateBE": "15/09/2574",
+        "isLifetimeId": false,
+        "mobilePhone": "065-345-6789",
+        "email": "100167000042@example.com"
+      },
+      "occupation": {
+        "occupationName": "เกษตรกร (ชาวไร่, ชาวนา, และเลี้ยงสัตว์ที่ไม่ใช่สัตว์อันตราย )",
+        "businessType": "ทำการเกษตร",
+        "position": "เจ้าของกิจการ",
+        "annualIncome": 360000
+      },
+      "registeredAddress": {
+        "houseNo": "88",
+        "moo": "-",
+        "villageOrBuilding": "-",
+        "soi": "-",
+        "road": "แจ้งวัฒนะ",
+        "subdistrict": "ทุ่งสองห้อง",
+        "district": "หลักสี่",
+        "province": "กรุงเทพมหานคร",
+        "zipcode": "10210",
+        "country": "ไทย"
+      },
+      "loan": {
+        "loanAccountNo": "012345678942",
+        "loanContractNo": "6826549",
+        "coBorrower": "no",
+        "coInsured": "no"
+      },
+      "beneficiaries": [
+        {
+          "firstName": "นางสุดสวย",
+          "lastName": "เจริญทรัพย์วัฒนานนท์",
+          "idCard": "",
+          "percent": 100,
+          "age": 60,
+          "relation": "มารดา",
+          "address": "88 ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง เขตหลักสี่ กรุงเทพมหานคร"
+        }
+      ]
+    },
+    "1100100018101": {
+      "insured": {
+        "idCard": "1-1001-00018-10-1",
+        "idCardDigits": "1100100018101",
+        "prefix": "นางสาว",
+        "firstName": "สิริกัญญา",
+        "lastName": "วรเศรษฐธนวัฒนานนท์",
+        "gender": "หญิง",
+        "maritalStatus": "สมรส",
+        "dobBE": "17/08/2525",
+        "age": 44,
+        "nationality": "ไทย",
+        "idDocumentType": "บัตรประจำตัวประชาชน",
+        "idDocumentNo": "1-1001-00018-10-1",
+        "idExpiryDateBE": "15/09/2574",
+        "isLifetimeId": false,
+        "mobilePhone": "090-234-5678",
+        "email": "100167000018@example.com"
+      },
+      "occupation": {
+        "occupationName": "เกษตรกร (ชาวไร่, ชาวนา, และเลี้ยงสัตว์ที่ไม่ใช่สัตว์อันตราย )",
+        "businessType": "ทำการเกษตร",
+        "position": "เจ้าของกิจการ",
+        "annualIncome": 360000
+      },
+      "registeredAddress": {
+        "houseNo": "88",
+        "moo": "-",
+        "villageOrBuilding": "-",
+        "soi": "-",
+        "road": "แจ้งวัฒนะ",
+        "subdistrict": "ทุ่งสองห้อง",
+        "district": "หลักสี่",
+        "province": "กรุงเทพมหานคร",
+        "zipcode": "10210",
+        "country": "ไทย"
+      },
+      "loan": {
+        "loanAccountNo": "012345678918",
+        "loanContractNo": "6826549",
+        "coBorrower": "no",
+        "coInsured": "no"
+      },
+      "beneficiaries": [
+        {
+          "firstName": "นางสุดสวย",
+          "lastName": "วรเศรษฐธนวัฒนานนท์",
+          "idCard": "",
+          "percent": 100,
+          "age": 60,
+          "relation": "มารดา",
+          "address": "88 ถนนแจ้งวัฒนะ แขวงทุ่งสองห้อง เขตหลักสี่ กรุงเทพมหานคร"
+        }
+      ]
+    }
+  },
+  "indexTransactions": [
+    {
+      "refNo": "QUOTE-2026112400008",
+      "idCard": "1-1001-00008-01-1",
+      "prefix": "นาย",
+      "firstName": "กิตติพงศ์",
+      "lastName": "วัฒนศิริกุลไพศาล",
+      "gender": "ชาย",
+      "dob": "12/03/2530",
+      "age": "39 ปี",
+      "phone": "061-639-9191",
+      "loanAcc": "012345678908",
+      "receivedAt": "26/11/2569 15.39",
+      "branch": "ศูนย์ราชการเฉลิมพระ...",
+      "branchFull": "ศูนย์ราชการเฉลิมพระเกียรติฯ (อาคาร B)",
+      "insurer": "บมจ. ไทยประกันชีวิต",
+      "plan": "MLTA – โครงการประกันชีวิตสินเชื่อแบบทุนคงที่ (คุ้มครองสินเชื่อระยะยาว)",
+      "coverage": "200,000.00",
+      "term": "5 ปี",
+      "premium": "7,200.00",
+      "broker": "นายสมหมาย ใจกล้า",
+      "brokerLic": "620300513",
+      "paymentMethod": "ชำระโดยหักจากบัญชีเงินฝาก (SPIN) เลขที่ 000111333445",
+      "status": "สร้างใบเสนอราคา",
+      "statusClass": "status-quote",
+      "currentStep": 1,
+      "deadlineNote": "รอจัดทำใบคำขอ"
+    },
+    {
+      "refNo": "100167000017",
+      "idCard": "6-5219-10944-89-5",
+      "prefix": "นางสาว",
+      "firstName": "ปภาวรินทร์",
+      "lastName": "รัตนมหาศิริกุล",
+      "gender": "หญิง",
+      "dob": "01/05/2532",
+      "age": "37 ปี",
+      "phone": "080-456-7890",
+      "loanAcc": "012345678917",
+      "receivedAt": "26/11/2569 15.39",
+      "branch": "ศูนย์ราชการเฉลิมพระ...",
+      "branchFull": "ศูนย์ราชการเฉลิมพระเกียรติฯ (อาคาร B)",
+      "insurer": "อาคเนย์ประกันชีวิต",
+      "plan": "MLTA – โครงการประกันชีวิตสินเชื่อแบบทุนคงที่ (คุ้มครองสินเชื่อระยะยาว)",
+      "coverage": "500,000.00",
+      "term": "10 ปี",
+      "premium": "36,000.00",
+      "broker": "นายประเทือง บริรักษ์ตังกุล",
+      "brokerLic": "6703002077",
+      "paymentMethod": "ชำระโดยหักจากบัญชีเงินฝาก (SPIN) เลขที่ 102064375001",
+      "status": "สร้างใบคำขอ",
+      "statusClass": "status-app-create",
+      "currentStep": 5,
+      "deadlineNote": "เหลือ 2 วัน · ครบกำหนด 4 ธ.ค. 2569"
+    },
+    {
+      "refNo": "100167000020",
+      "idCard": "1-1001-00020-03-4",
+      "prefix": "นาย",
+      "firstName": "พงศกร",
+      "lastName": "สุวรรณวัฒนไพศาลกุล",
+      "gender": "ชาย",
+      "dob": "19/07/2529",
+      "age": "40 ปี",
+      "phone": "090-567-8901",
+      "loanAcc": "012345678920",
+      "receivedAt": "26/11/2569 15.39",
+      "branch": "ศูนย์ราชการเฉลิมพระ...",
+      "branchFull": "ศูนย์ราชการเฉลิมพระเกียรติฯ (อาคาร B)",
+      "insurer": "เมืองไทยประกันชีวิต",
+      "plan": "MRTA – โครงการประกันชีวิตสินเชื่อแบบทุนลดลง",
+      "coverage": "300,000.00",
+      "term": "5 ปี",
+      "premium": "8,700.00",
+      "broker": "นายสิทธิกร แก้วราเขียว",
+      "brokerLic": "6603011166",
+      "paymentMethod": "ชำระผ่านระบบ Frontend Payment ภายใน 60 วัน",
+      "status": "บันทึกใบคำขอ",
+      "statusClass": "status-app-save",
+      "currentStep": 3,
+      "deadlineNote": "รอชำระเงิน"
+    },
+    {
+      "refNo": "100167000024",
+      "idCard": "1-1001-00024-04-5",
+      "prefix": "นางสาว",
+      "firstName": "ชญานิศา",
+      "lastName": "ธนสิริวัฒนากร",
+      "gender": "หญิง",
+      "dob": "08/11/2534",
+      "age": "35 ปี",
+      "phone": "060-678-9012",
+      "loanAcc": "012345678924",
+      "receivedAt": "26/11/2569 15.39",
+      "branch": "ศูนย์ราชการเฉลิมพระ...",
+      "branchFull": "ศูนย์ราชการเฉลิมพระเกียรติฯ (อาคาร B)",
+      "insurer": "ไทยสมุทรประกันชีวิต",
+      "plan": "MLTA – โครงการประกันชีวิตสินเชื่อแบบทุนคงที่ (คุ้มครองสินเชื่อระยะยาว)",
+      "coverage": "100,000.00",
+      "term": "5 ปี",
+      "premium": "3,600.00",
+      "broker": "นางดวงนภา ศักดิ์ภักดี",
+      "brokerLic": "6703011964",
+      "paymentMethod": "ชำระผ่านระบบ Frontend Payment ภายใน 60 วัน",
+      "status": "ยกเลิกใบคำขอ",
+      "statusClass": "status-cancel",
+      "currentStep": 3,
+      "deadlineNote": "ยกเลิกรายการแล้ว"
+    },
+    {
+      "refNo": "100167000032",
+      "idCard": "1-1001-00032-05-6",
+      "prefix": "นาย",
+      "firstName": "ธีรภัทร",
+      "lastName": "มหัทธนวรากุลไพศาล",
+      "gender": "ชาย",
+      "dob": "22/02/2528",
+      "age": "41 ปี",
+      "phone": "080-789-0123",
+      "loanAcc": "012345678932",
+      "receivedAt": "26/11/2569 15.39",
+      "branch": "ศูนย์ราชการเฉลิมพระ...",
+      "branchFull": "ศูนย์ราชการเฉลิมพระเกียรติฯ (อาคาร B)",
+      "insurer": "อาคเนย์ประกันชีวิต",
+      "plan": "MLTA – โครงการประกันชีวิตสินเชื่อแบบทุนคงที่ (คุ้มครองสินเชื่อระยะยาว)",
+      "coverage": "400,000.00",
+      "term": "5 ปี",
+      "premium": "14,400.00",
+      "broker": "นายสมหมาย ใจกล้า",
+      "brokerLic": "620300513",
+      "paymentMethod": "ชำระโดยหักจากบัญชีเงินฝาก (SPIN) เลขที่ 027175084694",
+      "status": "ชำระเงินแล้ว",
+      "statusClass": "status-paid",
+      "currentStep": 4,
+      "deadlineNote": "ชำระวันที่ 27 พ.ย. 2569"
+    },
+    {
+      "refNo": "QUOTE-2026112400012",
+      "idCard": "1-1001-00012-06-7",
+      "prefix": "นางสาว",
+      "firstName": "ณัฐกานต์",
+      "lastName": "ศิริวัฒนเมธากุล",
+      "gender": "หญิง",
+      "dob": "14/09/2533",
+      "age": "36 ปี",
+      "phone": "090-234-5678",
+      "loanAcc": "012345678912",
+      "receivedAt": "26/11/2569 15.39",
+      "branch": "ศูนย์ราชการเฉลิมพระ...",
+      "branchFull": "ศูนย์ราชการเฉลิมพระเกียรติฯ (อาคาร B)",
+      "insurer": "บมจ. ไทยประกันชีวิต",
+      "plan": "MRTA – โครงการประกันชีวิตสินเชื่อแบบทุนลดลง",
+      "coverage": "250,000.00",
+      "term": "10 ปี",
+      "premium": "14,500.00",
+      "broker": "นายประเทือง บริรักษ์ตังกุล",
+      "brokerLic": "6703002077",
+      "paymentMethod": "ชำระผ่านระบบ Frontend Payment ภายใน 60 วัน",
+      "status": "สร้างใบเสนอราคา",
+      "statusClass": "status-quote",
+      "currentStep": 1,
+      "deadlineNote": "รอจัดทำใบคำขอ"
+    },
+    {
+      "refNo": "100167000038",
+      "idCard": "1-1001-00038-07-8",
+      "prefix": "นางสาว",
+      "firstName": "กัญญาวีร์",
+      "lastName": "พิพัฒน์ศิริวัฒนกุล",
+      "gender": "หญิง",
+      "dob": "03/06/2531",
+      "age": "38 ปี",
+      "phone": "095-890-1234",
+      "loanAcc": "012345678938",
+      "receivedAt": "26/11/2569 15.39",
+      "branch": "ศูนย์ราชการเฉลิมพระ...",
+      "branchFull": "ศูนย์ราชการเฉลิมพระเกียรติฯ (อาคาร B)",
+      "insurer": "อาคเนย์ประกันชีวิต",
+      "plan": "MLTA – โครงการประกันชีวิตสินเชื่อแบบทุนคงที่ (คุ้มครองสินเชื่อระยะยาว)",
+      "coverage": "150,000.00",
+      "term": "5 ปี",
+      "premium": "5,400.00",
+      "broker": "นายสิทธิกร แก้วราเขียว",
+      "brokerLic": "6603011166",
+      "paymentMethod": "ชำระโดยหักจากบัญชีเงินฝาก (SPIN) เลขที่ 713864778900",
+      "status": "รอใบคำขอ",
+      "statusClass": "status-waiting",
+      "currentStep": 5,
+      "deadlineNote": "เหลือ 2 วัน · ครบกำหนด 4 ธ.ค. 2569"
+    },
+    {
+      "refNo": "100167000044",
+      "idCard": "1-1001-00044-08-9",
+      "prefix": "นาย",
+      "firstName": "ณัฐพงศ์",
+      "lastName": "อัครมหาธนทรัพย์กุล",
+      "gender": "ชาย",
+      "dob": "27/12/2526",
+      "age": "42 ปี",
+      "phone": "063-901-2345",
+      "loanAcc": "012345678944",
+      "receivedAt": "26/11/2569 15.39",
+      "branch": "ศูนย์ราชการเฉลิมพระ...",
+      "branchFull": "ศูนย์ราชการเฉลิมพระเกียรติฯ (อาคาร B)",
+      "insurer": "เมืองไทยประกันชีวิต",
+      "plan": "MLTA – โครงการประกันชีวิตสินเชื่อแบบทุนคงที่ (คุ้มครองสินเชื่อระยะยาว)",
+      "coverage": "600,000.00",
+      "term": "10 ปี",
+      "premium": "43,200.00",
+      "broker": "นายสมหมาย ใจกล้า",
+      "brokerLic": "620300513",
+      "paymentMethod": "ชำระโดยหักจากบัญชีเงินฝาก (SPIN) เลขที่ 000111333445",
+      "status": "บริษัทรับใบคำขอ",
+      "statusClass": "status-received",
+      "currentStep": 6,
+      "deadlineNote": "อยู่ระหว่างพิจารณารับประกัน"
+    },
+    {
+      "refNo": "100167000042",
+      "idCard": "1-1001-00042-09-0",
+      "prefix": "นาย",
+      "firstName": "ธนภัทร",
+      "lastName": "เจริญทรัพย์วัฒนานนท์",
+      "gender": "ชาย",
+      "dob": "05/04/2527",
+      "age": "42 ปี",
+      "phone": "065-345-6789",
+      "loanAcc": "012345678942",
+      "receivedAt": "26/11/2569 15.39",
+      "branch": "ศูนย์ราชการเฉลิมพระ...",
+      "branchFull": "ศูนย์ราชการเฉลิมพระเกียรติฯ (อาคาร B)",
+      "insurer": "ไทยสมุทรประกันชีวิต",
+      "plan": "MLTA – โครงการประกันชีวิตสินเชื่อแบบทุนคงที่ (คุ้มครองสินเชื่อระยะยาว)",
+      "coverage": "1,000,000.00",
+      "term": "5 ปี",
+      "premium": "36,000.00",
+      "broker": "นางดวงนภา ศักดิ์ภักดี",
+      "brokerLic": "6703011964",
+      "paymentMethod": "ชำระผ่านระบบ Frontend Payment ภายใน 60 วัน",
+      "status": "อนุมัติกรมธรรม์",
+      "statusClass": "status-approved",
+      "currentStep": 7,
+      "deadlineNote": "เลขกรมธรรม์ 69-00142"
+    },
+    {
+      "refNo": "100167000018",
+      "idCard": "1-1001-00018-10-1",
+      "prefix": "นางสาว",
+      "firstName": "สิริกัญญา",
+      "lastName": "วรเศรษฐธนวัฒนานนท์",
+      "gender": "หญิง",
+      "dob": "17/08/2525",
+      "age": "44 ปี",
+      "phone": "090-234-5678",
+      "loanAcc": "012345678918",
+      "receivedAt": "26/11/2569 15.39",
+      "branch": "ศูนย์ราชการเฉลิมพระ...",
+      "branchFull": "ศูนย์ราชการเฉลิมพระเกียรติฯ (อาคาร B)",
+      "insurer": "บมจ. ไทยประกันชีวิต",
+      "plan": "MRTA – โครงการประกันชีวิตสินเชื่อแบบทุนลดลง",
+      "coverage": "350,000.00",
+      "term": "10 ปี",
+      "premium": "20,300.00",
+      "broker": "นายประเทือง บริรักษ์ตังกุล",
+      "brokerLic": "6703002077",
+      "paymentMethod": "ชำระผ่านระบบ Frontend Payment ภายใน 60 วัน",
+      "status": "ไม่อนุมัติกรมธรรม์",
+      "statusClass": "status-rejected",
+      "currentStep": 7,
+      "deadlineNote": "ไม่ผ่านเกณฑ์พิจารณารับประกัน"
+    }
+  ]
+}

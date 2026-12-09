@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261205b" />
+  <link rel="stylesheet" href="./styles.css?v=20261208h" />
 </head>
 <body>
   <!-- Top Navigation Header -->
@@ -60,8 +60,8 @@
     <!-- Title Row -->
     <div class="qt-title-row">
       <div>
-        <h1 class="page-title qt-title">คำนวณเบี้ย</h1>
-        <p class="qt-subtitle">ระบุข้อมูลเพื่อคำนวณเบี้ยประกันภัย</p>
+        <h1 class="page-title qt-title">สร้างใบเสนอราคา</h1>
+        <p class="qt-subtitle">ระบุข้อมูลและรายละเอียดเพื่อสร้างใบเสนอราคา</p>
       </div>
       <div class="qt-top-links">
         <button type="button" class="qt-link-btn" id="btn-market-conduct">
@@ -122,12 +122,13 @@
             <div class="qt-grid-3-calc">
               <div class="qt-field">
                 <label for="coverage-amount" class="qt-label">ทุนประกัน (บาท)<span class="req">*</span></label>
-                <input type="text" id="coverage-amount" class="qt-control qt-control-cream" value="100,000" />
+                <input type="text" id="coverage-amount" class="qt-control qt-control-cream" value="" placeholder="กรุณากรอก" />
               </div>
               <div class="qt-field">
                 <label for="coverage-term" class="qt-label">ระยะเวลาคุ้มครอง<span class="req">*</span></label>
                 <select id="coverage-term" class="qt-control">
-                  <option value="5" selected>5 ปี</option>
+                  <option value="" selected>กรุณาเลือก</option>
+                  <option value="5">5 ปี</option>
                   <option value="10">10 ปี</option>
                   <option value="15">15 ปี</option>
                   <option value="20">20 ปี</option>
@@ -160,34 +161,34 @@
             <div class="qt-info-grid-4">
               <div>
                 <div class="qt-info-label">คำนำหน้า</div>
-                <div id="cif-prefix" class="qt-info-value">นาย</div>
+                <div id="cif-prefix" class="qt-info-value">-</div>
               </div>
               <div>
                 <div class="qt-info-label">ชื่อผู้เอาประกัน</div>
-                <div id="cif-first" class="qt-info-value">คนไทย</div>
+                <div id="cif-first" class="qt-info-value">-</div>
               </div>
               <div>
                 <div class="qt-info-label">นามสกุลผู้เอาประกัน</div>
-                <div id="cif-last" class="qt-info-value">ใจดี</div>
+                <div id="cif-last" class="qt-info-value">-</div>
               </div>
               <div>
                 <div class="qt-info-label">หมายเลขบัตรประชาชน</div>
-                <div id="cif-id" class="qt-info-value">1-2345-67890-12-1</div>
+                <div id="cif-id" class="qt-info-value">-</div>
               </div>
             </div>
 
             <div class="qt-info-grid-3">
               <div>
                 <div class="qt-info-label">วัน / เดือน / ปี พ.ศ เกิด</div>
-                <div id="cif-dob" class="qt-info-value qt-info-value-spaced">14/01/2528</div>
+                <div id="cif-dob" class="qt-info-value qt-info-value-spaced">-</div>
               </div>
               <div class="qt-field">
                 <label for="phone-input" class="qt-label">เบอร์มือถือ<span class="req">*</span></label>
-                <input type="text" id="phone-input" class="qt-control qt-control-cream" value="098-123-4567" />
+                <input type="text" id="phone-input" class="qt-control qt-control-cream" value="" placeholder="กรุณากรอก" />
               </div>
               <div class="qt-field">
                 <label for="loan-acc-input" class="qt-label">เลขที่บัญชีเงินกู้</label>
-                <input type="text" id="loan-acc-input" class="qt-control qt-control-cream" value="012345678901" />
+                <input type="text" id="loan-acc-input" class="qt-control qt-control-cream" value="" placeholder="กรุณากรอก" />
               </div>
             </div>
           </div>
@@ -206,7 +207,8 @@
               <div class="qt-field">
                 <label for="broker-select" class="qt-label">รายชื่อนายหน้าประกันชีวิต<span class="req">*</span></label>
                 <select id="broker-select" class="qt-control">
-                  <option value="620300513|12/08/2570" selected>นายสมหมาย ใจกล้า</option>
+                  <option value="" selected>กรุณาเลือก</option>
+                  <option value="620300513|12/08/2570">นายสมหมาย ใจกล้า</option>
                   <option value="6703002077|19/03/2570">นายประเทือง บริรักษ์ตังกุล</option>
                   <option value="6603011166|26/10/2574">นายสิทธิกร แก้วราเขียว</option>
                   <option value="6703011964|14/11/2570">นางดวงนภา ศักดิ์ภักดี</option>
@@ -214,11 +216,11 @@
               </div>
               <div>
                 <div class="qt-info-label">ใบอนุญาตเลขที่</div>
-                <div id="broker-lic" class="qt-info-value qt-info-value-spaced">620300513</div>
+                <div id="broker-lic" class="qt-info-value qt-info-value-spaced">-</div>
               </div>
               <div>
                 <div class="qt-info-label">วันหมดอายุ</div>
-                <div id="broker-exp" class="qt-info-value qt-info-value-spaced">12/08/2570</div>
+                <div id="broker-exp" class="qt-info-value qt-info-value-spaced">-</div>
               </div>
             </div>
           </div>
@@ -304,17 +306,17 @@
 
           <div class="qt-premium-box">
             <span class="qt-premium-label">เบี้ยที่ต้องชำระ<br />(บาท)</span>
-            <span id="summary-premium" class="qt-premium-val">3,600.00</span>
+            <span id="summary-premium" class="qt-premium-val">0.00</span>
           </div>
 
           <div class="qt-summary-rows">
             <div class="qt-summary-row">
               <span>ทุนประกันภัย</span>
-              <strong id="summary-coverage">100,000.00</strong>
+              <strong id="summary-coverage">-</strong>
             </div>
             <div class="qt-summary-row">
               <span>ระยะเวลาคุ้มครอง</span>
-              <strong id="summary-term">5 ปี</strong>
+              <strong id="summary-term">-</strong>
             </div>
           </div>
         </div>
@@ -472,6 +474,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="./quotation.js?v=20261205e"></script>
+  <script src="./quotation.js?v=20261208h"></script>
 </body>
 </html>

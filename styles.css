@@ -810,9 +810,14 @@ body::before {
 }
 
 .qt-form-col {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.qt-summary-col {
+  min-width: 0;
 }
 
 .qt-card {
@@ -880,6 +885,8 @@ body::before {
 }
 
 select.qt-control {
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
   padding-right: 34px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8' fill='none'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23016646' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -1826,6 +1833,33 @@ select.qt-control {
 }
 
 /* Responsive stepper media query handled in .floating-stepper */
+
+@media (max-width: 1360px) {
+  .data-table {
+    font-size: 16px;
+  }
+
+  .data-table thead th,
+  .data-table tbody td {
+    padding: 18px 6px;
+    font-size: 16px;
+  }
+
+  .qt-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+    gap: 24px;
+  }
+
+  .qt-project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+  }
+
+  .qt-project-grid .radio-label {
+    white-space: normal;
+    align-items: flex-start;
+  }
+}
 
 @media (max-width: 960px) {
   .app-grid-4,
